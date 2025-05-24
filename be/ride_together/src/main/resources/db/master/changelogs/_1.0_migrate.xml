@@ -1,0 +1,316 @@
+<?xml version="1.1" encoding="UTF-8" standalone="no"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+    <changeSet author="auhpp (generated)" id="1748055710328-1">
+        <createSequence incrementBy="50" sequenceName="booking_seq" startValue="1"/>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1748055710328-2">
+        <createSequence incrementBy="50" sequenceName="entity_type_seq" startValue="1"/>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1748055710328-3">
+        <createSequence incrementBy="50" sequenceName="message_seq" startValue="1"/>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1748055710328-4">
+        <createSequence incrementBy="50" sequenceName="notification_change_seq" startValue="1"/>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1748055710328-5">
+        <createSequence incrementBy="50" sequenceName="notification_object_seq" startValue="1"/>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1748055710328-6">
+        <createSequence incrementBy="50" sequenceName="notification_seq" startValue="1"/>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1748055710328-7">
+        <createSequence incrementBy="50" sequenceName="review_seq" startValue="1"/>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1748055710328-8">
+        <createSequence incrementBy="50" sequenceName="ride_post_seq" startValue="1"/>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1748055710328-9">
+        <createSequence incrementBy="50" sequenceName="ride_request_post_seq" startValue="1"/>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1748055710328-10">
+        <createSequence incrementBy="50" sequenceName="role_seq" startValue="1"/>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1748055710328-11">
+        <createSequence incrementBy="50" sequenceName="users_seq" startValue="1"/>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1748055710328-12">
+        <createSequence incrementBy="50" sequenceName="vehicle_seq" startValue="1"/>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1748055710328-13">
+        <createTable tableName="booking">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="bookingPK"/>
+            </column>
+            <column name="created_at" type="TIMESTAMP(6) WITH TIME ZONE"/>
+            <column name="status" type="SMALLINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="ride_post_id" type="BIGINT"/>
+            <column name="user_id" type="BIGINT"/>
+        </createTable>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1748055710328-14">
+        <createTable tableName="entity_type">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="entity_typePK"/>
+            </column>
+            <column name="entity_table" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="notification_description" type="TEXT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="notification_type" type="SMALLINT">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1748055710328-15">
+        <createTable tableName="message">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="messagePK"/>
+            </column>
+            <column name="content" type="TEXT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_at" type="TIMESTAMP(6) WITH TIME ZONE"/>
+            <column name="receive_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="status" type="SMALLINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="user_id" type="BIGINT"/>
+        </createTable>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1748055710328-16">
+        <createTable tableName="notification">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="notificationPK"/>
+            </column>
+            <column name="notification_object_id" type="BIGINT"/>
+            <column name="user_id" type="BIGINT"/>
+        </createTable>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1748055710328-17">
+        <createTable tableName="notification_change">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="notification_changePK"/>
+            </column>
+            <column name="notification_object_id" type="BIGINT"/>
+            <column name="user_id" type="BIGINT"/>
+        </createTable>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1748055710328-18">
+        <createTable tableName="notification_object">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="notification_objectPK"/>
+            </column>
+            <column name="created_at" type="TIMESTAMP(6) WITH TIME ZONE"/>
+            <column name="entity_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="entity_type_id" type="BIGINT"/>
+        </createTable>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1748055710328-19">
+        <createTable tableName="review">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="reviewPK"/>
+            </column>
+            <column name="comment" type="TEXT"/>
+            <column name="rating" type="INTEGER">
+                <constraints nullable="false"/>
+            </column>
+            <column name="zoned_date_time" type="TIMESTAMP(6) WITH TIME ZONE"/>
+            <column name="user_id" type="BIGINT"/>
+        </createTable>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1748055710328-20">
+        <createTable tableName="ride_post">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="ride_postPK"/>
+            </column>
+            <column name="created_at" type="TIMESTAMP(6) WITH TIME ZONE"/>
+            <column name="departure_date" type="date">
+                <constraints nullable="false"/>
+            </column>
+            <column name="departure_time" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="drop_off_location" type="TEXT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="note" type="TEXT"/>
+            <column name="pickup_location" type="TEXT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="price_per_km" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="seat_available" type="INTEGER">
+                <constraints nullable="false"/>
+            </column>
+            <column name="updated_at" type="TIMESTAMP(6) WITH TIME ZONE"/>
+            <column name="vehicle_id" type="BIGINT"/>
+        </createTable>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1748055710328-21">
+        <createTable tableName="ride_request_post">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="ride_request_postPK"/>
+            </column>
+            <column name="created_at" type="TIMESTAMP(6) WITH TIME ZONE"/>
+            <column name="departure_date" type="date">
+                <constraints nullable="false"/>
+            </column>
+            <column name="departure_time" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="drop_off_location" type="TEXT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="note" type="TEXT"/>
+            <column name="pickup_location" type="TEXT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="seat_needed" type="INTEGER">
+                <constraints nullable="false"/>
+            </column>
+            <column name="status" type="SMALLINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="updated_at" type="TIMESTAMP(6) WITH TIME ZONE"/>
+            <column name="user_id" type="BIGINT"/>
+        </createTable>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1748055710328-22">
+        <createTable tableName="role">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="rolePK"/>
+            </column>
+            <column name="name" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1748055710328-23">
+        <createTable tableName="users">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="usersPK"/>
+            </column>
+            <column name="avatar" type="VARCHAR(255)"/>
+            <column name="biography" type="TEXT"/>
+            <column name="created_at" type="TIMESTAMP(6) WITH TIME ZONE"/>
+            <column name="date_of_birth" type="date"/>
+            <column name="driving_experience" type="INTEGER"/>
+            <column name="email" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="full_name" type="VARCHAR(255)"/>
+            <column name="gender" type="SMALLINT"/>
+            <column name="password" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="phone_number" type="VARCHAR(255)"/>
+            <column name="status" type="SMALLINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="role_id" type="BIGINT"/>
+        </createTable>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1748055710328-24">
+        <createTable tableName="vehicle">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="vehiclePK"/>
+            </column>
+            <column name="brand" type="TEXT"/>
+            <column name="color" type="VARCHAR(255)"/>
+            <column name="created_at" type="TIMESTAMP(6) WITH TIME ZONE"/>
+            <column name="manufacture_year" type="INTEGER"/>
+            <column name="seat" type="INTEGER"/>
+            <column name="updated_at" type="TIMESTAMP(6) WITH TIME ZONE"/>
+            <column name="user_id" type="BIGINT"/>
+        </createTable>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1748055710328-25">
+        <addForeignKeyConstraint baseColumnNames="role_id" baseTableName="users"
+                                 constraintName="FK4qu1gr772nnf6ve5af002rwya" deferrable="false"
+                                 initiallyDeferred="false" referencedColumnNames="id" referencedTableName="role"
+                                 validate="true"/>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1748055710328-26">
+        <addForeignKeyConstraint baseColumnNames="user_id" baseTableName="review"
+                                 constraintName="FK6cpw2nlklblpvc7hyt7ko6v3e" deferrable="false"
+                                 initiallyDeferred="false" referencedColumnNames="id" referencedTableName="users"
+                                 validate="true"/>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1748055710328-27">
+        <addForeignKeyConstraint baseColumnNames="notification_object_id" baseTableName="notification_change"
+                                 constraintName="FK7ig86knokyc4yk4t1apfldg8u" deferrable="false"
+                                 initiallyDeferred="false" referencedColumnNames="id"
+                                 referencedTableName="notification_object" validate="true"/>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1748055710328-28">
+        <addForeignKeyConstraint baseColumnNames="user_id" baseTableName="booking"
+                                 constraintName="FK7udbel7q86k041591kj6lfmvw" deferrable="false"
+                                 initiallyDeferred="false" referencedColumnNames="id" referencedTableName="users"
+                                 validate="true"/>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1748055710328-29">
+        <addForeignKeyConstraint baseColumnNames="user_id" baseTableName="notification_change"
+                                 constraintName="FKax4nfq8xqgaso2sg3t2cimnyr" deferrable="false"
+                                 initiallyDeferred="false" referencedColumnNames="id" referencedTableName="users"
+                                 validate="true"/>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1748055710328-30">
+        <addForeignKeyConstraint baseColumnNames="ride_post_id" baseTableName="booking"
+                                 constraintName="FKd73r8mo9btiigcirr0b810jkd" deferrable="false"
+                                 initiallyDeferred="false" referencedColumnNames="id" referencedTableName="ride_post"
+                                 validate="true"/>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1748055710328-31">
+        <addForeignKeyConstraint baseColumnNames="vehicle_id" baseTableName="ride_post"
+                                 constraintName="FKfxhax99ptjerur0evrf96hxhq" deferrable="false"
+                                 initiallyDeferred="false" referencedColumnNames="id" referencedTableName="vehicle"
+                                 validate="true"/>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1748055710328-32">
+        <addForeignKeyConstraint baseColumnNames="user_id" baseTableName="ride_request_post"
+                                 constraintName="FKiu4390au29hqexile5x1todcy" deferrable="false"
+                                 initiallyDeferred="false" referencedColumnNames="id" referencedTableName="users"
+                                 validate="true"/>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1748055710328-33">
+        <addForeignKeyConstraint baseColumnNames="user_id" baseTableName="vehicle"
+                                 constraintName="FKjsyud5fw7acrwvuoi3eoien3a" deferrable="false"
+                                 initiallyDeferred="false" referencedColumnNames="id" referencedTableName="users"
+                                 validate="true"/>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1748055710328-34">
+        <addForeignKeyConstraint baseColumnNames="notification_object_id" baseTableName="notification"
+                                 constraintName="FKne4u7v8nquoxeowvrb16ycx9d" deferrable="false"
+                                 initiallyDeferred="false" referencedColumnNames="id"
+                                 referencedTableName="notification_object" validate="true"/>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1748055710328-35">
+        <addForeignKeyConstraint baseColumnNames="user_id" baseTableName="notification"
+                                 constraintName="FKnk4ftb5am9ubmkv1661h15ds9" deferrable="false"
+                                 initiallyDeferred="false" referencedColumnNames="id" referencedTableName="users"
+                                 validate="true"/>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1748055710328-36">
+        <addForeignKeyConstraint baseColumnNames="entity_type_id" baseTableName="notification_object"
+                                 constraintName="FKp63dwfb2nn0l1od0ushu42no1" deferrable="false"
+                                 initiallyDeferred="false" referencedColumnNames="id" referencedTableName="entity_type"
+                                 validate="true"/>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1748055710328-37">
+        <addForeignKeyConstraint baseColumnNames="user_id" baseTableName="message"
+                                 constraintName="FKpdrb79dg3bgym7pydlf9k3p1n" deferrable="false"
+                                 initiallyDeferred="false" referencedColumnNames="id" referencedTableName="users"
+                                 validate="true"/>
+    </changeSet>
+</databaseChangeLog>
