@@ -2,8 +2,6 @@ package com.ride_together.entity;
 
 import jakarta.persistence.*;
 import lombok.*;
-import org.springframework.data.annotation.CreatedDate;
-import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
 import java.time.ZonedDateTime;
 
@@ -13,7 +11,6 @@ import java.time.ZonedDateTime;
 @Builder
 @AllArgsConstructor
 @NoArgsConstructor
-@EntityListeners(AuditingEntityListener.class)
 public class Review {
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE)
@@ -25,7 +22,7 @@ public class Review {
     @Column(nullable = false)
     private Integer rating;
 
-    @CreatedDate
+    @Column(nullable = false)
     private ZonedDateTime zonedDateTime;
 
     @ManyToOne

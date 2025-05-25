@@ -3,8 +3,6 @@ package com.ride_together.entity;
 import com.ride_together.enums.MessageStatus;
 import jakarta.persistence.*;
 import lombok.*;
-import org.springframework.data.annotation.CreatedDate;
-import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
 import java.time.ZonedDateTime;
 
@@ -14,7 +12,6 @@ import java.time.ZonedDateTime;
 @Builder
 @AllArgsConstructor
 @NoArgsConstructor
-@EntityListeners(AuditingEntityListener.class)
 public class Message {
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE)
@@ -27,9 +24,10 @@ public class Message {
     private Long receiveId;
 
     @Column(nullable = false)
+    @Enumerated(EnumType.STRING)
     private MessageStatus status;
 
-    @CreatedDate
+    @Column(nullable = false)
     private ZonedDateTime createdAt;
 
     @ManyToOne

@@ -6,9 +6,6 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import org.springframework.data.annotation.CreatedDate;
-import org.springframework.data.annotation.LastModifiedDate;
-import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
 import java.time.LocalDate;
 import java.time.ZonedDateTime;
@@ -18,7 +15,6 @@ import java.time.ZonedDateTime;
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
-@EntityListeners(AuditingEntityListener.class)
 public class RideRequestPost {
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE)
@@ -42,13 +38,14 @@ public class RideRequestPost {
     @Column(columnDefinition = "TEXT")
     private String note;
 
-    @CreatedDate
+    @Column(nullable = false)
     private ZonedDateTime createdAt;
 
-    @LastModifiedDate
+    @Column(nullable = false)
     private ZonedDateTime updatedAt;
 
     @Column(nullable = false)
+    @Enumerated(EnumType.STRING)
     private RideRequestStatus status;
 
     @ManyToOne

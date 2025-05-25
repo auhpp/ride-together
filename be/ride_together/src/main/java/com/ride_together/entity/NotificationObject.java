@@ -2,8 +2,6 @@ package com.ride_together.entity;
 
 import jakarta.persistence.*;
 import lombok.*;
-import org.springframework.data.annotation.CreatedDate;
-import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
 import java.time.ZonedDateTime;
 import java.util.List;
@@ -14,7 +12,6 @@ import java.util.List;
 @Builder
 @AllArgsConstructor
 @NoArgsConstructor
-@EntityListeners(AuditingEntityListener.class)
 public class NotificationObject {
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE)
@@ -23,7 +20,7 @@ public class NotificationObject {
     @Column(nullable = false)
     private Long entityId;
 
-    @CreatedDate
+    @Column(nullable = false)
     private ZonedDateTime createdAt;
 
     @ManyToOne

@@ -2,9 +2,6 @@ package com.ride_together.entity;
 
 import jakarta.persistence.*;
 import lombok.*;
-import org.springframework.data.annotation.CreatedDate;
-import org.springframework.data.annotation.LastModifiedDate;
-import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
 import java.time.LocalDate;
 import java.time.ZonedDateTime;
@@ -16,7 +13,6 @@ import java.util.List;
 @Builder
 @AllArgsConstructor
 @NoArgsConstructor
-@EntityListeners(AuditingEntityListener.class)
 public class RidePost {
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE)
@@ -43,10 +39,10 @@ public class RidePost {
     @Column(columnDefinition = "TEXT")
     private String note;
 
-    @CreatedDate
+    @Column(nullable = false)
     private ZonedDateTime createdAt;
 
-    @LastModifiedDate
+    @Column(nullable = false)
     private ZonedDateTime updatedAt;
 
     @ManyToOne

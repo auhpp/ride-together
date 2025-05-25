@@ -21,6 +21,7 @@ public class EntityType {
     private String entityTable;
 
     @Column(nullable = false)
+    @Enumerated(EnumType.STRING)
     private NotificationType notificationType;
 
     @Column(nullable = false, columnDefinition = "TEXT")

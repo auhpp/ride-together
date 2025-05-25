@@ -4,8 +4,6 @@ import com.ride_together.enums.Gender;
 import com.ride_together.enums.Status;
 import jakarta.persistence.*;
 import lombok.*;
-import org.springframework.data.annotation.CreatedDate;
-import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
 import java.time.LocalDate;
 import java.time.ZonedDateTime;
@@ -17,7 +15,6 @@ import java.util.List;
 @Builder
 @AllArgsConstructor
 @NoArgsConstructor
-@EntityListeners(AuditingEntityListener.class)
 public class Users {
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE)
@@ -42,12 +39,16 @@ public class Users {
     @Column(columnDefinition = "TEXT")
     private String biography;
 
+    @Column(columnDefinition = "TEXT")
+    private String refreshToken;
+
     private Integer drivingExperience;
 
-    @CreatedDate
+    @Column(nullable = false)
     private ZonedDateTime createdAt;
 
     @Column(nullable = false)
+    @Enumerated(EnumType.STRING)
     private Status status;
 
     @ManyToOne

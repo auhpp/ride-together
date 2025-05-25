@@ -1,0 +1,35 @@
+<?xml version="1.1" encoding="UTF-8" standalone="no"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+    <changeSet author="auhpp (generated)" id="1748098042137-1">
+        <addColumn tableName="users">
+            <column name="refresh_token" type="TEXT"/>
+        </addColumn>
+    </changeSet>
+    <changeSet id="1748144487082-1" author="auhpp">
+        <insert tableName="role">
+            <column name="name">ADMIN</column>
+        </insert>
+    </changeSet>
+    <changeSet id="1748144501517-1" author="auhpp">
+        <insert tableName="role">
+            <column name="name">USER</column>
+        </insert>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1748154874641-1">
+        <modifyDataType columnName="notification_type" newDataType="varchar(255)" tableName="entity_type"/>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1748154874641-2">
+        <modifyDataType columnName="status" newDataType="varchar(255)" tableName="booking"/>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1748154874641-3">
+        <modifyDataType columnName="status" newDataType="varchar(255)" tableName="message"/>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1748154874641-4">
+        <modifyDataType columnName="status" newDataType="varchar(255)" tableName="ride_request_post"/>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1748154874641-5">
+        <modifyDataType columnName="status" newDataType="varchar(255)" tableName="users"/>
+    </changeSet>
+</databaseChangeLog>
