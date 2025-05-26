@@ -3,6 +3,7 @@ package com.ride_together.web.rest;
 import com.ride_together.dto.request.UserRequest;
 import com.ride_together.dto.response.UserResponse;
 import com.ride_together.service.UserService;
+import jakarta.validation.Valid;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -11,6 +12,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.concurrent.ExecutionException;
 
 @RestController
 @RequestMapping("/users")
@@ -20,9 +22,16 @@ public class UserResource {
     UserService userService;
 
     @PostMapping("/register")
-    public ResponseEntity<UserResponse> createUser(@RequestBody UserRequest userRequest) {
+    public ResponseEntity<UserResponse> createUser(@Valid @RequestBody UserRequest userRequest)
+            throws ExecutionException {
         UserResponse response = userService.create(userRequest);
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
+    }
+
+    @PostMapping("/register/otp")
+    public ResponseEntity<Boolean> sendOTPForCreateAccount(@Valid @RequestBody UserRequest userRequest) {
+        boolean res = userService.sendOtpByEmail(userRequest);
+        return ResponseEntity.status(HttpStatus.CREATED).body(res);
     }
 
     @GetMapping

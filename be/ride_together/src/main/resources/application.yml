@@ -20,3 +20,14 @@ spring:
     signer-key: ${SIGNER_KEY}
     valid-duration: 86400 # in second
     refreshable-duration: 604800 # in second
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: ${EMAIL_USERNAME}
+    password: ${EMAIL_PASSWORD}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true

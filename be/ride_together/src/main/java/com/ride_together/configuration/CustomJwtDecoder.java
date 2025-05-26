@@ -33,7 +33,7 @@ public class CustomJwtDecoder implements JwtDecoder {
                     .token(token)
                     .build());
             if (!response.isValid()) {
-                throw new BadJwtException("Token invalid");
+                throw new BadJwtException("TokenType invalid");
             }
         } catch (ParseException | JOSEException e) {
             throw new RuntimeException(e);

@@ -1,14 +1,18 @@
 package com.ride_together.service.impl;
 
+import com.ride_together.dto.request.OTPValidateRequest;
 import com.ride_together.dto.request.UserRequest;
 import com.ride_together.dto.response.UserResponse;
 import com.ride_together.entity.Role;
 import com.ride_together.entity.Users;
+import com.ride_together.enums.PredefinedRole;
 import com.ride_together.enums.Status;
 import com.ride_together.exception.AppException;
 import com.ride_together.exception.ErrorCode;
 import com.ride_together.repository.RoleRepository;
 import com.ride_together.repository.UserRepository;
+import com.ride_together.service.EmailService;
+import com.ride_together.service.OTPService;
 import com.ride_together.service.UserService;
 import com.ride_together.util.SecurityUtil;
 import lombok.AccessLevel;
@@ -20,6 +24,8 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.time.ZonedDateTime;
 import java.util.List;
+import java.util.Optional;
+import java.util.concurrent.ExecutionException;
 
 @Service
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -29,21 +35,43 @@ public class UserServiceImp implements UserService {
     UserRepository userRepository;
     PasswordEncoder passwordEncoder;
     RoleRepository roleRepository;
+    EmailService emailService;
+    OTPService otpService;
 
     @Override
     @Transactional
-    public UserResponse create(UserRequest userRequest) {
-        Users user = Users.builder()
-                .email(userRequest.getEmail())
-                .password(passwordEncoder.encode(userRequest.getPassword()))
-                .createdAt(ZonedDateTime.now())
-                .status(Status.ACTIVE)
-                .build();
-        userRepository.save(user);
-        return UserResponse.builder()
-                .id(user.getId())
-                .email(user.getEmail())
-                .build();
+    public UserResponse create(UserRequest userRequest) throws ExecutionException {
+        Optional<Users> userExisted = userRepository.findByEmail(userRequest.getUsername());
+        if (userExisted.isPresent()) {
+            throw new AppException(ErrorCode.USER_NAME_EXISTED);
+        }
+        if (userRequest.getOtp() != null) {
+            boolean validOtp = otpService.validateOTP(OTPValidateRequest.builder()
+                    .key("REGISTER_" + userRequest.getUsername())
+                    .otp(userRequest.getOtp())
+                    .build());
+            if (!validOtp) throw new AppException(ErrorCode.OTP_INVALID);
+            Role role = roleRepository.findByName(PredefinedRole.USER_ROLE.getName()).orElseThrow(
+                    () -> new AppException(ErrorCode.ROLE_NOT_EXISTED)
+            );
+            Users user = Users.builder()
+                    .email(userRequest.getUsername())
+                    .password(passwordEncoder.encode(userRequest.getPassword()))
+                    .createdAt(ZonedDateTime.now())
+                    .role(role)
+                    .status(Status.ACTIVE)
+                    .build();
+            userRepository.save(user);
+            return UserResponse.builder()
+                    .id(user.getId())
+                    .email(user.getEmail())
+                    .role(user.getRole().getName())
+                    .createdAt(user.getCreatedAt())
+                    .status(user.getStatus().name())
+                    .build();
+        } else {
+            throw new AppException(ErrorCode.OTP_INVALID);
+        }
     }
 
     @Override
@@ -78,6 +106,7 @@ public class UserServiceImp implements UserService {
     }
 
     @Override
+    @Transactional
     public UserResponse changeUserRole(Long id) {
         Role role = roleRepository.findById(id).orElseThrow(
                 () -> new AppException(ErrorCode.ROLE_NOT_EXISTED)
@@ -92,5 +121,14 @@ public class UserServiceImp implements UserService {
                 .id(user.getId())
                 .email(user.getEmail())
                 .build();
+    }
+
+    @Override
+    public boolean sendOtpByEmail(UserRequest userRequest) {
+        Optional<Users> userExisted = userRepository.findByEmail(userRequest.getUsername());
+        if (userExisted.isPresent()) {
+            throw new AppException(ErrorCode.USER_NAME_EXISTED);
+        }
+        return emailService.generateOTPForCreateAccount(userRequest.getUsername());
     }
 }

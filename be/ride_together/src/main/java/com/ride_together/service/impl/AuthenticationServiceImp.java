@@ -11,6 +11,7 @@ import com.ride_together.dto.request.IntrospectRequest;
 import com.ride_together.dto.response.AuthenticationResponse;
 import com.ride_together.dto.response.IntrospectResponse;
 import com.ride_together.entity.Users;
+import com.ride_together.enums.TokenType;
 import com.ride_together.exception.AppException;
 import com.ride_together.exception.ErrorCode;
 import com.ride_together.repository.UserRepository;
@@ -43,6 +44,7 @@ public class AuthenticationServiceImp implements AuthenticationService {
     AuthenticationManagerBuilder authenticationManagerBuilder;
     UserService userService;
     UserRepository userRepository;
+
     @NonFinal
     @Value("${spring.jwt.signer-key}")
     String SIGNER_KEY;
@@ -66,7 +68,7 @@ public class AuthenticationServiceImp implements AuthenticationService {
             SecurityContext context = SecurityContextHolder.createEmptyContext();
             context.setAuthentication(authentication);
             SecurityContextHolder.setContext(context);
-            String token = generateAccessToken(authentication.getName());
+            String token = generateToken(authentication.getName(), TokenType.ACCESS);
             return AuthenticationResponse.builder()
                     .authenticated(authentication.isAuthenticated())
                     .accessToken(token)
@@ -80,7 +82,7 @@ public class AuthenticationServiceImp implements AuthenticationService {
         String token = request.getToken();
         boolean isValid = true;
         try {
-            verifyToken(token, false);
+            verifyToken(token);
         } catch (AppException e) {
             isValid = false;
         }
@@ -90,16 +92,13 @@ public class AuthenticationServiceImp implements AuthenticationService {
     }
 
     @Override
-    public SignedJWT verifyToken(String token, boolean isRefresh) throws ParseException, JOSEException {
+    public SignedJWT verifyToken(String token) throws ParseException, JOSEException {
         //create JWSVerifier pass SIGNER_KEY
         JWSVerifier verifier = new MACVerifier(SIGNER_KEY.getBytes());
         //Get SIGNER_KEY from token request
         SignedJWT signedJWT = SignedJWT.parse(token);
         //Get expiry time
-        Date expiryTime = (isRefresh) ?
-                new Date(signedJWT.getJWTClaimsSet().getIssueTime()
-                        .toInstant().plus(REFRESHABLE_DURATION, ChronoUnit.SECONDS).toEpochMilli())
-                : signedJWT.getJWTClaimsSet().getExpirationTime();
+        Date expiryTime = signedJWT.getJWTClaimsSet().getExpirationTime();
         //verify
         boolean verified = signedJWT.verify(verifier);
 
@@ -123,7 +122,7 @@ public class AuthenticationServiceImp implements AuthenticationService {
     }
 
     @Override
-    public String generateAccessToken(String email) throws JOSEException {
+    public String generateToken(String email, TokenType tokenType) throws JOSEException {
         //Header
         JWSHeader header = new JWSHeader(JWSAlgorithm.HS512);
         //Create claims
@@ -132,30 +131,9 @@ public class AuthenticationServiceImp implements AuthenticationService {
                 .issuer("ride_together.com")
                 .issueTime(new Date())
                 .expirationTime(new Date(
-                        Instant.now().plus(VALID_DURATION, ChronoUnit.SECONDS).toEpochMilli()
-                ))
-                .build();
-        //Payload
-        Payload payload = new Payload(claimsSet.toJSONObject());
-
-        //create jwsObject
-        JWSObject jwsObject = new JWSObject(header, payload);
-
-        //sign token
-        jwsObject.sign(new MACSigner(SIGNER_KEY.getBytes()));
-        return jwsObject.serialize();
-    }
-
-    public String generateRefreshToken(String email) throws JOSEException {
-        //Header
-        JWSHeader header = new JWSHeader(JWSAlgorithm.HS512);
-        //Create claims
-        JWTClaimsSet claimsSet = new JWTClaimsSet.Builder()
-                .subject(email)
-                .issuer("ride_together.com")
-                .issueTime(new Date())
-                .expirationTime(new Date(
-                        Instant.now().plus(REFRESHABLE_DURATION, ChronoUnit.SECONDS).toEpochMilli()
+                        Instant.now().plus(
+                                tokenType.equals(TokenType.REFRESH) ? REFRESHABLE_DURATION :
+                                        VALID_DURATION, ChronoUnit.SECONDS).toEpochMilli()
                 ))
                 .build();
         //Payload

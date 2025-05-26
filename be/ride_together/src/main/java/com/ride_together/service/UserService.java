@@ -4,11 +4,18 @@ import com.ride_together.dto.request.UserRequest;
 import com.ride_together.dto.response.UserResponse;
 
 import java.util.List;
+import java.util.concurrent.ExecutionException;
 
 public interface UserService {
-    UserResponse create(UserRequest userRequest);
+    UserResponse create(UserRequest userRequest) throws ExecutionException;
+
     List<UserResponse> getAllUser();
+
     void updateUserRefreshToken(String email, String refreshToken);
+
     UserResponse getUserByRefreshTokenAndEmail(String refreshToken, String email);
+
     UserResponse changeUserRole(Long id);
+
+    boolean sendOtpByEmail(UserRequest userRequest);
 }

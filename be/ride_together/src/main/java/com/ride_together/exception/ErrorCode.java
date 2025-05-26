@@ -11,9 +11,10 @@ public enum ErrorCode {
     UNAUTHENTICATED(1002, "Unauthenticated", HttpStatus.UNAUTHORIZED),
     REFRESH_TOKEN_NOT_VALID(1003, "Refresh token not valid", HttpStatus.BAD_REQUEST),
     ROLE_NOT_EXISTED(1004, "Role not existed", HttpStatus.BAD_REQUEST),
-    FORBIDDEN(1002, "Forbidden", HttpStatus.FORBIDDEN),
-
-    ;
+    FORBIDDEN(1005, "Forbidden", HttpStatus.FORBIDDEN),
+    USER_NAME_EXISTED(1006, "Username existed", HttpStatus.BAD_REQUEST),
+    EMAIL_INVALID(1007, "Email invalid", HttpStatus.BAD_REQUEST),
+    OTP_INVALID(1008, "OTP invalid", HttpStatus.BAD_REQUEST);
 
     private final int code;
     private final String message;
