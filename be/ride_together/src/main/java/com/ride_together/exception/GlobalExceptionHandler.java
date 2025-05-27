@@ -2,6 +2,8 @@ package com.ride_together.exception;
 
 
 import com.ride_together.dto.response.ApiResponse;
+import org.springframework.context.support.DefaultMessageSourceResolvable;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ControllerAdvice;
@@ -36,6 +38,25 @@ public class GlobalExceptionHandler {
                 .body(response);
     }
 
+    @ExceptionHandler(value = MethodArgumentNotValidException.class)
+    ResponseEntity<ApiResponse<Void>> handlingMethodArgumentNotValidException(
+            MethodArgumentNotValidException exception) {
+        ApiResponse<Void> response = new ApiResponse<>();
+
+        response.setCode(HttpStatus.BAD_REQUEST.value());
+        if (exception.getErrorCount() == 1) {
+            response.setMessage(exception.getBindingResult().getAllErrors().getFirst().getDefaultMessage());
+        } else {
+            response.setMessage(exception.getBindingResult().getAllErrors().stream().map(
+                    DefaultMessageSourceResolvable::getDefaultMessage
+            ));
+        }
+        response.setError(HttpStatus.BAD_REQUEST.name());
+        return ResponseEntity
+                .status(HttpStatus.BAD_REQUEST)
+                .body(response)
+                ;
+    }
 
 
 }

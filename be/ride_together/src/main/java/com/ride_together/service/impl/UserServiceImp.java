@@ -1,10 +1,13 @@
 package com.ride_together.service.impl;
 
+import com.ride_together.dto.request.EmailRequest;
 import com.ride_together.dto.request.OTPValidateRequest;
+import com.ride_together.dto.request.PasswordRequest;
 import com.ride_together.dto.request.UserRequest;
 import com.ride_together.dto.response.UserResponse;
 import com.ride_together.entity.Role;
 import com.ride_together.entity.Users;
+import com.ride_together.enums.EmailType;
 import com.ride_together.enums.PredefinedRole;
 import com.ride_together.enums.Status;
 import com.ride_together.exception.AppException;
@@ -124,11 +127,40 @@ public class UserServiceImp implements UserService {
     }
 
     @Override
-    public boolean sendOtpByEmail(UserRequest userRequest) {
-        Optional<Users> userExisted = userRepository.findByEmail(userRequest.getUsername());
-        if (userExisted.isPresent()) {
-            throw new AppException(ErrorCode.USER_NAME_EXISTED);
+    public boolean sendOtpByEmail(EmailRequest emailRequest) {
+        Optional<Users> userExisted = userRepository.findByEmail(emailRequest.getEmail());
+        if (userExisted.isEmpty()) {
+            throw new AppException(ErrorCode.USER_NOT_EXISTED);
         }
-        return emailService.generateOTPForCreateAccount(userRequest.getUsername());
+        EmailType type = null;
+        String title = "";
+        if (emailRequest.getEmailType().equals(EmailType.FORGET_PASSWORD.name())) {
+            type = EmailType.FORGET_PASSWORD;
+            title = "Lấy lại mật khẩu";
+        } else if (emailRequest.getEmailType().equals(EmailType.REGISTER.name())) {
+            type = EmailType.REGISTER;
+            title = "Chào mừng đến với Ride Together";
+        }
+        return emailService.sendOtpEmail(emailRequest.getEmail(),
+                type, title
+        );
     }
+
+    @Override
+    public UserResponse forgetPassword(PasswordRequest request) {
+        Users user = userRepository.findByEmail(request.getEmail()).orElseThrow(
+                () -> new AppException(ErrorCode.USER_NOT_EXISTED)
+        );
+        user.setPassword(passwordEncoder.encode(request.getNewPassword()));
+        userRepository.save(user);
+        return UserResponse.builder()
+                .id(user.getId())
+                .email(user.getEmail())
+                .role(user.getRole().getName())
+                .createdAt(user.getCreatedAt())
+                .status(user.getStatus().name())
+                .build();
+    }
+
+
 }

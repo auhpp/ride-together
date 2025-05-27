@@ -1,5 +1,7 @@
 package com.ride_together.service;
 
+import com.ride_together.dto.request.EmailRequest;
+import com.ride_together.dto.request.PasswordRequest;
 import com.ride_together.dto.request.UserRequest;
 import com.ride_together.dto.response.UserResponse;
 
@@ -17,5 +19,9 @@ public interface UserService {
 
     UserResponse changeUserRole(Long id);
 
-    boolean sendOtpByEmail(UserRequest userRequest);
+    boolean sendOtpByEmail(EmailRequest emailRequest);
+
+    UserResponse forgetPassword(PasswordRequest request);
+
+
 }

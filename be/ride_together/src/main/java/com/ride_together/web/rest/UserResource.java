@@ -1,5 +1,7 @@
 package com.ride_together.web.rest;
 
+import com.ride_together.dto.request.EmailRequest;
+import com.ride_together.dto.request.PasswordRequest;
 import com.ride_together.dto.request.UserRequest;
 import com.ride_together.dto.response.UserResponse;
 import com.ride_together.service.UserService;
@@ -28,10 +30,10 @@ public class UserResource {
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 
-    @PostMapping("/register/otp")
-    public ResponseEntity<Boolean> sendOTPForCreateAccount(@Valid @RequestBody UserRequest userRequest) {
-        boolean res = userService.sendOtpByEmail(userRequest);
-        return ResponseEntity.status(HttpStatus.CREATED).body(res);
+    @PostMapping("/otp")
+    public ResponseEntity<Boolean> sendOTPByEmail(@Valid @RequestBody EmailRequest emailRequest) {
+        boolean res = userService.sendOtpByEmail(emailRequest);
+        return ResponseEntity.status(HttpStatus.OK).body(res);
     }
 
     @GetMapping
@@ -46,4 +48,9 @@ public class UserResource {
         return ResponseEntity.status(HttpStatus.OK).body(response);
     }
 
+    @PostMapping("/reset_password")
+    public ResponseEntity<UserResponse> resetPassword(@Valid @RequestBody PasswordRequest request) {
+        UserResponse res = userService.forgetPassword(request);
+        return ResponseEntity.status(HttpStatus.OK).body(res);
+    }
 }

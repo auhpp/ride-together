@@ -17,6 +17,7 @@ public class JwtAuthenticationEntryPoint implements AuthenticationEntryPoint {
                          AuthenticationException authException)
             throws IOException {
         ErrorCode errorCode = ErrorCode.UNAUTHENTICATED;
+        System.out.println("Blocked request: " + request.getMethod() + " " + request.getRequestURI());
 
         response.setStatus(errorCode.getStatus().value());
         response.setContentType(MediaType.APPLICATION_JSON_VALUE);
