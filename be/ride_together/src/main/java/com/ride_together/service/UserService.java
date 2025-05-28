@@ -1,5 +1,6 @@
 package com.ride_together.service;
 
+import com.ride_together.dto.request.AccountRequest;
 import com.ride_together.dto.request.EmailRequest;
 import com.ride_together.dto.request.PasswordRequest;
 import com.ride_together.dto.request.UserRequest;
@@ -9,7 +10,7 @@ import java.util.List;
 import java.util.concurrent.ExecutionException;
 
 public interface UserService {
-    UserResponse create(UserRequest userRequest) throws ExecutionException;
+    UserResponse createAccount(AccountRequest userRequest) throws ExecutionException;
 
     List<UserResponse> getAllUser();
 
@@ -23,5 +24,5 @@ public interface UserService {
 
     UserResponse forgetPassword(PasswordRequest request);
 
-
+    UserResponse createUser(UserRequest userRequest);
 }

@@ -1,13 +1,12 @@
 package com.ride_together.service.impl;
 
-import com.ride_together.dto.request.EmailRequest;
-import com.ride_together.dto.request.OTPValidateRequest;
-import com.ride_together.dto.request.PasswordRequest;
-import com.ride_together.dto.request.UserRequest;
+import com.ride_together.converter.UserConverter;
+import com.ride_together.dto.request.*;
 import com.ride_together.dto.response.UserResponse;
 import com.ride_together.entity.Role;
 import com.ride_together.entity.Users;
 import com.ride_together.enums.EmailType;
+import com.ride_together.enums.Gender;
 import com.ride_together.enums.PredefinedRole;
 import com.ride_together.enums.Status;
 import com.ride_together.exception.AppException;
@@ -18,6 +17,7 @@ import com.ride_together.service.EmailService;
 import com.ride_together.service.OTPService;
 import com.ride_together.service.UserService;
 import com.ride_together.util.SecurityUtil;
+import com.ride_together.util.StringUtil;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -27,6 +27,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.time.ZonedDateTime;
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.concurrent.ExecutionException;
 
@@ -40,15 +41,16 @@ public class UserServiceImp implements UserService {
     RoleRepository roleRepository;
     EmailService emailService;
     OTPService otpService;
+    UserConverter userConverter;
 
     @Override
     @Transactional
-    public UserResponse create(UserRequest userRequest) throws ExecutionException {
+    public UserResponse createAccount(AccountRequest userRequest) throws ExecutionException, ExecutionException {
         Optional<Users> userExisted = userRepository.findByEmail(userRequest.getUsername());
         if (userExisted.isPresent()) {
             throw new AppException(ErrorCode.USER_NAME_EXISTED);
         }
-        if (userRequest.getOtp() != null) {
+        if (userRequest.getOtp() != null && userRequest.getPassword() != null) {
             boolean validOtp = otpService.validateOTP(OTPValidateRequest.builder()
                     .key("REGISTER_" + userRequest.getUsername())
                     .otp(userRequest.getOtp())
@@ -163,6 +165,44 @@ public class UserServiceImp implements UserService {
                 .createdAt(user.getCreatedAt())
                 .status(user.getStatus().name())
                 .build();
+    }
+
+    @Override
+    public UserResponse createUser(UserRequest userRequest) {
+        if (userRequest.getId() != null) {
+            Users user = userRepository.findById(userRequest.getId()).orElseThrow(
+                    () -> new AppException(ErrorCode.USER_NOT_EXISTED)
+            );
+            if (StringUtil.validate(userRequest.getFullName())) {
+                user.setFullName(userRequest.getFullName());
+            }
+            if (StringUtil.validate(userRequest.getPhoneNumber())) {
+                user.setPhoneNumber(userRequest.getPhoneNumber());
+            }
+            if (StringUtil.validate(userRequest.getGender())) {
+                user.setGender(Objects.equals(userRequest.getGender(), Gender.MALE.name()) ?
+                        Gender.MALE : Gender.FEMALE
+                );
+            }
+            if (!Objects.equals(userRequest.getDateOfBirth(), null)) {
+                user.setDateOfBirth(userRequest.getDateOfBirth());
+            }
+            if (StringUtil.validate(userRequest.getBiography())) {
+                user.setBiography(userRequest.getBiography());
+            }
+            if (!Objects.equals(userRequest.getDrivingExperience(), null)) {
+                user.setDrivingExperience(userRequest.getDrivingExperience());
+            }
+            if (StringUtil.validate(userRequest.getStatus())) {
+                user.setStatus(Objects.equals(userRequest.getStatus(), Status.ACTIVE.name()) ?
+                        Status.ACTIVE : Status.INACTIVE
+                );
+            }
+            userRepository.save(user);
+            return userConverter.toResponse(user);
+        } else {
+            throw new AppException(ErrorCode.USER_NOT_EXISTED);
+        }
     }
 
 

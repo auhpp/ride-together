@@ -1,5 +1,6 @@
 package com.ride_together.web.rest;
 
+import com.ride_together.dto.request.AccountRequest;
 import com.ride_together.dto.request.EmailRequest;
 import com.ride_together.dto.request.PasswordRequest;
 import com.ride_together.dto.request.UserRequest;
@@ -24,10 +25,16 @@ public class UserResource {
     UserService userService;
 
     @PostMapping("/register")
-    public ResponseEntity<UserResponse> createUser(@Valid @RequestBody UserRequest userRequest)
+    public ResponseEntity<UserResponse> createAccount(@Valid @RequestBody AccountRequest userRequest)
             throws ExecutionException {
-        UserResponse response = userService.create(userRequest);
+        UserResponse response = userService.createAccount(userRequest);
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
+    }
+
+    @PostMapping
+    public ResponseEntity<UserResponse> createUser(@Valid @RequestBody UserRequest userRequest) {
+        UserResponse response = userService.createUser(userRequest);
+        return ResponseEntity.status(HttpStatus.OK).body(response);
     }
 
     @PostMapping("/otp")

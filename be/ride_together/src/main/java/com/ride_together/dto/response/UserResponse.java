@@ -3,6 +3,7 @@ package com.ride_together.dto.response;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 
+import java.time.LocalDate;
 import java.time.ZonedDateTime;
 
 @Getter
@@ -13,8 +14,24 @@ import java.time.ZonedDateTime;
 @NoArgsConstructor
 public class UserResponse {
     Long id;
+
     String email;
+
+    String fullName;
+
+    String phoneNumber;
+
+    String gender;
+
+    LocalDate dateOfBirth;
+
+    String biography;
+
+    Integer drivingExperience;
+
     String role;
+
     ZonedDateTime createdAt;
+
     String status;
 }

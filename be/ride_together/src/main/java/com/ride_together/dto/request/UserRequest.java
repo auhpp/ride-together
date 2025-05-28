@@ -4,6 +4,8 @@ import jakarta.validation.constraints.NotBlank;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 
+import java.time.LocalDate;
+
 @Getter
 @Setter
 @FieldDefaults(level = AccessLevel.PRIVATE)
@@ -11,11 +13,23 @@ import lombok.experimental.FieldDefaults;
 @AllArgsConstructor
 @NoArgsConstructor
 public class UserRequest {
-    @NotBlank(message = "Username not blank")
-    String username;
+    Long id;
 
-    @NotBlank(message = "Password not blank")
-    String password;
+    String email;
 
-    Integer otp;
+    String fullName;
+
+    String avatar;
+
+    String phoneNumber;
+
+    String gender;
+
+    LocalDate dateOfBirth;
+
+    String biography;
+
+    Integer drivingExperience;
+
+    String status;
 }
