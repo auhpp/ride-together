@@ -129,8 +129,11 @@ public class UserServiceImp implements UserService {
     @Override
     public boolean sendOtpByEmail(EmailRequest emailRequest) {
         Optional<Users> userExisted = userRepository.findByEmail(emailRequest.getEmail());
-        if (userExisted.isEmpty()) {
+        if (emailRequest.getEmailType().equals(EmailType.FORGET_PASSWORD.name()) && userExisted.isEmpty()) {
             throw new AppException(ErrorCode.USER_NOT_EXISTED);
+        }
+        if (emailRequest.getEmailType().equals(EmailType.REGISTER.name()) && userExisted.isPresent()) {
+            throw new AppException(ErrorCode.USER_NAME_EXISTED);
         }
         EmailType type = null;
         String title = "";

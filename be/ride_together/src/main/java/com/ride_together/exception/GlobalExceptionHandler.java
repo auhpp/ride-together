@@ -29,7 +29,7 @@ public class GlobalExceptionHandler {
     ResponseEntity<ApiResponse<Void>> handlingAppException(AppException exception) {
         ApiResponse<Void> response = new ApiResponse<>();
 
-        response.setCode(exception.getErrorCode().getStatus().value());
+        response.setCode(exception.getErrorCode().getCode());
         response.setMessage(exception.getErrorCode().getMessage());
         response.setError(exception.getErrorCode().name());
 
