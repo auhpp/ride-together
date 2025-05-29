@@ -53,7 +53,7 @@ public class UserServiceImp implements UserService {
 
     @Override
     @Transactional
-    public UserResponse createAccount(AccountRequest userRequest) throws ExecutionException, ExecutionException {
+    public UserResponse createAccount(AccountRequest userRequest) throws ExecutionException {
         Optional<Users> userExisted = userRepository.findByEmail(userRequest.getUsername());
         if (userExisted.isPresent()) {
             throw new AppException(ErrorCode.USER_NAME_EXISTED);
@@ -160,6 +160,7 @@ public class UserServiceImp implements UserService {
     }
 
     @Override
+    @Transactional
     public UserResponse forgetPassword(PasswordRequest request) {
         Users user = userRepository.findByEmail(request.getEmail()).orElseThrow(
                 () -> new AppException(ErrorCode.USER_NOT_EXISTED)
@@ -176,6 +177,7 @@ public class UserServiceImp implements UserService {
     }
 
     @Override
+    @Transactional
     public UserResponse createUser(UserRequest userRequest) {
         if (userRequest.getId() != null) {
             Users user = userRepository.findById(userRequest.getId()).orElseThrow(
@@ -214,6 +216,7 @@ public class UserServiceImp implements UserService {
     }
 
     @Override
+    @Transactional
     public UserResponse uploadAvatar(MultipartFile file) throws IOException,
             ServerException, InsufficientDataException, ErrorResponseException, NoSuchAlgorithmException,
             InvalidKeyException, InvalidResponseException, XmlParserException, InternalException {
