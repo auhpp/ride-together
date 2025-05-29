@@ -31,3 +31,8 @@ spring:
           auth: true
           starttls:
             enable: true
+minio:
+  endpoint: ${ENDPOINT_MINIO}
+  username: ${USERNAME_MINIO}
+  password: ${PASSWORD_MINIO}
+  bucket-name: ${BUCKET_NAME_MINIO}

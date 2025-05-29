@@ -8,6 +8,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 
 @Configuration
 public class AppConfig {
+
     @Bean
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder(10);
@@ -19,4 +20,6 @@ public class AppConfig {
         modelMapper.getConfiguration().setSkipNullEnabled(true);
         return modelMapper;
     }
+
+
 }

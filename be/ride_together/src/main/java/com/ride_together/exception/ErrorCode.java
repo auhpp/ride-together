@@ -14,7 +14,12 @@ public enum ErrorCode {
     FORBIDDEN(1005, "Forbidden", HttpStatus.FORBIDDEN),
     USER_NAME_EXISTED(1006, "Username existed", HttpStatus.BAD_REQUEST),
     EMAIL_INVALID(1007, "Email invalid", HttpStatus.BAD_REQUEST),
-    OTP_INVALID(1008, "OTP invalid", HttpStatus.BAD_REQUEST);
+    OTP_INVALID(1008, "OTP invalid", HttpStatus.BAD_REQUEST),
+    UPLOAD_FILE_FAIL(1009, "Upload file fail", HttpStatus.BAD_REQUEST),
+    IMAGE_TYPE_NOT_SUPPORTED(1010, "Image type not supported", HttpStatus.BAD_REQUEST),
+    FOLDER_TYPE_NOT_EXISTED(1011, "Folder type not existed", HttpStatus.BAD_REQUEST),
+    IMAGE_NOT_EXISTED(1012, "Image not existed", HttpStatus.BAD_REQUEST)
+    ;
 
     private final int code;
     private final String message;

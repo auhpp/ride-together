@@ -6,6 +6,7 @@ import com.ride_together.dto.request.PasswordRequest;
 import com.ride_together.dto.request.UserRequest;
 import com.ride_together.dto.response.UserResponse;
 import com.ride_together.service.UserService;
+import io.minio.errors.*;
 import jakarta.validation.Valid;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -13,7 +14,11 @@ import lombok.experimental.FieldDefaults;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
+import java.io.IOException;
+import java.security.InvalidKeyException;
+import java.security.NoSuchAlgorithmException;
 import java.util.List;
 import java.util.concurrent.ExecutionException;
 
@@ -60,4 +65,15 @@ public class UserResource {
         UserResponse res = userService.forgetPassword(request);
         return ResponseEntity.status(HttpStatus.OK).body(res);
     }
+
+    @PostMapping("/avatar")
+    public ResponseEntity<UserResponse> uploadAvatar(@RequestParam("file") MultipartFile file)
+            throws IOException, ServerException, InsufficientDataException, ErrorResponseException,
+            NoSuchAlgorithmException, InvalidKeyException, InvalidResponseException, XmlParserException,
+            InternalException {
+        UserResponse res = userService.uploadAvatar(file);
+        return ResponseEntity.status(HttpStatus.OK).body(res);
+    }
+
+
 }

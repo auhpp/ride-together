@@ -2,6 +2,7 @@ package com.ride_together.service.impl;
 
 import com.ride_together.converter.UserConverter;
 import com.ride_together.dto.request.*;
+import com.ride_together.dto.response.ImageResponse;
 import com.ride_together.dto.response.UserResponse;
 import com.ride_together.entity.Role;
 import com.ride_together.entity.Users;
@@ -14,17 +15,23 @@ import com.ride_together.exception.ErrorCode;
 import com.ride_together.repository.RoleRepository;
 import com.ride_together.repository.UserRepository;
 import com.ride_together.service.EmailService;
+import com.ride_together.service.ImageService;
 import com.ride_together.service.OTPService;
 import com.ride_together.service.UserService;
 import com.ride_together.util.SecurityUtil;
 import com.ride_together.util.StringUtil;
+import io.minio.errors.*;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.multipart.MultipartFile;
 
+import java.io.IOException;
+import java.security.InvalidKeyException;
+import java.security.NoSuchAlgorithmException;
 import java.time.ZonedDateTime;
 import java.util.List;
 import java.util.Objects;
@@ -42,6 +49,7 @@ public class UserServiceImp implements UserService {
     EmailService emailService;
     OTPService otpService;
     UserConverter userConverter;
+    ImageService imageService;
 
     @Override
     @Transactional
@@ -203,6 +211,24 @@ public class UserServiceImp implements UserService {
         } else {
             throw new AppException(ErrorCode.USER_NOT_EXISTED);
         }
+    }
+
+    @Override
+    public UserResponse uploadAvatar(MultipartFile file) throws IOException,
+            ServerException, InsufficientDataException, ErrorResponseException, NoSuchAlgorithmException,
+            InvalidKeyException, InvalidResponseException, XmlParserException, InternalException {
+        String email = SecurityUtil.getCurrentUserLogin();
+        Users user = userRepository.findByEmail(email).orElseThrow(
+                () -> new AppException(ErrorCode.USER_NOT_EXISTED)
+        );
+        if (StringUtil.validate(user.getAvatar())) {
+            imageService.deleteImg(user.getAvatar());
+        }
+        String folder = "avatar/" + email;
+        ImageResponse imageResponse = imageService.saveImage(file, folder);
+        user.setAvatar(imageResponse.getFilePath());
+        userRepository.save(user);
+        return userConverter.toResponse(user);
     }
 
 

@@ -18,8 +18,8 @@ public class UserConverter {
         UserResponse response = modelMapper.map(user, UserResponse.class);
         response.setEmail(user.getEmail());
         response.setRole(user.getRole().getName());
-        response.setGender(user.getGender().name());
-        response.setStatus(user.getStatus().name());
+        response.setGender(user.getGender() != null ? user.getGender().name() : "");
+        response.setStatus(user.getStatus() != null ? user.getStatus().name() : "");
         return response;
     }
 
