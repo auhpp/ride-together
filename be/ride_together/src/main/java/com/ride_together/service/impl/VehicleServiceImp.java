@@ -6,6 +6,7 @@ import com.ride_together.dto.response.PageResponse;
 import com.ride_together.dto.response.VehicleResponse;
 import com.ride_together.entity.Users;
 import com.ride_together.entity.Vehicle;
+import com.ride_together.enums.VehicleType;
 import com.ride_together.exception.AppException;
 import com.ride_together.exception.ErrorCode;
 import com.ride_together.repository.UserRepository;
@@ -49,6 +50,16 @@ public class VehicleServiceImp implements VehicleService {
             if (vehicleRequest.getSeat() != null) {
                 vehicle.setSeat(vehicleRequest.getSeat());
             }
+            if (StringUtil.validate(vehicleRequest.getModel())) {
+                vehicle.setModel(vehicleRequest.getModel());
+            }
+            if (StringUtil.validate(vehicleRequest.getType())) {
+                if (vehicleRequest.getType().equals(VehicleType.MOTORBIKE.name())) {
+                    vehicle.setType(VehicleType.MOTORBIKE);
+                } else if (vehicleRequest.getType().equals(VehicleType.CAR.name())) {
+                    vehicle.setType(VehicleType.CAR);
+                }
+            }
             if (vehicleRequest.getManufactureYear() != null) {
                 vehicle.setManufactureYear(vehicleRequest.getManufactureYear());
             }
@@ -64,10 +75,18 @@ public class VehicleServiceImp implements VehicleService {
             vehicle.setUser(user);
             if (StringUtil.validate(vehicleRequest.getBrand()) && StringUtil.validate(vehicleRequest.getColor())
                     && vehicleRequest.getSeat() != null && vehicleRequest.getManufactureYear() != null
+                    && StringUtil.validate(vehicleRequest.getModel()) &&
+                    StringUtil.validate(vehicleRequest.getType())
             ) {
                 vehicle.setBrand(vehicleRequest.getBrand());
                 vehicle.setColor(vehicleRequest.getColor());
                 vehicle.setSeat(vehicleRequest.getSeat());
+                if (vehicleRequest.getType().equals(VehicleType.CAR.name())) {
+                    vehicle.setType(VehicleType.CAR);
+                } else if (vehicleRequest.getType().equals(VehicleType.MOTORBIKE.name())) {
+                    vehicle.setType(VehicleType.MOTORBIKE);
+                }
+                vehicle.setModel(vehicleRequest.getModel());
                 vehicle.setManufactureYear(vehicleRequest.getManufactureYear());
                 vehicle.setCreatedAt(ZonedDateTime.now());
                 vehicle.setUpdatedAt(ZonedDateTime.now());
@@ -80,6 +99,7 @@ public class VehicleServiceImp implements VehicleService {
     }
 
     @Override
+    @Transactional
     public void deleteVehicle(Long id) {
         Vehicle vehicle = vehicleRepository.findById(id).orElseThrow(
                 () -> new AppException(ErrorCode.VEHICLE_NOT_EXISTED)
@@ -102,6 +122,7 @@ public class VehicleServiceImp implements VehicleService {
                 .currentPage(page)
                 .totalElements(vehicles.getTotalElements())
                 .pageSize(size)
+                .totalPage(vehicles.getTotalPages())
                 .data(vehicles.stream().map(
                         vehicleConverter::toResponse
                 ).toList())

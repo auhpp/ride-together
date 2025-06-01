@@ -20,4 +20,8 @@ public class VehicleRequest {
 
     Integer seat;
 
+    String model;
+
+    String type;
+
 }

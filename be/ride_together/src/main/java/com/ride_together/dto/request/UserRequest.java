@@ -1,6 +1,5 @@
 package com.ride_together.dto.request;
 
-import jakarta.validation.constraints.NotBlank;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 
@@ -20,6 +19,8 @@ public class UserRequest {
     String fullName;
 
     String avatar;
+
+    String address;
 
     String phoneNumber;
 

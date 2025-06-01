@@ -26,4 +26,9 @@ public class VehicleResponse {
 
     ZonedDateTime updatedAt;
 
+    String model;
+
+    String type;
+
+
 }

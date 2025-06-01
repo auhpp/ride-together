@@ -37,7 +37,7 @@ public class UserResource {
     }
 
     @PostMapping
-    public ResponseEntity<UserResponse> createUser(@Valid @RequestBody UserRequest userRequest) {
+    public ResponseEntity<UserResponse> createUser( @RequestBody UserRequest userRequest) {
         UserResponse response = userService.createUser(userRequest);
         return ResponseEntity.status(HttpStatus.OK).body(response);
     }
@@ -75,5 +75,9 @@ public class UserResource {
         return ResponseEntity.status(HttpStatus.OK).body(res);
     }
 
-
+    @GetMapping("/my_info")
+    public ResponseEntity<UserResponse> getMyInfo() {
+        UserResponse response = userService.getMyInfo();
+        return ResponseEntity.status(HttpStatus.OK).body(response);
+    }
 }

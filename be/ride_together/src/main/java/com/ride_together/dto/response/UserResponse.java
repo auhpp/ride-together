@@ -17,6 +17,10 @@ public class UserResponse {
 
     String email;
 
+    String avatar;
+
+    String address;
+
     String fullName;
 
     String phoneNumber;

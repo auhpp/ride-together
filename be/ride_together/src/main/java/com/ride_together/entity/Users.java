@@ -30,6 +30,8 @@ public class Users {
 
     private LocalDate dateOfBirth;
 
+    private String address;
+
     @Column(nullable = false)
     private String email;
 

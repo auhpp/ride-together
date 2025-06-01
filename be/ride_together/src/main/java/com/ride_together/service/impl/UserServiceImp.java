@@ -189,6 +189,9 @@ public class UserServiceImp implements UserService {
             if (StringUtil.validate(userRequest.getPhoneNumber())) {
                 user.setPhoneNumber(userRequest.getPhoneNumber());
             }
+            if (StringUtil.validate(userRequest.getAddress())) {
+                user.setAddress(userRequest.getAddress());
+            }
             if (StringUtil.validate(userRequest.getGender())) {
                 user.setGender(Objects.equals(userRequest.getGender(), Gender.MALE.name()) ?
                         Gender.MALE : Gender.FEMALE
@@ -197,7 +200,7 @@ public class UserServiceImp implements UserService {
             if (!Objects.equals(userRequest.getDateOfBirth(), null)) {
                 user.setDateOfBirth(userRequest.getDateOfBirth());
             }
-            if (StringUtil.validate(userRequest.getBiography())) {
+            if (userRequest.getBiography() != null) {
                 user.setBiography(userRequest.getBiography());
             }
             if (!Objects.equals(userRequest.getDrivingExperience(), null)) {
@@ -231,6 +234,15 @@ public class UserServiceImp implements UserService {
         ImageResponse imageResponse = imageService.saveImage(file, folder);
         user.setAvatar(imageResponse.getFilePath());
         userRepository.save(user);
+        return userConverter.toResponse(user);
+    }
+
+    @Override
+    public UserResponse getMyInfo() {
+        String email = SecurityUtil.getCurrentUserLogin();
+        Users user = userRepository.findByEmail(email).orElseThrow(
+                () -> new AppException(ErrorCode.USER_NOT_EXISTED)
+        );
         return userConverter.toResponse(user);
     }
 

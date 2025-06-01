@@ -1,5 +1,6 @@
 package com.ride_together.entity;
 
+import com.ride_together.enums.VehicleType;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -29,6 +30,11 @@ public class Vehicle {
     private Integer manufactureYear;
 
     private Integer seat;
+
+    private String model;
+
+    @Enumerated(EnumType.STRING)
+    private VehicleType type;
 
     @Column(nullable = false)
     private ZonedDateTime createdAt;
