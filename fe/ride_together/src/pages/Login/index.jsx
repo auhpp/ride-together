@@ -6,10 +6,11 @@ import logo from "./../../assets/images/logo_blue.png";
 import EmailInput from '../../component/EmailInput';
 import PasswordInput from '../../component/PasswordInput';
 import { routes } from "./../../config/routes";
-import {     useState } from 'react';
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { authenticate } from '../../services/authenticationService';
 const cn = classNames.bind(style);
+
 export default function Login() {
     const [emailError, setEmailError] = useState("")
     const [passwordError, setPasswordError] = useState("")
@@ -19,6 +20,7 @@ export default function Login() {
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState(false)
 
+    //handle authentication
     async function handleSubmit() {
         try {
             const data = await authenticate({ username: email, password: password })
@@ -38,7 +40,8 @@ export default function Login() {
         }
     }
 
-    const refreshFormLogin = () =>{
+    //Refresh login form
+    const refreshFormLogin = () => {
         setEmail("")
         setPassword("")
     }
@@ -63,7 +66,7 @@ export default function Login() {
                                         error && (
                                             <Grid size={12}>
                                                 <Alert severity="error"
-                                                style={{fontSize: "14px"}}
+                                                    style={{ fontSize: "14px" }}
                                                 >Email hoặc mật khẩu không đúng</Alert>
                                             </Grid>
                                         )

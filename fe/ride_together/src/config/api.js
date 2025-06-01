@@ -2,16 +2,13 @@ import axios from 'axios';
 
 const API = axios.create({
   baseURL: 'http://localhost:8080',
-  withCredentials: true, //để gửi cookie kèm request
-  headers: {
-    'Content-Type': 'application/json',
-  },
+  withCredentials: true,
 });
 
-// ====== REQUEST INTERCEPTOR ======
+// request interceptor
 API.interceptors.request.use(
   (config) => {
-    const token = localStorage.getItem('accessToken');
+    const token = localStorage.getItem('access_token');
     if (token && config.requiresAuth !== false) {
       config.headers.Authorization = `Bearer ${token}`;
     }
@@ -19,6 +16,7 @@ API.interceptors.request.use(
   },
   (error) => Promise.reject(error)
 );
+
 
 
 export default API;

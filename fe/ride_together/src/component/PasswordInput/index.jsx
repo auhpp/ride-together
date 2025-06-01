@@ -1,5 +1,5 @@
 import { FormControl, FormHelperText, IconButton, InputAdornment, InputLabel, OutlinedInput } from "@mui/material";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Visibility from '@mui/icons-material/Visibility';
 import VisibilityOff from '@mui/icons-material/VisibilityOff';
 import { checkPasswordStrength } from "../../utils/validate";
@@ -14,7 +14,6 @@ export default function PasswordInput({
     const validateInput = (e) => {
         var value = e.target.value;
         setPassword(value)
-        // setError("")
         if (!value) {
             setError("Vui lòng nhập mật khẩu");
         } else if (isValidateStrength) {
@@ -22,6 +21,9 @@ export default function PasswordInput({
             const [strength, tips] = checkPasswordStrength(value);
             if (strength < 4) setError(tips);
             else setError("");
+        }
+        else {
+            setError("")
         }
     }
 
@@ -33,7 +35,7 @@ export default function PasswordInput({
         event.preventDefault();
     };
 
-    
+
     return (
         <>
             <FormControl
@@ -63,7 +65,7 @@ export default function PasswordInput({
                     label={label}
                 />
                 {error && (
-                    <FormHelperText>{error}</FormHelperText> // <- Hiển thị helperText ở đây
+                    <FormHelperText>{error}</FormHelperText>
                 )}
             </FormControl>
         </>

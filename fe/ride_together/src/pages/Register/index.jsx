@@ -12,6 +12,7 @@ import { useNavigate } from 'react-router-dom';
 import { createUser, sendOTPByEmail } from '../../services/userService';
 import { CircularProgress } from "@mui/material";
 const cn = classNames.bind(style);
+
 export default function Register() {
     const [emailError, setEmailError] = useState("")
     const [passwordError, setPasswordError] = useState("")
@@ -24,8 +25,8 @@ export default function Register() {
     const [loading, setLoading] = useState(false);
     const [otpError, setOtpError] = useState(false)
 
+    //Check if password is match
     const checkPasswordMatch = () => {
-        // setConfirmPassword("")
         if ((confirmPassword && password) !== confirmPassword || (password && confirmPassword !== password)) {
             setConfirmPasswordError('Mật khẩu không khớp. ');
         }
@@ -36,7 +37,8 @@ export default function Register() {
     useEffect(() => {
         checkPasswordMatch()
     }, [confirmPassword])
-    //Submit
+
+    //Send otp by email 
     async function handleFormSubmit() {
         var ok = true;
         if (email == "" || emailError != "" || password == "" || passwordError != "" || confirmPassword == ""
@@ -65,6 +67,7 @@ export default function Register() {
         }
     }
 
+    //Create user
     async function handleSubmitOtp(otp) {
         if (otp != "") {
             try {
@@ -83,13 +86,6 @@ export default function Register() {
             }
         }
     }
-    // if (loading) {
-    //     return (
-    //         <Grid justifyContent={"center"} alignItems={"center"} >
-    //             <CircularProgress color="success" size="3rem" />
-    //         </Grid>
-    //     )
-    // }
     return (
         <>
             <Container maxWidth="sm">
@@ -143,7 +139,8 @@ export default function Register() {
                                                     <Grid size={12}>
                                                         <Button
                                                             onClick={handleFormSubmit}
-                                                            style={{ width: "100%", fontSize: 16 }} variant="contained">Đăng ký</Button>
+                                                            style={{ width: "100%", fontSize: 16 }}
+                                                            variant="contained">Đăng ký</Button>
                                                     </Grid>
                                                 </Grid>
                                                 <Grid container marginTop={1} justifyContent={"flex-end"}>

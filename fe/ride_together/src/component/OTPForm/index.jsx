@@ -27,13 +27,10 @@ export default function OTPForm({
                             </Typography>
                         </Grid>
                         {
-
-                        }
-                        {
                             error && (
                                 <Grid size={12}>
                                     <Alert severity="error"
-                                    style={{fontSize: "14px"}}
+                                        style={{ fontSize: "14px" }}
                                     >Sai mã OTP</Alert>
                                 </Grid>
                             )
@@ -45,7 +42,6 @@ export default function OTPForm({
                             setNumber={setOtp}
                         />
                         <div className="d-flex justify-content-between mt-1">
-                            {/* {otpError && (<span className={cn("text-danger")}>{otpError}</span>)} */}
                             {
 
                                 <Typography textAlign={"start"}

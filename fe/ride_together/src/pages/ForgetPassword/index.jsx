@@ -35,8 +35,9 @@ export default function ForgetPassword() {
     const [loading, setLoading] = useState(false);
     const [otpError, setOtpError] = useState(false)
     const [emailShowError, setEmailShowError] = useState(false);
+
+    //Check if password matches 
     const checkPasswordMatch = () => {
-        // setConfirmPassword("")
         if ((confirmPassword && password) !== confirmPassword || (password && confirmPassword !== password)) {
             setConfirmPasswordError('Mật khẩu không khớp. ');
         }
@@ -44,16 +45,17 @@ export default function ForgetPassword() {
             setConfirmPasswordError("")
         }
     };
+
     useEffect(() => {
         checkPasswordMatch()
     }, [confirmPassword])
 
+    //Send Otp by email
     async function handleSubmitSendEmail() {
         var ok = true;
         if (email == "" || emailError != "") {
             ok = false;
         }
-
         if (ok) {
             try {
                 setLoading(true)
@@ -79,6 +81,7 @@ export default function ForgetPassword() {
         }
     }
 
+    //Check if OTP code is correct
     async function handleSubmitOtp(otp) {
         try {
             if (otp != "") {
@@ -107,6 +110,7 @@ export default function ForgetPassword() {
         }
     }
 
+    //handle password change
     async function handleSubmitResetPassword() {
         var ok = true;
         if (password == "" || passwordError != "" || confirmPassword == "" || confirmPasswordError != "") {
@@ -219,8 +223,6 @@ export default function ForgetPassword() {
                                                 </Grid>
                                             </Grid>
                                             <div className="input mt-4">
-                                                {/* password */}
-                                                {/* <div className={cn("mb-5", "row")}> */}
                                                 <Grid container spacing={2}>
                                                     <Grid size={12}>
                                                         <PasswordInput
@@ -243,11 +245,6 @@ export default function ForgetPassword() {
                                                         />
                                                     </Grid>
                                                 </Grid>
-                                                {/* {error.password && (<div className={cn("text-danger")}>{error.password}</div>)} */}
-
-                                                {/* Confirm password */}
-                                                {/* {error.confirmPassword && (<span className={cn("text-danger")}>{error.confirmPassword}</span>)} */}
-
                                             </div>
                                         </CardContent>
                                         <CardActions className="ms-2 me-2 d-flex justify-content-center">

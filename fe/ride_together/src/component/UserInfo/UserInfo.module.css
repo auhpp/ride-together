@@ -1,0 +1,16 @@
+.inner-content .rating {
+  border-left: 1px solid var(--white-bg);
+  padding-left: 4px;
+  font-weight: bold;
+  color: var(--yellow-star);
+  font-size: 18px;
+}
+
+.inner-content {
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--white-bg);
+}
+
+.introduce{
+    padding: 10px 0;
+}

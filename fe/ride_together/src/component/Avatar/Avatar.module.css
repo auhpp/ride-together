@@ -1,0 +1,33 @@
+.note p {
+  color: var(--grey-text);
+  font-size: 14px;
+}
+
+.content-bottom .choose-img-btn {
+  background-color: white;
+  border: 1px solid var(--grey-border);
+  color: var(--grey-text);
+  font-weight: normal;
+}
+
+.content-bottom .choose-img-btn:hover {
+  border: 1px solid var(--grey-border);
+  background-color: var(--white-bg);
+}
+
+.content-bottom .label-btn {
+  text-transform: none;
+}
+
+.avatar {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.label-btn {
+  padding: 8px 10px;
+  cursor: pointer;
+}

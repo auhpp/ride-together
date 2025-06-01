@@ -30,42 +30,6 @@ function App() {
             );
           }
         )}
-
-        {/* {privateRoutes.map(
-          (item, index) => {
-            var Page = item.page;
-            var Layout = DefaultLayout;
-            if (item.layout) {
-              Layout = item.layout;
-            }
-            else if (item.layout === null) {
-              Layout = Fragment;
-            }
-            return (
-              <Route key={index} element={<ProtectedRoute path={item.path} />}>
-                <Route path={item.path} element={<Layout><Page /></Layout>} />
-              </Route>
-            );
-          }
-        )} */}
-
-        {/* {adminRoutes.map(
-          (item, index) => {
-            var Page = item.page;
-            var Layout = DefaultLayout;
-            if (item.layout) {
-              Layout = item.layout;
-            }
-            else if (item.layout === null) {
-              Layout = Fragment;
-            }
-            return (
-              <Route key={index} element={<AdminRoute />}>
-                <Route path={item.path} element={<Layout><Page /></Layout>} />
-              </Route>
-            );
-          }
-        )} */}
       </Routes>
     </>
   );

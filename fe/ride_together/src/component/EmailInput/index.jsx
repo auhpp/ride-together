@@ -1,5 +1,4 @@
 import { TextField } from "@mui/material";
-import { useState } from "react";
 import { isEmail } from "../../utils/validate";
 
 export default function EmailInput(

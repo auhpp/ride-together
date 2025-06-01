@@ -2,6 +2,10 @@
 export const isEmail = (email) =>
     /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,4}$/i.test(email);
 
+// Validate phone number
+export const isPhoneNumber = (phoneNumber) =>
+    /^(0?)(3[2-9]|5[6|8|9]|7[0|6-9]|8[0-6|8|9]|9[0-4|6-9])[0-9]{7}$/.test(phoneNumber);
+
 // Check strength password
 export function checkPasswordStrength(password) {
     // Initialize variables
@@ -39,4 +43,14 @@ export function checkPasswordStrength(password) {
 
     // Return results
     return [strength, tips];
+}
+
+// Validate image
+export const isValidImage = (img) => {
+    var allowedExtensions = ["jpg", "jpeg", "png"];
+    var extension = img?.name.split('.').pop().toLowerCase();
+    if (allowedExtensions.indexOf(extension) !== -1 && img.size <= 1048576) {
+        return true;
+    }
+    return false;
 }
