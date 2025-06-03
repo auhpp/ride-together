@@ -1,0 +1,83 @@
+<?xml version="1.1" encoding="UTF-8" standalone="no"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+    <changeSet author="auhpp (generated)" id="1748876273067-1">
+        <addColumn tableName="ride_post">
+            <column name="drop_off_location_coordinates" type="GEOMETRY"/>
+        </addColumn>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1748876273067-2">
+        <addColumn tableName="ride_post">
+            <column name="pickup_location_coordinates" type="GEOMETRY"/>
+        </addColumn>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1748938502204-1">
+        <addColumn tableName="ride_post">
+            <column name="distance" type="FLOAT(53)">
+                <constraints nullable="false"/>
+            </column>
+        </addColumn>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1748938502204-2">
+        <addColumn tableName="ride_post">
+            <column name="duration" type="FLOAT(53)">
+                <constraints nullable="false"/>
+            </column>
+        </addColumn>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1748938502204-3">
+        <addColumn tableName="ride_post">
+            <column name="end_location" type="TEXT">
+                <constraints nullable="false"/>
+            </column>
+        </addColumn>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1748938502204-4">
+        <addColumn tableName="ride_post">
+            <column name="end_location_coordinates" type="GEOMETRY"/>
+        </addColumn>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1748938502204-5">
+        <addColumn tableName="ride_post">
+            <column name="seat" type="INTEGER">
+                <constraints nullable="false"/>
+            </column>
+        </addColumn>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1748938502204-6">
+        <addColumn tableName="ride_post">
+            <column name="start_location" type="TEXT">
+                <constraints nullable="false"/>
+            </column>
+        </addColumn>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1748938502204-7">
+        <addColumn tableName="ride_post">
+            <column name="start_location_coordinates" type="GEOMETRY"/>
+        </addColumn>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1748938502204-11">
+        <dropColumn columnName="drop_off_location" tableName="ride_post"/>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1748938502204-12">
+        <dropColumn columnName="drop_off_location_coordinates" tableName="ride_post"/>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1748938502204-13">
+        <dropColumn columnName="pickup_location" tableName="ride_post"/>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1748938502204-14">
+        <dropColumn columnName="pickup_location_coordinates" tableName="ride_post"/>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1748938502204-15">
+        <dropColumn columnName="seat_available" tableName="ride_post"/>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1748939930954-1">
+        <addColumn tableName="ride_post">
+            <column name="status" type="VARCHAR(255)"/>
+        </addColumn>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1748940052757-1">
+        <modifyDataType tableName="ride_post" columnName="departure_time" newDataType="time"/>
+    </changeSet>
+</databaseChangeLog>

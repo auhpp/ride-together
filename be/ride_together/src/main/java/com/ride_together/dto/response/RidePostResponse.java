@@ -1,0 +1,47 @@
+package com.ride_together.dto.response;
+
+import lombok.*;
+import lombok.experimental.FieldDefaults;
+
+import java.time.LocalDate;
+import java.time.LocalTime;
+import java.time.ZonedDateTime;
+
+@Getter
+@Setter
+@FieldDefaults(level = AccessLevel.PRIVATE)
+@Builder
+@AllArgsConstructor
+@NoArgsConstructor
+public class RidePostResponse {
+
+    Long id;
+
+    LocalDate departureDate;
+
+    LocalTime departureTime;
+
+    Integer seat;
+
+    String startLocation;
+
+    PointResponse startLocationCoordinates;
+
+    String endLocation;
+
+    PointResponse endLocationCoordinates;
+
+    Long pricePerKm;
+
+    String note;
+
+    Double duration;
+
+    Double distance;
+
+    ZonedDateTime createdAt;
+
+    ZonedDateTime updatedAt;
+
+    VehicleResponse vehicle;
+}

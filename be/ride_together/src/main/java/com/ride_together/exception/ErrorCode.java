@@ -21,7 +21,8 @@ public enum ErrorCode {
     IMAGE_NOT_EXISTED(1012, "Image not existed", HttpStatus.BAD_REQUEST),
     VEHICLE_NOT_EXISTED(1013, "Vehicle not existed", HttpStatus.BAD_REQUEST),
     PARAMS_NOT_VALID(1014, "Params not valid", HttpStatus.BAD_REQUEST),
-    DELETE_FAIL(1015, "Delete fail", HttpStatus.INTERNAL_SERVER_ERROR);
+    DELETE_FAIL(1015, "Delete fail", HttpStatus.INTERNAL_SERVER_ERROR),
+    RIDE_POST_NOT_EXISTED(1016, "Ride post not existed", HttpStatus.BAD_REQUEST);
 
     private final int code;
     private final String message;

@@ -1,9 +1,12 @@
 package com.ride_together.entity;
 
+import com.ride_together.enums.RidePostStatus;
 import jakarta.persistence.*;
 import lombok.*;
+import org.locationtech.jts.geom.Point;
 
 import java.time.LocalDate;
+import java.time.LocalTime;
 import java.time.ZonedDateTime;
 import java.util.List;
 
@@ -22,22 +25,37 @@ public class RidePost {
     private LocalDate departureDate;
 
     @Column(nullable = false)
-    private String departureTime;
+    private LocalTime departureTime;
 
     @Column(nullable = false)
-    private Integer seatAvailable;
+    private Integer seat;
 
     @Column(nullable = false, columnDefinition = "TEXT")
-    private String pickupLocation;
+    private String startLocation;
+
+    @Column(columnDefinition = "geometry(Point, 4326)")
+    private Point startLocationCoordinates;
 
     @Column(nullable = false, columnDefinition = "TEXT")
-    private String dropOffLocation;
+    private String endLocation;
+
+    @Column(columnDefinition = "geometry(Point, 4326)")
+    private Point endLocationCoordinates;
 
     @Column(nullable = false)
     private Long pricePerKm;
 
     @Column(columnDefinition = "TEXT")
     private String note;
+
+    @Column(nullable = false)
+    private Double duration;
+
+    @Column(nullable = false)
+    private Double distance;
+
+    @Enumerated(EnumType.STRING)
+    private RidePostStatus status;
 
     @Column(nullable = false)
     private ZonedDateTime createdAt;
