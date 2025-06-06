@@ -24,10 +24,11 @@ public class ImageResource {
 
     @GetMapping
     public ResponseEntity<String> getImage(@RequestParam(name = "folder") String folder,
-                                           @RequestParam(name = "fileName") String fileName
+                                           @RequestParam(name = "fileName") String fileName,
+                                           @RequestParam(name = "userEmail") String userEmail
     )
             throws ServerException, InsufficientDataException, ErrorResponseException, IOException, NoSuchAlgorithmException, InvalidKeyException, InvalidResponseException, XmlParserException, InternalException {
-        String url = imageService.getImage(fileName, folder);
+        String url = imageService.getImage(fileName, folder, userEmail);
         return ResponseEntity.ok().body(url);
     }
 

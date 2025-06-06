@@ -44,4 +44,6 @@ public class RidePostResponse {
     ZonedDateTime updatedAt;
 
     VehicleResponse vehicle;
+
+    UserResponse user;
 }

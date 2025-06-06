@@ -12,11 +12,11 @@ public interface ImageService {
     ImageResponse saveImage(MultipartFile file, String folder
     ) throws IOException;
 
-    String getImage(String fileName, String folder) throws ServerException,
+    String getImage(String fileName, String folder, String userEmail) throws ServerException,
             InsufficientDataException, ErrorResponseException, IOException, NoSuchAlgorithmException,
             InvalidKeyException, InvalidResponseException, XmlParserException, InternalException;
 
-    void deleteImg( String objectName) throws
+    void deleteImg(String objectName) throws
             ServerException, InsufficientDataException, ErrorResponseException, IOException,
             NoSuchAlgorithmException, InvalidKeyException, InvalidResponseException, XmlParserException,
             InternalException;

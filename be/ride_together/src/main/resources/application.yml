@@ -36,9 +36,5 @@ minio:
   username: ${USERNAME_MINIO}
   password: ${PASSWORD_MINIO}
   bucket-name: ${BUCKET_NAME_MINIO}
-open-route-service:
-  api:
-    key: ${ORS_KEY}
-    endpoint: ${ORS_ENDPOINT}
-    profile: ${ORS_PROFILE}
+
 

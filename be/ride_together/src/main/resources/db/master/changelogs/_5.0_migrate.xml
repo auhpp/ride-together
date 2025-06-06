@@ -1,0 +1,45 @@
+<?xml version="1.1" encoding="UTF-8" standalone="no"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+    <changeSet author="auhpp (generated)" id="1749007600276-1">
+        <addColumn tableName="booking">
+            <column name="updated_at" type="TIMESTAMP(6) WITH TIME ZONE">
+                <constraints nullable="false"/>
+            </column>
+        </addColumn>
+        <rollback>
+            <dropColumn tableName="booking" columnName="updated_at"/>
+        </rollback>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1749022762194-1">
+        <addColumn tableName="booking">
+            <column name="seat" type="INTEGER">
+                <constraints nullable="false"/>
+            </column>
+        </addColumn>
+        <rollback>
+            <dropColumn tableName="booking" columnName="seat"/>
+        </rollback>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1749221020708-4">
+        <dropColumn columnName="distance" tableName="ride_post"/>
+        <rollback>
+            <addColumn tableName="ride_post">
+                <column name="distance" type="FLOAT(53)">
+                    <constraints nullable="false"/>
+                </column>
+            </addColumn>
+        </rollback>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1749221020708-5">
+        <dropColumn columnName="duration" tableName="ride_post"/>
+        <rollback>
+            <addColumn tableName="ride_post">
+                <column name="duration" type="FLOAT(53)">
+                    <constraints nullable="false"/>
+                </column>
+            </addColumn>
+        </rollback>
+    </changeSet>
+</databaseChangeLog>

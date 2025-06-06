@@ -6,7 +6,6 @@ import com.ride_together.enums.FolderType;
 import com.ride_together.exception.AppException;
 import com.ride_together.exception.ErrorCode;
 import com.ride_together.service.ImageService;
-import com.ride_together.util.SecurityUtil;
 import io.minio.*;
 import io.minio.errors.*;
 import io.minio.http.Method;
@@ -63,12 +62,11 @@ public class ImageServiceImp implements ImageService {
     }
 
     @Override
-    public String getImage(String fileName, String folder) throws ServerException, InsufficientDataException,
+    public String getImage(String fileName, String folder, String userEmail) throws ServerException, InsufficientDataException,
             ErrorResponseException, IOException, NoSuchAlgorithmException, InvalidKeyException,
             InvalidResponseException, XmlParserException, InternalException {
         if (FolderType.AVATAR.name().equals(folder)) {
-            String email = SecurityUtil.getCurrentUserLogin();
-            fileName = "avatar/" + email + "/" + fileName;
+            fileName = "avatar/" + userEmail + "/" + fileName;
         } else {
             throw new AppException(ErrorCode.FOLDER_TYPE_NOT_EXISTED);
         }

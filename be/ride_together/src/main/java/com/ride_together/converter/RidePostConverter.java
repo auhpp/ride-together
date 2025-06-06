@@ -15,6 +15,7 @@ import org.springframework.stereotype.Component;
 public class RidePostConverter {
     ModelMapper modelMapper;
     VehicleConverter vehicleConverter;
+    UserConverter userConverter;
 
     public RidePostResponse toResponse(RidePost ridePost) {
         RidePostResponse response = modelMapper.map(ridePost, RidePostResponse.class);
@@ -27,6 +28,7 @@ public class RidePostConverter {
                 .longitude(ridePost.getEndLocationCoordinates().getX())
                 .latitude(ridePost.getEndLocationCoordinates().getY())
                 .build());
+        response.setUser(userConverter.toResponse(ridePost.getVehicle().getUser()));
         return response;
     }
 }

@@ -38,4 +38,6 @@ public class RidePostRequest {
     String note;
 
     Long vehicleId;
+
+    String status;
 }

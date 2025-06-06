@@ -37,4 +37,10 @@ public class RidePostResource {
                 page, size);
         return ResponseEntity.status(HttpStatus.OK).body(response);
     }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteRidePost(@PathVariable("id") Long id) {
+        ridePostService.deleteRidePost(id);
+        return ResponseEntity.status(HttpStatus.OK).build();
+    }
 }

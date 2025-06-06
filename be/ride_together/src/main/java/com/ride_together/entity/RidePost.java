@@ -48,12 +48,6 @@ public class RidePost {
     @Column(columnDefinition = "TEXT")
     private String note;
 
-    @Column(nullable = false)
-    private Double duration;
-
-    @Column(nullable = false)
-    private Double distance;
-
     @Enumerated(EnumType.STRING)
     private RidePostStatus status;
 

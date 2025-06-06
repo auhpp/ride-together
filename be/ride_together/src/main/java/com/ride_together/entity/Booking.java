@@ -22,7 +22,13 @@ public class Booking {
     private BookingStatus status;
 
     @Column(nullable = false)
+    private Integer seat;
+
+    @Column(nullable = false)
     private ZonedDateTime createdAt;
+
+    @Column(nullable = false)
+    private ZonedDateTime updatedAt;
 
     @ManyToOne
     private Users user;

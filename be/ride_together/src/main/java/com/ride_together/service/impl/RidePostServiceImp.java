@@ -5,7 +5,6 @@ import com.ride_together.dto.request.RidePostRequest;
 import com.ride_together.dto.request.RidePostSearchRequest;
 import com.ride_together.dto.response.PageResponse;
 import com.ride_together.dto.response.RidePostResponse;
-import com.ride_together.dto.response.RouteResponse;
 import com.ride_together.entity.RidePost;
 import com.ride_together.enums.RidePostStatus;
 import com.ride_together.exception.AppException;
@@ -13,7 +12,6 @@ import com.ride_together.exception.ErrorCode;
 import com.ride_together.repository.RidePostRepository;
 import com.ride_together.repository.VehicleRepository;
 import com.ride_together.service.RidePostService;
-import com.ride_together.service.RouteService;
 import com.ride_together.util.StringUtil;
 import com.ride_together.util.ValidationUtils;
 import lombok.AccessLevel;
@@ -37,11 +35,9 @@ public class RidePostServiceImp implements RidePostService {
 
     VehicleRepository vehicleRepository;
 
-    RouteService routeService;
-
     RidePostConverter ridePostConverter;
 
-    Double DISTANCE_IN_METERS = 2000.0;
+    Double DISTANCE_IN_METERS = 10000.0;
 
     @Override
     @Transactional
@@ -69,6 +65,16 @@ public class RidePostServiceImp implements RidePostService {
                 ridePost.setVehicle(vehicleRepository.findById(
                         ridePostRequest.getVehicleId()
                 ).orElseThrow(() -> new AppException(ErrorCode.VEHICLE_NOT_EXISTED)));
+            //Update status
+            if (StringUtil.validate(ridePostRequest.getStatus())) {
+                if (ridePostRequest.getStatus().equals(RidePostStatus.COMPLETED.name())) {
+                    ridePost.setStatus(RidePostStatus.COMPLETED);
+                } else if (ridePostRequest.getStatus().equals(RidePostStatus.CANCELLED.name())) {
+                    ridePost.setStatus(RidePostStatus.CANCELLED);
+                } else if (ridePostRequest.getStatus().equals(RidePostStatus.IN_PROGRESS.name())) {
+                    ridePost.setStatus(RidePostStatus.IN_PROGRESS);
+                }
+            }
 
             boolean updateLocation = false;
             //Update start coordinates
@@ -82,7 +88,6 @@ public class RidePostServiceImp implements RidePostService {
                 Point startLoacationPoint = startLocationGeometryFactory.createPoint(startLocationCoordinate);
                 startLoacationPoint.setSRID(4326);
                 ridePost.setStartLocationCoordinates(startLoacationPoint);
-                updateLocation = true;
             }
             //Update end coordinates
             if (ridePostRequest.getEndLocationLongitude() != null
@@ -96,19 +101,6 @@ public class RidePostServiceImp implements RidePostService {
                         .createPoint(endLocationCoordinate);
                 endLoacationPoint.setSRID(4326);
                 ridePost.setEndLocationCoordinates(endLoacationPoint);
-                updateLocation = true;
-            }
-            //Update distance and duration
-            if (updateLocation) {
-                String source = ridePostRequest.getStartLocationLongitude() + ","
-                        + ridePostRequest.getStartLocationLatitude();
-                String destination = ridePostRequest.getEndLocationLongitude() + ","
-                        + ridePostRequest.getEndLocationLatitude();
-                RouteResponse routeResponse = routeService.calculateDurationDirections(
-                        source, destination
-                );
-                ridePost.setDistance(routeResponse.getDistance());
-                ridePost.setDuration(routeResponse.getDuration());
             }
             ridePost.setUpdatedAt(ZonedDateTime.now());
             ridePostRepository.save(ridePost);
@@ -145,16 +137,6 @@ public class RidePostServiceImp implements RidePostService {
                         .createPoint(endLocationCoordinate);
                 ridePost.setEndLocationCoordinates(endLoacationPoint);
 
-                //Create distance and duration
-                String source = ridePostRequest.getStartLocationLongitude() + ","
-                        + ridePostRequest.getStartLocationLatitude();
-                String destination = ridePostRequest.getEndLocationLongitude() + ","
-                        + ridePostRequest.getEndLocationLatitude();
-                RouteResponse routeResponse = routeService.calculateDurationDirections(
-                        source, destination
-                );
-                ridePost.setDistance(routeResponse.getDistance());
-                ridePost.setDuration(routeResponse.getDuration());
                 ridePost.setStatus(RidePostStatus.OPEN);
                 ridePostRepository.save(ridePost);
                 return ridePostConverter.toResponse(ridePost);
@@ -184,5 +166,18 @@ public class RidePostServiceImp implements RidePostService {
                         ridePostConverter::toResponse
                 ).toList())
                 .build();
+    }
+
+    @Override
+    @Transactional
+    public void deleteRidePost(Long id) {
+        RidePost ridePost = ridePostRepository.findById(id).orElseThrow(
+                () -> new AppException(ErrorCode.RIDE_POST_NOT_EXISTED)
+        );
+        if (ridePost.getBookings() == null || ridePost.getBookings().isEmpty()) {
+            ridePostRepository.delete(ridePost);
+        } else {
+            throw new AppException(ErrorCode.DELETE_FAIL);
+        }
     }
 }

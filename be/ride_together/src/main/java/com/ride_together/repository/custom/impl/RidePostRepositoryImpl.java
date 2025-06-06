@@ -18,21 +18,29 @@ public class RidePostRepositoryImpl implements RidePostRepositoryCustom {
     @PersistenceContext
     private EntityManager entityManager;
 
+    private void joinTable(RidePostSearchRequest req, StringBuilder query) {
+        if (req.getUserId() != null) {
+            query.append(" INNER JOIN vehicle v on v.id = rp.vehicle_id ");
+        }
+    }
+
     private void handleQuery(RidePostSearchRequest req, StringBuilder where, Map<String, Object> params) {
         if (req.getStartLocationLatitude() != null && req.getStartLocationLongitude() != null) {
             where.append(" AND ST_DWithin(" +
-                    "rp.start_location_coordinates, " +
-                    "ST_SetSRID(ST_MakePoint(:startLongitude,:startLatitude), 4326), " +
-                    ":distanceInMeters) ");
+                    "  ST_Transform(rp.start_location_coordinates, 3857)," +
+                    "  ST_Transform(ST_SetSRID(ST_MakePoint(:startLongitude, :startLatitude), 4326), 3857)," +
+                    "  :distanceInMeters" +
+                    ")");
             params.put("startLongitude", req.getStartLocationLongitude());
             params.put("startLatitude", req.getStartLocationLatitude());
             params.put("distanceInMeters", req.getDistanceInMeters());
         }
         if (req.getEndLocationLatitude() != null && req.getEndLocationLongitude() != null) {
             where.append(" AND ST_DWithin(" +
-                    "rp.end_location_coordinates, " +
-                    "ST_SetSRID(ST_MakePoint(:endLongitude, :endLatitude), 4326)," +
-                    " :distanceInMeters) ");
+                    "  ST_Transform(rp.end_location_coordinates, 3857)," +
+                    "  ST_Transform(ST_SetSRID(ST_MakePoint(:endLongitude, :endLatitude), 4326), 3857)," +
+                    "  :distanceInMeters" +
+                    ") ");
             params.put("endLongitude", req.getEndLocationLongitude());
             params.put("endLatitude", req.getEndLocationLatitude());
             params.put("distanceInMeters", req.getDistanceInMeters());
@@ -45,16 +53,25 @@ public class RidePostRepositoryImpl implements RidePostRepositoryCustom {
             where.append(" AND rp.seat >= :seat ");
             params.put("seat", req.getSeat());
         }
+        if (req.getId() != null) {
+            where.append(" AND rp.id = :id ");
+            params.put("id", req.getId());
+        }
+        if (req.getUserId() != null) {
+            where.append(" AND v.user_id = :userId ");
+            params.put("userId", req.getUserId());
+        }
     }
 
     @Override
     public PageResponse<RidePost> findWithinDistance(RidePostSearchRequest ridePostRequest, int page, int size) {
         StringBuilder query = new StringBuilder(" SELECT rp.* FROM ride_post rp ");
+        joinTable(ridePostRequest, query);
         StringBuilder where = new StringBuilder(" WHERE 1 = 1 ");
         Map<String, Object> params = new HashMap<>();
         handleQuery(ridePostRequest, where, params);
         query.append(where);
-
+        query.append(" ORDER BY rp.created_at DESC");
         Query countQuery = entityManager.createNativeQuery(query.toString());
         Query dataQuery = entityManager.createNativeQuery(query.toString(), RidePost.class)
                 .setFirstResult((page - 1) * size)

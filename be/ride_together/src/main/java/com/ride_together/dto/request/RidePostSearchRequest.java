@@ -26,4 +26,7 @@ public class RidePostSearchRequest {
 
     Double distanceInMeters;
 
+    Long userId;
+
+    Long id;
 }

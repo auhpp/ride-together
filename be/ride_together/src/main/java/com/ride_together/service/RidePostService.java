@@ -10,4 +10,6 @@ public interface RidePostService {
 
     PageResponse<RidePostResponse> findRidePost(RidePostSearchRequest ridePostRequest,
                                                 int page, int size);
+
+    void deleteRidePost(Long id);
 }
