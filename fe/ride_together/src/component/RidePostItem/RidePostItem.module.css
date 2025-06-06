@@ -1,0 +1,16 @@
+.star,
+.rating {
+  color: var(--yellow-star);
+}
+
+.info-label {
+  color: var(--grey-text);
+}
+
+.price {
+  color: var(--red-price);
+}
+
+.ride-post {
+  cursor: pointer;
+}

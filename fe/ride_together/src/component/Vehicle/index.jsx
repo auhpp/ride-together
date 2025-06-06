@@ -12,7 +12,7 @@ import { deleteVehicle } from "../../services/vehicleService";
 const cn = classNames.bind(style);
 
 export default function Vehicle({
-    vehicle, isUpdate, setIsUpdate
+    vehicle, isUpdate, setIsUpdate, isEdit, error, setError
 }) {
     const [vehicleOpen, setVehicleOpen] = React.useState(false);
     const [showModalDelete, setShowModalDelete] = useState(false);
@@ -20,14 +20,19 @@ export default function Vehicle({
     //Delete vehicle
     async function handleDelete() {
         try {
+            setShowModalDelete(false)
             const data = await deleteVehicle({
                 id: vehicle.id
             });
             if (data.code == 200) {
                 setIsUpdate(!isUpdate)
             }
+            else {
+                setError(true)
+            }
 
         } catch (error) {
+            setError(true)
             console.error("Error deleting vehicle:", error);
         }
     };
@@ -52,10 +57,14 @@ export default function Vehicle({
                     <div>{vehicle?.color}, {vehicle?.seat} chỗ</div>
                 </Grid>
             </Grid>
-            <Grid container alignItems={"center"} spacing={2}>
-                <BorderColorIcon onClick={() => setVehicleOpen(true)} style={{ "cursor": "pointer" }} />
-                <DeleteIcon onClick={() => setShowModalDelete(true)} />
-            </Grid>
+            {
+                isEdit && (
+                    <Grid container alignItems={"center"} spacing={2}>
+                        <BorderColorIcon onClick={() => setVehicleOpen(true)} style={{ "cursor": "pointer" }} />
+                        <DeleteIcon onClick={() => setShowModalDelete(true)} />
+                    </Grid>
+                )
+            }
             <VehicleForm
                 open={vehicleOpen}
                 setOpen={setVehicleOpen}

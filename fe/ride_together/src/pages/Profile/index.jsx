@@ -1,4 +1,4 @@
-import { Box, Grid, Pagination, Tab, Tabs } from "@mui/material";
+import { Alert, Box, Grid, Pagination, Tab, Tabs } from "@mui/material";
 import style from "./Profile.module.css";
 import Avatar from "../../component/Avatar";
 import classNames from "classnames/bind";
@@ -10,6 +10,11 @@ import ContactInfo from "../../component/ContactInfo";
 import VehicleForm from "../../component/VehicleForm";
 import Vehicle from "../../component/Vehicle";
 import { getVehicles } from "../../services/vehicleService";
+import { findRidePost } from "../../services/ridePostService";
+import { getMyInfo } from "../../services/userService";
+import RidePostItem from "../../component/RidePostItem";
+import { useLocation, useNavigate } from "react-router-dom";
+import { getImage } from "../../services/imageService";
 const cn = classNames.bind(style);
 
 //create Tab
@@ -30,7 +35,6 @@ function CustomTabPanel(props) {
 }
 
 export default function Profile() {
-    const [value, setValue] = React.useState(0);
     const [open, setOpen] = React.useState(false);
     const [vehicleOpen, setVehicleOpen] = React.useState(false);
     const [isUpdate, setIsUpdate] = useState(false)
@@ -38,11 +42,60 @@ export default function Profile() {
     var [totalPage, setTotalPage] = useState(1);
     var [currentPage, setCurrentPage] = useState(1);
     var [pageSize, setPageSize] = useState(10);
+    var [ridePosts, setRidePosts] = useState([]);
+    var [totalPageRidePost, setTotalPageRidePost] = useState(1);
+    var [currentPageRidePost, setCurrentPageRidePost] = useState(1);
+    var [pageSizeRidePost, setPageSizeRidePost] = useState(10);
+    const [user, setUser] = React.useState();
+    const location = useLocation();
+    const searchParams = new URLSearchParams(location.search)
+    const value = searchParams.get("type") ? parseInt(searchParams.get("type")) : 0;
+    const navigate = useNavigate()
+    const [vehicleError, setVehicleError] = useState()
+    const [avatarSrc, setAvatarSrc] = React.useState(undefined);
+
+    React.useEffect(() => {
+        (async () => {
+            if (user) {
+                const avatarUrl = user.avatar;
+                const lastSlashIndex = avatarUrl.lastIndexOf("/");
+                const fileName = avatarUrl.substring(lastSlashIndex + 1);
+                const image = await getImage({
+                    folder: "AVATAR",
+                    fileName: fileName,
+                    userEmail: user.email
+                });
+                if (image) {
+                    setAvatarSrc(image);
+                }
+            }
+        })();
+    }, [user]
+    )
 
     //Change tab
     const handleChange = (event, newValue) => {
-        setValue(newValue);
+        navigate(
+            `?${new URLSearchParams({
+                type: newValue
+            })}`
+        )
     };
+
+    //Get user info
+    React.useEffect(() => {
+        (async () => {
+            try {
+                const data = await getMyInfo();
+                console.log("User info:", data);
+                if (data.code === 200) {
+                    setUser(data.result)
+                }
+            } catch (error) {
+                console.error("Error fetching user info:", error);
+            }
+        })();
+    }, []);
 
     //Get vehicles
     useEffect(() => {
@@ -68,11 +121,38 @@ export default function Profile() {
     const handleChangePagination = (e, p) => {
         setCurrentPage(p);
     }
+
+    //Get ride posts
+    useEffect(() => {
+        (async () => {
+            try {
+                if (user) {
+                    const data = await findRidePost({
+                        userId: user?.id,
+                        page: currentPage, size: pageSize
+                    });
+                    console.log("data ride post ", data)
+                    if (data.result?.data) {
+                        setRidePosts(data.result?.data)
+                        setTotalPageRidePost(data.result.totalPage)
+                        setCurrentPageRidePost(data.result.currentPage)
+                        setPageSizeRidePost(data.result.pageSize)
+                    }
+                }
+            } catch (error) {
+                console.error("Error fetching data:", error);
+            }
+        })()
+    }, [currentPageRidePost, user])
+
     return (
         <>
             <Grid container spacing={2} className={cn("main-content")}>
                 <Grid size={3} className={cn("avatar")}>
-                    <Avatar isEdit={true} width={100} height={100} />
+                    <Avatar
+                        avatarSrc={avatarSrc}
+                        setAvatarSrc={setAvatarSrc}
+                        isEdit={true} width={100} height={100} />
                 </Grid>
                 <Grid size={9}>
                     <Grid size={12}>
@@ -94,8 +174,12 @@ export default function Profile() {
                             </CustomTabPanel>
                             <CustomTabPanel value={value} index={1}>
                                 <Grid container justifyContent={"end"}
-                                    marginBottom={1}
+                                    marginBottom={1} alignItems={"center"} spacing={2}
                                 >
+                                    {
+                                        vehicleError &&
+                                        <Alert severity="error">Xe này đã được hoạt động</Alert>
+                                    }
                                     <AddCircleOutlineIcon
                                         titleAccess="Thêm xe"
                                         onClick={() => setVehicleOpen(true)}
@@ -116,6 +200,8 @@ export default function Profile() {
                                                         vehicle={vehicle}
                                                         isUpdate={isUpdate}
                                                         setIsUpdate={setIsUpdate}
+                                                        isEdit={true}
+                                                        setError={setVehicleError}
                                                     />
                                                 </Grid>
                                             )
@@ -137,7 +223,28 @@ export default function Profile() {
                                 }
                             </CustomTabPanel>
                             <CustomTabPanel value={value} index={2}>
-                                Item Three
+                                {
+                                    ridePosts.map(
+                                        it => (
+                                            <RidePostItem
+                                                ridePost={it}
+                                                isNavigate={true}
+                                            />
+                                        )
+                                    )
+                                }
+                                {
+                                    ridePosts.length != 0 &&
+                                    <Pagination
+                                        count={totalPageRidePost}
+                                        size="large"
+                                        page={currentPageRidePost}
+                                        shape="rounded"
+                                        color="primary"
+                                        onChange={handleChangePagination}
+                                        className={cn("pagination")}
+                                    />
+                                }
                             </CustomTabPanel>
                         </Box>
                     </Grid>

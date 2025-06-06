@@ -2,7 +2,7 @@ import { TextField } from "@mui/material";
 
 
 export default function NumberInput({
-    number, setNumber
+    number, setNumber, 
 }) {
     return (
         <>

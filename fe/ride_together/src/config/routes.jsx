@@ -3,5 +3,9 @@ export const routes = {
     register: "/register",
     resetPassword: "/password/reset",
     home: "/",
-    profile: "/profile"
+    profile: "/profile",
+    driver: "/driver",
+    createRidePost: "/ride_post",
+    ridePostDetail: "/ride_post/:id",
+    trip: "/post"
 };

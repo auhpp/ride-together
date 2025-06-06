@@ -1,0 +1,16 @@
+.note {
+  border: 1px solid var(--grey-border);
+  padding: 10px;
+  border-radius: 4px;
+}
+.car-item,
+.info-item {
+  border: 1px solid var(--grey-border);
+  border-radius: 8px;
+  padding: 8px;
+  margin-bottom: 10px;
+}
+
+.inner-content {
+  padding-top: 20px;
+}

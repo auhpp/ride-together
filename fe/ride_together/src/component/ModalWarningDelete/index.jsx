@@ -13,7 +13,7 @@ export default function ModalWarningDelete({ show, setShow, onCLickAgree, messag
             onClose={() => setShow(false)}
             fullWidth={true}
             maxWidth={"xs"}
-            
+
         >
             <DialogTitle>
                 <Typography variant="h6" color="error">

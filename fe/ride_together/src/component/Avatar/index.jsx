@@ -10,41 +10,41 @@ import { getImage } from '../../services/imageService';
 const cn = classNames.bind(style);
 
 export default function Avatar(
-    { isEdit, width, height }
+    { isEdit, width, height, setAvatarSrc, avatarSrc }
 ) {
-    const [avatarSrc, setAvatarSrc] = React.useState(undefined);
+    // const [avatarSrc, setAvatarSrc] = React.useState(undefined);
     const [error, setError] = React.useState(false)
-    //Get user info and get image
-    React.useEffect(() => {
-        (async () => {
-            try {
-                const data = await getMyInfo();
-                console.log("User info:", data);
+    // //Get user info and get image
+    // React.useEffect(() => {
+    //     (async () => {
+    //         try {
+    //             const data = await getMyInfo();
+    //             console.log("User info:", data);
 
-                if (data.code === 200) {
-                    const avatarUrl = data.result.avatar;
-                    const lastSlashIndex = avatarUrl.lastIndexOf("/");
-                    const fileName = avatarUrl.substring(lastSlashIndex + 1);
+    //             if (data.code === 200) {
+    //                 const avatarUrl = data.result.avatar;
+    //                 const lastSlashIndex = avatarUrl.lastIndexOf("/");
+    //                 const fileName = avatarUrl.substring(lastSlashIndex + 1);
 
-                    console.log("fileName =", fileName);
+    //                 console.log("fileName =", fileName);
 
-                    const image = await getImage({
-                        folder: "AVATAR",
-                        fileName: fileName
-                    });
+    //                 const image = await getImage({
+    //                     folder: "AVATAR",
+    //                     fileName: fileName
+    //                 });
 
-                    console.log("image", image);
+    //                 console.log("image", image);
 
-                    if (image) {
-                        setAvatarSrc(image);
-                    }
-                }
-            } catch (error) {
-                console.error("Error fetching avatar:", error);
-                setAvatarSrc(undefined);
-            }
-        })();
-    }, []);
+    //                 if (image) {
+    //                     setAvatarSrc(image);
+    //                 }
+    //             }
+    //         } catch (error) {
+    //             console.error("Error fetching avatar:", error);
+    //             setAvatarSrc(undefined);
+    //         }
+    //     })();
+    // }, []);
 
     //Change user avatar
     async function handleAvatarChange(event) {
@@ -84,7 +84,7 @@ export default function Avatar(
                     <ButtonBase
                         component="label"
                         role={undefined}
-                        tabIndex={-1} 
+                        tabIndex={-1}
                         aria-label="Avatar image"
                         sx={{
                             borderRadius: '40px',

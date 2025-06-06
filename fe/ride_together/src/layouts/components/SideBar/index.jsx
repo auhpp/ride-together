@@ -13,13 +13,18 @@ import { routes } from '../../../config/routes';
 import { useNavigate } from 'react-router-dom'
 import Avatar from '../../../component/Avatar';
 import AvatarMaterial from '@mui/material/Avatar';
-
+import LocalTaxiIcon from '@mui/icons-material/LocalTaxi';
+import SearchIcon from '@mui/icons-material/Search';
+import { getMyInfo } from '../../../services/userService';
+import { getImage } from '../../../services/imageService';
 const drawerWidth = 240;
 
 export default function SideBar() {
     const [mobileOpen, setMobileOpen] = React.useState(false);
     const [isClosing, setIsClosing] = React.useState(false);
     const navigate = useNavigate();
+    const [avatarSrc, setAvatarSrc] = React.useState(undefined);
+    const [user, setUser] = React.useState();
 
     const handleDrawerClose = () => {
         setIsClosing(true);
@@ -29,6 +34,39 @@ export default function SideBar() {
     const handleDrawerTransitionEnd = () => {
         setIsClosing(false);
     };
+    React.useEffect(() => {
+        (async () => {
+            if (user) {
+                const avatarUrl = user.avatar;
+                const lastSlashIndex = avatarUrl.lastIndexOf("/");
+                const fileName = avatarUrl.substring(lastSlashIndex + 1);
+                const image = await getImage({
+                    folder: "AVATAR",
+                    fileName: fileName,
+                    userEmail: user.email
+                });
+                if (image) {
+                    setAvatarSrc(image);
+                }
+            }
+        })();
+    }, [user]
+    )
+
+    //Get user info
+    React.useEffect(() => {
+        (async () => {
+            try {
+                const data = await getMyInfo();
+                console.log("User info:", data);
+                if (data.code === 200) {
+                    setUser(data.result)
+                }
+            } catch (error) {
+                console.error("Error fetching user info:", error);
+            }
+        })();
+    }, []);
 
     // const handleDrawerToggle = () => {
     //     if (!isClosing) {
@@ -39,8 +77,23 @@ export default function SideBar() {
     const drawers = [
         {
             id: 1,
+            name: "Tìm chuyến",
+            icon: <SearchIcon sx={{ width: "30px", height: "30px" }} />,
+            route: routes.trip
+        },
+        {
+            id: 2,
+            name: "Tài xế",
+            icon: <LocalTaxiIcon sx={{ width: "30px", height: "30px" }} />,
+            route: routes.driver
+        },
+        {
+            id: 3,
             name: "Tài khoản",
-            icon: <Avatar isEdit={false} width={40} height={40} />,
+            icon: <Avatar
+                avatarSrc={avatarSrc}
+                setAvatarSrc={setAvatarSrc}
+                isEdit={false} width={40} height={40} />,
             route: routes.profile
         }
     ]
@@ -55,7 +108,7 @@ export default function SideBar() {
                 {drawers.map((item, index) => (
                     <ListItem onClick={() => navigate(item.route)} key={item.id} disablePadding>
                         <ListItemButton>
-                            <ListItemIcon>
+                            <ListItemIcon style={{ "justifyContent": "center" }}>
                                 {item.icon}
                             </ListItemIcon>
                             <ListItemText primary={item.name} />
