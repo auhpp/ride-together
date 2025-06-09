@@ -23,8 +23,11 @@ public class Review {
     private Integer rating;
 
     @Column(nullable = false)
-    private ZonedDateTime zonedDateTime;
+    private ZonedDateTime createdAt;
 
     @ManyToOne
     private Users user;
+
+    @ManyToOne
+    private RidePost ridePost;
 }

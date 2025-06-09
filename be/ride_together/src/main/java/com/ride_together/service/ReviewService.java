@@ -1,0 +1,11 @@
+package com.ride_together.service;
+
+import com.ride_together.dto.request.ReviewRequest;
+import com.ride_together.dto.response.PageResponse;
+import com.ride_together.dto.response.ReviewResponse;
+
+public interface ReviewService {
+    ReviewResponse createReview(ReviewRequest reviewRequest) throws IllegalAccessException;
+
+    PageResponse<ReviewResponse> getReviews(Long userId, int page, int size);
+}

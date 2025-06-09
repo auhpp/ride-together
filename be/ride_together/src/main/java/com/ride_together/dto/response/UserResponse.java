@@ -38,4 +38,6 @@ public class UserResponse {
     ZonedDateTime createdAt;
 
     String status;
+
+    Float rating;
 }

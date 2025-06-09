@@ -28,5 +28,7 @@ public class RidePostSearchRequest {
 
     Long userId;
 
+    Long customerId;
+
     Long id;
 }

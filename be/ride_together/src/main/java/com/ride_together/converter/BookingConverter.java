@@ -14,10 +14,11 @@ import org.springframework.stereotype.Component;
 public class BookingConverter {
     ModelMapper modelMapper;
     UserConverter userConverter;
+    RidePostConverter ridePostConverter;
 
     public BookingResponse toResponse(Booking booking) {
         BookingResponse response = modelMapper.map(booking, BookingResponse.class);
-        response.setRidePostId(booking.getRidePost().getId());
+        response.setRidePost(ridePostConverter.toResponse(booking.getRidePost()));
         response.setUser(userConverter.toResponse(booking.getUser()));
         return response;
     }

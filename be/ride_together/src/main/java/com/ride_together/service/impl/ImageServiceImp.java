@@ -45,6 +45,7 @@ public class ImageServiceImp implements ImageService {
                     !Objects.equals(contentType, "image/png")) {
                 throw new AppException(ErrorCode.IMAGE_TYPE_NOT_SUPPORTED);
             }
+            //Put file to Minio
             InputStream inputStream = file.getInputStream();
             ObjectWriteResponse objectWriteResponse = minioClient.putObject(
                     PutObjectArgs.builder()

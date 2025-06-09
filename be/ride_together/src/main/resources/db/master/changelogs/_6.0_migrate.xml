@@ -1,0 +1,45 @@
+<?xml version="1.1" encoding="UTF-8" standalone="no"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet author="auhpp (generated)" id="1749436716360-1">
+        <addColumn tableName="review">
+            <column name="created_at" type="TIMESTAMP(6) WITH TIME ZONE">
+                <constraints nullable="false"/>
+            </column>
+        </addColumn>
+        <rollback>
+            <dropColumn tableName="review" columnName="created_at"/>
+        </rollback>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1749436716360-5">
+        <dropColumn columnName="zoned_date_time" tableName="review"/>
+    </changeSet>
+
+    <changeSet author="auhpp (generated)" id="1749437165219-1">
+        <addColumn tableName="review">
+            <column name="ride_post_id" type="BIGINT"/>
+        </addColumn>
+        <rollback>
+            <dropColumn tableName="review" columnName="ride_post_id"/>
+        </rollback>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1749437165219-2">
+        <addForeignKeyConstraint
+                baseColumnNames="ride_post_id"
+                baseTableName="review"
+                constraintName="FK500cg4jlgopd97rb5d64xslgm"
+                deferrable="false"
+                initiallyDeferred="false"
+                referencedColumnNames="id"
+                referencedTableName="ride_post"
+                validate="true"/>
+
+        <rollback>
+            <dropForeignKeyConstraint
+                    baseTableName="review"
+                    constraintName="FK500cg4jlgopd97rb5d64xslgm"/>
+        </rollback>
+    </changeSet>
+</databaseChangeLog>

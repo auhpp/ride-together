@@ -2,7 +2,9 @@ package com.ride_together.service.impl;
 
 import com.ride_together.converter.BookingConverter;
 import com.ride_together.dto.request.BookingRequest;
+import com.ride_together.dto.request.BookingSearchRequest;
 import com.ride_together.dto.response.BookingResponse;
+import com.ride_together.dto.response.PageResponse;
 import com.ride_together.entity.Booking;
 import com.ride_together.entity.RidePost;
 import com.ride_together.entity.Users;
@@ -13,11 +15,18 @@ import com.ride_together.exception.ErrorCode;
 import com.ride_together.repository.BookingRepository;
 import com.ride_together.repository.RidePostRepository;
 import com.ride_together.repository.UserRepository;
+import com.ride_together.repository.specification.BaseSpecification;
+import com.ride_together.repository.specification.SearchCriteria;
 import com.ride_together.service.BookingService;
 import com.ride_together.util.SecurityUtil;
+import com.ride_together.util.StringUtil;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -40,9 +49,7 @@ public class BookingServiceImp implements BookingService {
             Booking booking = bookingRepository.findById(bookingRequest.getBookingId()).orElseThrow(
                     () -> new AppException(ErrorCode.BOOKING_NOT_EXISTED)
             );
-            RidePost ridePost = ridePostRepository.findById(bookingRequest.getRidePostId()).orElseThrow(
-                    () -> new AppException(ErrorCode.RIDE_POST_NOT_EXISTED)
-            );
+            RidePost ridePost = booking.getRidePost();
             booking.setUpdatedAt(ZonedDateTime.now());
             String email = SecurityUtil.getCurrentUserLogin();
             boolean isOwner = email.equals(ridePost.getVehicle().getUser().getEmail());
@@ -50,8 +57,12 @@ public class BookingServiceImp implements BookingService {
                 if (bookingRequest.getStatus().equals(BookingStatus.CONFIRM.name()) &&
                         booking.getStatus().equals(BookingStatus.WAIT)
                 ) {
-                    if (getSeatAvailable(ridePost) > 0) {
+                    int seatAvailable = getSeatAvailable(ridePost);
+                    if (seatAvailable > 0
+                            && bookingRequest.getSeat() <= seatAvailable) {
                         booking.setStatus(BookingStatus.CONFIRM);
+                    } else {
+                        throw new AppException(ErrorCode.SEAT_NOT_AVAILABLE);
                     }
                 } else if (bookingRequest.getStatus().equals(BookingStatus.CANCEL.name())
                         && booking.getStatus().equals(BookingStatus.WAIT)
@@ -75,9 +86,12 @@ public class BookingServiceImp implements BookingService {
             RidePost ridePost = ridePostRepository.findById(bookingRequest.getRidePostId()).orElseThrow(
                     () -> new AppException(ErrorCode.RIDE_POST_NOT_EXISTED)
             );
+            //Check if ride pót status is OPEN
             if (!ridePost.getStatus().equals(RidePostStatus.OPEN)) {
                 throw new AppException(ErrorCode.RIDE_POST_NOT_OPEN);
             }
+
+            //Check if the customer has a reservation
             Users member = userRepository.findById(bookingRequest.getMemberId()).orElseThrow(
                     () -> new AppException(ErrorCode.USER_NOT_EXISTED)
             );
@@ -85,15 +99,14 @@ public class BookingServiceImp implements BookingService {
                     it -> it.getUser().getId().equals(member.getId())
             );
             if (memberExisted) throw new AppException(ErrorCode.BOOKING_ALREADY);
+
+            //Check if ride post seats are available
             int seatAvailable = getSeatAvailable(ridePost);
             if (seatAvailable < bookingRequest.getSeat()
-                    || bookingRequest.getSeat() == 0) {
+                    || bookingRequest.getSeat() == 0 || seatAvailable == 0) {
                 throw new AppException(ErrorCode.SEAT_NOT_AVAILABLE);
             }
-            if (seatAvailable == bookingRequest.getSeat()) {
-                ridePost.setStatus(RidePostStatus.IN_PROGRESS);
-                ridePostRepository.save(ridePost);
-            }
+
             Booking booking = new Booking();
             booking.setCreatedAt(ZonedDateTime.now());
             booking.setUpdatedAt(ZonedDateTime.now());
@@ -106,6 +119,70 @@ public class BookingServiceImp implements BookingService {
         }
     }
 
+    @Override
+    public PageResponse<BookingResponse> findBooking(BookingSearchRequest bookingSearchRequest,
+                                                     int page, int size) {
+        Specification<Booking> spec = Specification.where(
+                (root, query, criteriaBuilder) ->
+                        criteriaBuilder.conjunction());
+        if (StringUtil.validate(bookingSearchRequest.getStatus())) {
+            BaseSpecification<Booking> specStatus = new BaseSpecification<>(
+                    SearchCriteria.builder()
+                            .key("status")
+                            .value(bookingSearchRequest.getStatus())
+                            .operation("=")
+                            .build()
+            );
+            spec = spec.and(specStatus);
+        }
+        if (bookingSearchRequest.getCustomerId() != null) {
+            BaseSpecification<Booking> specCustomerId = new BaseSpecification<>(
+                    SearchCriteria.builder()
+                            .key("id")
+                            .nameObject("user")
+                            .value(bookingSearchRequest.getCustomerId())
+                            .operation("=")
+                            .build()
+            );
+            spec = spec.and(specCustomerId);
+        }
+        if (bookingSearchRequest.getId() != null) {
+            BaseSpecification<Booking> specId = new BaseSpecification<>(
+                    SearchCriteria.builder()
+                            .key("id")
+                            .value(bookingSearchRequest.getId())
+                            .operation("=")
+                            .build()
+            );
+            spec = spec.and(specId);
+        }
+        if (bookingSearchRequest.getRidePostId() != null) {
+            BaseSpecification<Booking> specRidePostId = new BaseSpecification<>(
+                    SearchCriteria.builder()
+                            .key("id")
+                            .nameObject("ridePost")
+                            .value(bookingSearchRequest.getRidePostId())
+                            .operation("=")
+                            .build()
+            );
+            spec = spec.and(specRidePostId);
+        }
+        Pageable pageable = PageRequest.of(page - 1, size);
+        Page<Booking> bookings = bookingRepository.findAll(spec, pageable);
+        return PageResponse.<BookingResponse>builder()
+                .currentPage(page)
+                .totalElements(bookings.getTotalElements())
+                .totalPage(bookings.getTotalPages())
+                .pageSize(bookings.getSize())
+                .data(
+                        bookings.stream().map(
+                                bookingConverter::toResponse
+                        ).toList()
+                )
+                .build();
+    }
+
+    @Override
     public int getSeatAvailable(RidePost ridePost) {
         int seat = ridePost.getSeat();
         Integer member = 0;

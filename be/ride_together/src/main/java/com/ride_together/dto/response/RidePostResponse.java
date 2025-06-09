@@ -23,6 +23,8 @@ public class RidePostResponse {
 
     Integer seat;
 
+    Integer seatAvailable;
+
     String startLocation;
 
     PointResponse startLocationCoordinates;
@@ -46,4 +48,6 @@ public class RidePostResponse {
     VehicleResponse vehicle;
 
     UserResponse user;
+
+    String status;
 }

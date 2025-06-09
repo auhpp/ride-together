@@ -1,0 +1,16 @@
+package com.ride_together.repository;
+
+import com.ride_together.entity.Review;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.stereotype.Repository;
+
+@Repository
+public interface ReviewRepository extends JpaRepository<Review, Long> {
+    @Query(value = "select r.* from review r inner join ride_post rp on rp.id = r.ride_post_id " +
+            " inner join vehicle v on v.id = rp.vehicle_id " +
+            " where v.user_id = :userId ", nativeQuery = true)
+    Page<Review> findByRidePostUserId(Long userId, Pageable pageable);
+}

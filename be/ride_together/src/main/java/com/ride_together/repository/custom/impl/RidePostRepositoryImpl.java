@@ -22,6 +22,12 @@ public class RidePostRepositoryImpl implements RidePostRepositoryCustom {
         if (req.getUserId() != null) {
             query.append(" INNER JOIN vehicle v on v.id = rp.vehicle_id ");
         }
+        if (req.getCustomerId() != null) {
+            query.append(" INNER JOIN booking b on b.ride_post_id = rp.id ");
+        }
+        if (req.getSeat() != null) {
+            query.append(" LEFT JOIN booking b on b.ride_post_id = rp.id AND b.status IN ('WAIT', 'CONFIRM')");
+        }
     }
 
     private void handleQuery(RidePostSearchRequest req, StringBuilder where, Map<String, Object> params) {
@@ -49,10 +55,7 @@ public class RidePostRepositoryImpl implements RidePostRepositoryCustom {
             where.append(" AND rp.departure_date = :departureDate ");
             params.put("departureDate", req.getDepartureDate());
         }
-        if (req.getSeat() != null) {
-            where.append(" AND rp.seat >= :seat ");
-            params.put("seat", req.getSeat());
-        }
+
         if (req.getId() != null) {
             where.append(" AND rp.id = :id ");
             params.put("id", req.getId());
@@ -60,6 +63,13 @@ public class RidePostRepositoryImpl implements RidePostRepositoryCustom {
         if (req.getUserId() != null) {
             where.append(" AND v.user_id = :userId ");
             params.put("userId", req.getUserId());
+        }
+        if (req.getCustomerId() != null) {
+            where.append(" AND b.user_id = :customerId ");
+            params.put("customerId", req.getCustomerId());
+        }
+        if (req.getSeat() != null) {
+            where.append("  AND rp.status = 'OPEN' ");
         }
     }
 
@@ -71,6 +81,11 @@ public class RidePostRepositoryImpl implements RidePostRepositoryCustom {
         Map<String, Object> params = new HashMap<>();
         handleQuery(ridePostRequest, where, params);
         query.append(where);
+        query.append(" GROUP BY rp.id ");
+        if (ridePostRequest.getSeat() != null) {
+            query.append(" HAVING (rp.seat - COALESCE(SUM(b.seat), 0)) >= :seat ");
+            params.put("seat", ridePostRequest.getSeat());
+        }
         query.append(" ORDER BY rp.created_at DESC");
         Query countQuery = entityManager.createNativeQuery(query.toString());
         Query dataQuery = entityManager.createNativeQuery(query.toString(), RidePost.class)

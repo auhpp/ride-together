@@ -71,12 +71,11 @@ public class RidePostServiceImp implements RidePostService {
                     ridePost.setStatus(RidePostStatus.COMPLETED);
                 } else if (ridePostRequest.getStatus().equals(RidePostStatus.CANCELLED.name())) {
                     ridePost.setStatus(RidePostStatus.CANCELLED);
-                } else if (ridePostRequest.getStatus().equals(RidePostStatus.IN_PROGRESS.name())) {
+                    } else if (ridePostRequest.getStatus().equals(RidePostStatus.IN_PROGRESS.name())) {
                     ridePost.setStatus(RidePostStatus.IN_PROGRESS);
                 }
             }
 
-            boolean updateLocation = false;
             //Update start coordinates
             if (ridePostRequest.getStartLocationLongitude() != null
                     && ridePostRequest.getStartLocationLatitude() != null) {

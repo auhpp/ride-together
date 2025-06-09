@@ -3,6 +3,7 @@ package com.ride_together.converter;
 import com.ride_together.dto.response.PointResponse;
 import com.ride_together.dto.response.RidePostResponse;
 import com.ride_together.entity.RidePost;
+import com.ride_together.enums.BookingStatus;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -29,6 +30,16 @@ public class RidePostConverter {
                 .latitude(ridePost.getEndLocationCoordinates().getY())
                 .build());
         response.setUser(userConverter.toResponse(ridePost.getVehicle().getUser()));
+        int seatAvailable = ridePost.getSeat();
+        if (ridePost.getBookings() != null && !ridePost.getBookings().isEmpty()) {
+            seatAvailable = ridePost.getSeat() - ridePost.getBookings().stream().filter(
+                    it -> !it.getStatus().equals(BookingStatus.WAIT) &&
+                            !it.getStatus().equals(BookingStatus.CANCEL)
+            ).reduce(
+                    0, (acc, res) -> acc + res.getSeat(), Integer::sum
+            );
+        }
+        response.setSeatAvailable(seatAvailable);
         return response;
     }
 }

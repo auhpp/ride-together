@@ -13,7 +13,7 @@ import java.time.ZonedDateTime;
 @NoArgsConstructor
 public class BookingResponse {
     Long id;
-    Long ridePostId;
+    RidePostResponse ridePost;
     ZonedDateTime createdAt;
     String status;
     UserResponse user;
