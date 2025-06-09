@@ -4,12 +4,15 @@ import App from './App';
 import reportWebVitals from './reportWebVitals';
 import { BrowserRouter } from 'react-router-dom';
 import GlobalStyles from './component/GlobalStyles';
+import { AuthProvider } from './context/AuthContext';
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
    <BrowserRouter>
         <GlobalStyles>
-          <App />
+          <AuthProvider>
+            <App />
+          </AuthProvider>
         </GlobalStyles>
     </BrowserRouter>
 );

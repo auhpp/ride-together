@@ -17,6 +17,9 @@ import LocalTaxiIcon from '@mui/icons-material/LocalTaxi';
 import SearchIcon from '@mui/icons-material/Search';
 import { getMyInfo } from '../../../services/userService';
 import { getImage } from '../../../services/imageService';
+import MapIcon from '@mui/icons-material/Map';
+import LogoutIcon from '@mui/icons-material/Logout';
+import { AuthContext } from '../../../context/AuthContext';
 const drawerWidth = 240;
 
 export default function SideBar() {
@@ -24,8 +27,8 @@ export default function SideBar() {
     const [isClosing, setIsClosing] = React.useState(false);
     const navigate = useNavigate();
     const [avatarSrc, setAvatarSrc] = React.useState(undefined);
-    const [user, setUser] = React.useState();
-
+    const { user } = React.useContext(AuthContext);
+    const { logoutAction, token } = React.useContext(AuthContext);
     const handleDrawerClose = () => {
         setIsClosing(true);
         setMobileOpen(false);
@@ -53,20 +56,7 @@ export default function SideBar() {
     }, [user]
     )
 
-    //Get user info
-    React.useEffect(() => {
-        (async () => {
-            try {
-                const data = await getMyInfo();
-                console.log("User info:", data);
-                if (data.code === 200) {
-                    setUser(data.result)
-                }
-            } catch (error) {
-                console.error("Error fetching user info:", error);
-            }
-        })();
-    }, []);
+
 
     // const handleDrawerToggle = () => {
     //     if (!isClosing) {
@@ -74,12 +64,13 @@ export default function SideBar() {
     //     }
     // };
 
+
     const drawers = [
         {
             id: 1,
             name: "Tìm chuyến",
             icon: <SearchIcon sx={{ width: "30px", height: "30px" }} />,
-            route: routes.trip
+            route: routes.searchTrip
         },
         {
             id: 2,
@@ -89,12 +80,25 @@ export default function SideBar() {
         },
         {
             id: 3,
+            name: "Chuyến đi",
+            icon: <MapIcon sx={{ width: "30px", height: "30px" }} />,
+            route: routes.trip
+        },
+        {
+            id: 4,
             name: "Tài khoản",
             icon: <Avatar
                 avatarSrc={avatarSrc}
                 setAvatarSrc={setAvatarSrc}
                 isEdit={false} width={40} height={40} />,
             route: routes.profile
+        },
+        {
+            id: 5,
+            name: "Đăng xuất",
+            icon: <LogoutIcon />,
+            onClick: logoutAction
+
         }
     ]
 
@@ -106,7 +110,10 @@ export default function SideBar() {
             </Toolbar>
             <List>
                 {drawers.map((item, index) => (
-                    <ListItem onClick={() => navigate(item.route)} key={item.id} disablePadding>
+                    <ListItem onClick={() =>
+                        item.onClick ? item.onClick() :
+                            navigate(item.route)
+                    } key={item.id} disablePadding>
                         <ListItemButton>
                             <ListItemIcon style={{ "justifyContent": "center" }}>
                                 {item.icon}

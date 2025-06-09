@@ -17,15 +17,25 @@ import { useNavigate } from 'react-router-dom';
 import { routes } from '../../config/routes';
 import { getMyInfo } from '../../services/userService';
 import { getImage } from '../../services/imageService';
+import { BOOKING_STATUS, RIDE_POST_STATUS } from '../../utils/enums';
+import { AuthContext } from '../../context/AuthContext';
 const cn = classNames.bind(style);
 
 export default function RidePostItem({
-    ridePost, isNavigate
+    ridePost, onNavigate, booking, isNavigate
 }) {
-    const [user, setUser] = React.useState()
     const [isEdit, setIsEdit] = React.useState()
     const [avatarSrc, setAvatarSrc] = React.useState(undefined);
     const navigate = useNavigate();
+    const { user } = React.useContext(AuthContext);
+
+    React.useEffect(
+        () => {
+            setIsEdit(user.id == ridePost.user.id)
+        }, [user]
+    )
+
+    //get image
     React.useEffect(() => {
         (async () => {
             if (ridePost) {
@@ -44,28 +54,50 @@ export default function RidePostItem({
         })();
     }, []
     )
-    //Get user info
-    React.useEffect(() => {
-        (async () => {
-            try {
-                const data = await getMyInfo();
-                console.log("User info:", data);
-                if (data.code === 200) {
-                    setUser(data.result)
-                    setIsEdit(data.result.id === ridePost.user.id)
-                }
-            } catch (error) {
-                console.error("Error fetching user info:", error);
-            }
-        })();
-    }, []);
+
 
     return (
         <>
             <Card
-                onClick={() => isNavigate && navigate(routes.ridePostDetail.replace(":id", ridePost.id), { state: { isEdit: isEdit } })}
+                onClick={() => {
+                    if (isNavigate) {
+                        onNavigate ? onNavigate() :
+                            navigate(routes.ridePostDetail.replace(":id", ridePost.id), { state: { isEdit: isEdit } })
+                    }
+                }
+                }
                 className={cn('ride-post')} sx={{ minWidth: 275 }} style={{ marginBottom: "10px" }}>
                 <CardContent>
+                    <Grid container>
+                        {
+                            booking ?
+                                <Grid container size={12} justifyContent={"space-between"}>
+                                    <Grid size={6}>
+                                        <Typography
+                                            color='info'
+                                        >Ngày đặt: {formatDateTime(booking.createdAt)}</Typography>
+                                    </Grid>
+                                    <Grid size={6} textAlign={"end"}>
+                                        <Typography fontWeight={"bold"}
+                                            color='error'
+                                            textTransform={"uppercase"}
+                                        >{BOOKING_STATUS[booking.status]}</Typography>
+                                    </Grid>
+                                </Grid>
+                                : (
+                                    <>
+                                        <Grid container size={12} >
+                                            <Grid size={12} textAlign={"end"}>
+                                                <Typography fontWeight={"bold"}
+                                                    color='error'
+                                                    textTransform={"uppercase"}
+                                                >{RIDE_POST_STATUS[ridePost.status]}</Typography>
+                                            </Grid>
+                                        </Grid>
+                                    </>
+                                )
+                        }
+                    </Grid>
                     <Grid container>
                         <Grid size={4}>
                             <Typography fontWeight={"bold"}>{ridePost?.startLocation}</Typography>
@@ -101,7 +133,7 @@ export default function RidePostItem({
                                 <Typography className={cn('info-label')}>Số ghế trống: </Typography>
                             </Grid>
                             <Grid size={8}>
-                                <Typography>{ridePost?.seat}</Typography>
+                                <Typography>{ridePost?.seatAvailable + "/" + ridePost?.seat}</Typography>
                             </Grid>
                         </Grid>
                         <Grid size={6} container>
@@ -123,32 +155,35 @@ export default function RidePostItem({
                             </Grid>
                         </Grid>
                     </Grid>
-                    <Grid container marginTop={2}>
-                        <Grid size={6} container alignItems={"center"} >
-                            <Grid size={2}>
-                                <Avatar
-                                    setAvatarSrc={setAvatarSrc}
-                                    avatarSrc={avatarSrc}
-                                />
-                            </Grid>
-                            <Grid size={5}>
-                                <Typography fontWeight={"bold"}>
-                                    Hồ Phan Phi Âu
-                                </Typography>
-                            </Grid>
-                            <Grid size={2} container spacing={1} alignItems={"center"}>
-                                <Grid size="auto">
-                                    <StarRateIcon className={cn('star')} />
+                    {
+                        ridePost &&
+                        <Grid container marginTop={2}>
+                            <Grid size={6} container alignItems={"center"} >
+                                <Grid size={2}>
+                                    <Avatar
+                                        setAvatarSrc={setAvatarSrc}
+                                        avatarSrc={avatarSrc}
+                                    />
                                 </Grid>
-                                <Grid size="auto">
-                                    <Typography className={cn('rating')} fontWeight={"bold"}>
-                                        5.0
+                                <Grid size={5}>
+                                    <Typography fontWeight={"bold"}>
+                                        {ridePost.user.fullName}
                                     </Typography>
                                 </Grid>
+                                <Grid size={2} container spacing={1} alignItems={"center"}>
+                                    <Grid size="auto">
+                                        <StarRateIcon className={cn('star')} />
+                                    </Grid>
+                                    <Grid size="auto">
+                                        <Typography className={cn('rating')} fontWeight={"bold"}>
+                                            {ridePost.user.rating.toFixed(1)}
+                                        </Typography>
+                                    </Grid>
 
+                                </Grid>
                             </Grid>
                         </Grid>
-                    </Grid>
+                    }
                 </CardContent>
                 <CardActions>
 

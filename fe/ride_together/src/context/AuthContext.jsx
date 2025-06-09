@@ -1,0 +1,63 @@
+import React, { createContext, useState, useEffect, useRef } from 'react';
+import { authenticate, logout } from '../services/authenticationService';
+import { useNavigate } from 'react-router-dom';
+import { routes } from '../config/routes';
+import { getMyInfo } from '../services/userService';
+
+export const AuthContext = createContext();
+
+export const AuthProvider = ({ children }) => {
+    const [token, setToken] = useState(localStorage.getItem("access_token") || "");
+    const navigate = useNavigate();
+    const [user, setUser] = useState(null);
+
+    //Handling login
+    const loginAction = async (email, password) => {
+        const { code, result } = await authenticate({ username: email, password });
+        if (code === 200) {
+            localStorage.setItem('access_token', result.accessToken);
+            setToken(result.accessToken);
+            return true;
+        }
+        return false;
+    };
+
+    //Handling logout
+    const logoutAction = async () => {
+        const data = await logout()
+        if (data.code == 200) {
+            setToken("")
+            setUser(null);
+            localStorage.removeItem("access_token")
+            navigate(routes.login, { replace: true })
+        }
+    }
+
+    //Handling receive current user info
+    useEffect(() => {
+        if (!token) {
+            setUser(null);
+            return;
+        }
+
+        (async () => {
+            try {
+                const data = await getMyInfo();
+                if (data.code === 200) {
+                    setUser(data.result);
+                } else {
+                    console.warn("Invalid token or user session expired.");
+                    logoutAction();
+                }
+            } catch (error) {
+                console.error("Error fetching user info:", error);
+            }
+        })();
+    }, [token]);
+
+    return (
+        <AuthContext.Provider value={{ logoutAction, loginAction, user, token }}>
+            {children}
+        </AuthContext.Provider>
+    );
+};

@@ -1,0 +1,29 @@
+.result-box {
+  border-radius: 10px;
+  box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+  padding: 20px;
+}
+
+.result-box .result-icon {
+  font-size: 70px;
+}
+
+.result-box .result-icon.success,
+.result-box .title.success {
+  color: var(--light-green);
+}
+.result-box .result-icon.fail,
+.result-box .title.fail {
+  color: var(--red-sale);
+}
+
+.result-box .title {
+  font-size: 20px;
+  font-weight: bold;
+  text-transform: uppercase;
+  margin: 6px 0;
+}
+
+.result-box .sub-title {
+  color: var(--grey-text);
+}

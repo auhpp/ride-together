@@ -6,9 +6,9 @@ import logo from "./../../assets/images/logo_blue.png";
 import EmailInput from '../../component/EmailInput';
 import PasswordInput from '../../component/PasswordInput';
 import { routes } from "./../../config/routes";
-import { useState } from 'react';
+import { useContext, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { authenticate } from '../../services/authenticationService';
+import { AuthContext } from '../../context/AuthContext';
 const cn = classNames.bind(style);
 
 export default function Login() {
@@ -19,26 +19,19 @@ export default function Login() {
     const navigate = useNavigate()
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState(false)
-
+    const { loginAction, token } = useContext(AuthContext);
     //handle authentication
     async function handleSubmit() {
-        try {
-            const data = await authenticate({ username: email, password: password })
-            console.log(data.code)
-            if (data.code == 200) {
-                localStorage.setItem("access_token", data.result.accessToken)
-                navigate(routes.home)
-            }
-        }
-        catch (error) {
-            refreshFormLogin()
-            setError(true)
-            console.error("Error fetching data:", error);
-        }
-        finally {
-            setLoading(false);
+        const ok = await loginAction(email, password);
+        if (!ok) {
+            setError(true);
+            refreshFormLogin();
+            return;
         }
     }
+    useEffect(() => {
+        if (token) navigate(routes.searchTrip, { replace: true });
+    }, [token, navigate]);
 
     //Refresh login form
     const refreshFormLogin = () => {

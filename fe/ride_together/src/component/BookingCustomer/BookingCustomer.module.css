@@ -1,0 +1,5 @@
+.note {
+  border: 1px solid var(--grey-border);
+  padding: 10px;
+  border-radius: 4px;
+}

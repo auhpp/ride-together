@@ -62,24 +62,27 @@ export default function UserInfo({
     };
     return (
         <>
-            <div className={cn("inner-content")}>
-                <h3>{user?.fullName}</h3>
-                <Grid container direction="row"
-                    spacing={1}
-                    justifyContent="start" alignItems="center">
-                    <Rating name="read-only" value={value} readOnly />
-                    <span className={cn("rating")}>0</span>
-                </Grid>
-                <Grid onClick={handleClickOpen}
-                    style={{ "cursor": "pointer" }}
-                    container spacing={1} justifyContent={"end"}>
-                    <Typography variant="subtitle2"
-                        color="primary"
-                    >Cập nhật giới thiệu</Typography>
-                    <BorderColorIcon />
-                </Grid>
-                <p className={cn("introduce")}>{user?.biography}</p>
-            </div>
+            {
+                user &&
+                <div className={cn("inner-content")}>
+                    <h3>{user?.fullName}</h3>
+                    <Grid container direction="row"
+                        spacing={1}
+                        justifyContent="start" alignItems="center">
+                        <Rating name="read-only" value={user && user.rating} readOnly />
+                        <span className={cn("rating")}>{user?.rating.toFixed(1)}</span>
+                    </Grid>
+                    <Grid onClick={handleClickOpen}
+                        style={{ "cursor": "pointer" }}
+                        container spacing={1} justifyContent={"end"}>
+                        <Typography variant="subtitle2"
+                            color="primary"
+                        >Cập nhật giới thiệu</Typography>
+                        <BorderColorIcon />
+                    </Grid>
+                    <p className={cn("introduce")}>{user?.biography}</p>
+                </div>
+            }
 
             <React.Fragment>
                 <Dialog

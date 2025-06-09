@@ -12,3 +12,16 @@ export async function authenticate({ username, password }) {
     throw err;
   }
 }
+
+export async function logout() {
+  try {
+    const response = await API.post("/auth/logout", {
+      headers: { 'Content-Type': 'application/json' },
+      requiresAuth: true
+    });
+
+    return response.data;
+  } catch (err) {
+    throw err;
+  }
+}

@@ -1,0 +1,15 @@
+.car-item,
+.info-item {
+  border: 1px solid var(--grey-border);
+  border-radius: 8px;
+  padding: 8px;
+  margin-bottom: 10px;
+}
+
+.car-item .icon {
+  color: var(--grey-text);
+}
+
+.head {
+  margin-top: 10px;
+}

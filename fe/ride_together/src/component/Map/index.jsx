@@ -17,10 +17,13 @@ export default function Map({ start, end }) {
         iconAnchor: [16, 32],
     });
     const [summary, setSummary] = useState(null);
+
     useEffect(() => {
+        //Get route of start location and end location and get duration/distance info
         async function fetchRoute() {
             if (!start || !end) return;
 
+            //body request
             const body = {
                 coordinates: [
                     [start.longitude, start.latitude],
@@ -34,6 +37,7 @@ export default function Map({ start, end }) {
             };
 
             try {
+                //call api geojson of ORS
                 const res = await fetch(
                     'https://api.openrouteservice.org/v2/directions/driving-car/geojson',
                     {
@@ -65,7 +69,7 @@ export default function Map({ start, end }) {
     return (
         <>
             <div style={{ position: 'relative' }}>
-                {/* Thông tin duration/distance */}
+                {/*  duration/distance info */}
                 {summary && (
                     <div style={{
                         position: 'absolute',
@@ -88,7 +92,10 @@ export default function Map({ start, end }) {
                     <MapContainer
                         center={[start.latitude, start.longitude]}
                         zoom={14}
-                        style={{ height: '300px', width: '100%', borderRadius: '8px', boxShadow: '0 2px 8px rgba(0,0,0,0.15)' }}
+                        style={{
+                            height: '300px', width: '100%', borderRadius: '8px',
+                            boxShadow: '0 2px 8px rgba(0,0,0,0.15)'
+                        }}
                     >
                         <TileLayer
                             url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
@@ -100,11 +107,17 @@ export default function Map({ start, end }) {
                             <>
                                 <Polyline
                                     positions={routeCoords}
-                                    pathOptions={{ color: 'rgba(0, 0, 139, 0.5)', weight: 10, opacity: 0.7, lineCap: 'round' }}
+                                    pathOptions={{
+                                        color: 'rgba(0, 0, 139, 0.5)',
+                                        weight: 10, opacity: 0.7, lineCap: 'round'
+                                    }}
                                 />
                                 <Polyline
                                     positions={routeCoords}
-                                    pathOptions={{ color: '#4285F4', weight: 6, opacity: 1, dashArray: '10,6', lineCap: 'round' }}
+                                    pathOptions={{
+                                        color: '#4285F4', weight: 6, opacity: 1,
+                                        dashArray: '10,6', lineCap: 'round'
+                                    }}
                                 />
                             </>
                         )}

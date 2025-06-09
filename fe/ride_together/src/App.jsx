@@ -1,9 +1,10 @@
 import './App.css';
 import ScrollToTop from './component/ScrollToTop';
 import { Routes, Route, useNavigate } from 'react-router-dom'
-import { publicRoutes } from './routes/route';
+import { privateRoutes, publicRoutes } from './routes/route';
 import DefaultLayout from './layouts/DefaultLayout';
 import { Fragment } from 'react';
+import ProtectedRoute from './routes/ProtectedRoute';
 
 function App() {
   return (
@@ -27,6 +28,24 @@ function App() {
                 path={item.path}
                 element={<Layout><Page /></Layout>}
               />
+            );
+          }
+        )}
+
+        {privateRoutes.map(
+          (item, index) => {
+            var Page = item.page;
+            var Layout = DefaultLayout;
+            if (item.layout) {
+              Layout = item.layout;
+            }
+            else if (item.layout === null) {
+              Layout = Fragment;
+            }
+            return (
+              <Route key={index} element={<ProtectedRoute path={item.path} />}>
+                <Route path={item.path} element={<Layout><Page /></Layout>} />
+              </Route>
             );
           }
         )}

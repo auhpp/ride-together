@@ -7,5 +7,8 @@ export const routes = {
     driver: "/driver",
     createRidePost: "/ride_post",
     ridePostDetail: "/ride_post/:id",
-    trip: "/post"
+    searchTrip: "/search",
+    resultBooking: "/booking/result/:result",
+    trip: "/trip",
+    bookingDetail: "/booking/:id"
 };

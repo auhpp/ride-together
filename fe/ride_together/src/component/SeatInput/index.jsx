@@ -2,9 +2,10 @@ import { FormControl, FormHelperText, Input, InputAdornment, InputLabel } from "
 import PeopleIcon from '@mui/icons-material/People';
 import { useState } from "react";
 export default function SeatInput({
-    seat, setSeat
+    seat, setSeat, disable
 }) {
     const [error, setError] = useState("")
+    
     const inputChange = (e) => {
         setSeat(e.target.value)
         if (!e.target.value) {
@@ -27,6 +28,7 @@ export default function SeatInput({
                     startAdornment={<InputAdornment position="start"><PeopleIcon /></InputAdornment>}
                     endAdornment={<InputAdornment position="start">Chỗ</InputAdornment>}
                     error={error != ""}
+                    disabled={disable}
                     onChange={inputChange}
                 />
                 {error && (

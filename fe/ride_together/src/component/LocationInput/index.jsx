@@ -13,12 +13,14 @@ export default function LocationInput({
 
     const debounceRef = useRef(null);
 
+    //Handling address suggestions when entering values
     const inputChange = (e) => {
         const { value } = e.target;
         setInputValue(value)
         setLocation("")
         if (!value) setError("Nhập thông tin")
         else setError("")
+
         const apiUrl = process.env.REACT_APP_ORS_API;
         const orsKey = process.env.REACT_APP_ORS_KEY;
 
@@ -26,6 +28,7 @@ export default function LocationInput({
 
         if (value !== "") {
             debounceRef.current = setTimeout(() => {
+                //Call api auto complete of ORS
                 axios.get(`${apiUrl}/autocomplete`, {
                     params: {
                         api_key: orsKey,
@@ -39,10 +42,10 @@ export default function LocationInput({
                         const props = address.properties;
 
                         const nameParts = [
-                            props.locality, // xã/phường
-                            props.county,   // huyện/quận
-                            props.region    // tỉnh/thành
-                        ].filter(Boolean); // loại bỏ phần tử null/undefined
+                            props.locality,
+                            props.county,
+                            props.region
+                        ].filter(Boolean);
 
                         const name = nameParts.join(', ');
 
@@ -53,24 +56,19 @@ export default function LocationInput({
                         };
                     });
 
-                    setAddresses(addresses); // set một lần duy nhất
+                    setAddresses(addresses);
                 });
             }, 300);
         } else {
-            setAddresses([]); // nếu input rỗng, clear danh sách
+            setAddresses([]);
         }
     };
 
-    // useEffect(
-    //     () => {
-    //         console.log("add ", addresses)
-    //     }, [addresses]
-    // )
-
+    //Handling when select an address
     const handleSelectAddress = (address) => {
-        setLocation(address);       // gọi props setLocation
-        setInputValue(address.name); // set giá trị vào input
-        setAddresses([]);           // ẩn dropdown
+        setLocation(address);
+        setInputValue(address.name);
+        setAddresses([]);
     };
     return (
         <>
