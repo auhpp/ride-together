@@ -27,7 +27,10 @@ public enum ErrorCode {
     SEAT_NOT_AVAILABLE(1018, "Seat not available", HttpStatus.BAD_REQUEST),
     BOOKING_ALREADY(1019, "Booking already exists for this member and ride", HttpStatus.BAD_REQUEST),
     RIDE_POST_NOT_OPEN(1020, "Ride post not open", HttpStatus.BAD_REQUEST),
-    USER_NOT_BOOKING(1020, "User not booking", HttpStatus.BAD_REQUEST);;
+    USER_NOT_BOOKING(1021, "User not booking", HttpStatus.BAD_REQUEST),
+    MESSAGE_NOT_EXISTED(1022, "Message not existed", HttpStatus.BAD_REQUEST),
+    CONVERSATION_NOT_EXISTED(1023, "Conversation not existed", HttpStatus.BAD_REQUEST),
+    CREATE_USER_CONVERSATION_FAIL(1024, "Create user conversation fail", HttpStatus.INTERNAL_SERVER_ERROR);
 
 
     private final int code;

@@ -37,7 +37,7 @@ public class UserResource {
     }
 
     @PostMapping
-    public ResponseEntity<UserResponse> createUser( @RequestBody UserRequest userRequest) {
+    public ResponseEntity<UserResponse> createUser(@RequestBody UserRequest userRequest) {
         UserResponse response = userService.createUser(userRequest);
         return ResponseEntity.status(HttpStatus.OK).body(response);
     }
@@ -78,6 +78,12 @@ public class UserResource {
     @GetMapping("/my_info")
     public ResponseEntity<UserResponse> getMyInfo() {
         UserResponse response = userService.getMyInfo();
+        return ResponseEntity.status(HttpStatus.OK).body(response);
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<UserResponse> findById(@PathVariable("id") Long id) {
+        UserResponse response = userService.findById(id);
         return ResponseEntity.status(HttpStatus.OK).body(response);
     }
 }

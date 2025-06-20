@@ -246,5 +246,14 @@ public class UserServiceImp implements UserService {
         return userConverter.toResponse(user);
     }
 
+    @Override
+    public UserResponse findById(Long id) {
+        if (id != null) {
+            Users user = userRepository.findById(id).orElseThrow(
+                    () -> new AppException(ErrorCode.USER_NOT_EXISTED)
+            );
+            return userConverter.toResponse(user);
+        } else throw new AppException(ErrorCode.PARAMS_NOT_VALID);
+    }
 
 }

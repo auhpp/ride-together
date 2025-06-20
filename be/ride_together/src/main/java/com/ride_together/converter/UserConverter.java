@@ -30,18 +30,22 @@ public class UserConverter {
             List<Vehicle> vehicles = user.getVehicles().stream().filter(
                     it -> it.getRidePosts() != null && !it.getRidePosts().isEmpty()
             ).toList();
-            List<RidePost> ridePosts = vehicles.stream().flatMap(
-                    it -> it.getRidePosts().stream()
-            ).toList();
-            List<RidePost> ridePostsReview = ridePosts.stream().filter(
-                    it -> it.getReviews() != null && !it.getReviews().isEmpty()
-            ).toList();
-            List<Review> reviews = ridePostsReview.stream().flatMap(
-                    it -> it.getReviews().stream()
-            ).toList();
-            rating = (float) reviews.stream().reduce(
-                    0, (acc, res) -> acc + res.getRating(), Integer::sum
-            ) / reviews.size();
+            if (!vehicles.isEmpty()) {
+                List<RidePost> ridePosts = vehicles.stream().flatMap(
+                        it -> it.getRidePosts().stream()
+                ).toList();
+                List<RidePost> ridePostsReview = ridePosts.stream().filter(
+                        it -> it.getReviews() != null && !it.getReviews().isEmpty()
+                ).toList();
+                if (!ridePostsReview.isEmpty()) {
+                    List<Review> reviews = ridePostsReview.stream().flatMap(
+                            it -> it.getReviews().stream()
+                    ).toList();
+                    rating = (float) reviews.stream().reduce(
+                            0, (acc, res) -> acc + res.getRating(), Integer::sum
+                    ) / reviews.size();
+                }
+            }
         }
         response.setRating(rating);
         return response;

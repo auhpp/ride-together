@@ -13,9 +13,10 @@ import org.springframework.security.web.SecurityFilterChain;
 public class SecurityConfig {
     private final String[] PUBLIC_POST_ENDPOINTS = {
             "/auth/token", "/auth/refresh", "/users/register",
-             "/users/reset_password", "/otp/validate", "/users/otp"
+            "/users/reset_password", "/otp/validate", "/users/otp"
     };
     private final String[] PUBLIC_GET_ENDPOINTS = {
+            "/ws"
     };
 
     private final CustomJwtDecoder jwtDecoder;
@@ -29,6 +30,7 @@ public class SecurityConfig {
         //Config api endpoint need authenticated and unauthenticated
         httpSecurity.authorizeHttpRequests(request ->
                         request.requestMatchers(HttpMethod.POST, PUBLIC_POST_ENDPOINTS).permitAll()
+                                .requestMatchers(HttpMethod.GET, PUBLIC_GET_ENDPOINTS).permitAll()
                                 .anyRequest().authenticated()
                 )
                 .formLogin(AbstractHttpConfigurer::disable)

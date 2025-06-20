@@ -1,0 +1,175 @@
+<?xml version="1.1" encoding="UTF-8" standalone="no"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="1749890890680-1" author="auhpp">
+        <modifyDataType tableName="ride_post" columnName="start_location_coordinates"
+                        newDataType="geometry(Point, 4326)"/>
+        <rollback>
+            <modifyDataType tableName="ride_post" columnName="start_location_coordinates" newDataType="geometry"/>
+        </rollback>
+    </changeSet>
+    <changeSet id="1749890890680-2" author="auhpp">
+        <modifyDataType tableName="ride_post" columnName="end_location_coordinates"
+                        newDataType="geometry(Point, 4326)"/>
+        <rollback>
+            <modifyDataType tableName="ride_post" columnName="end_location_coordinates"
+                            newDataType="geometry"/>
+        </rollback>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1750045478802-1">
+        <createSequence incrementBy="50" sequenceName="conversation_seq" startValue="1"/>
+        <rollback>
+            <dropSequence sequenceName="conversation_seq"/>
+        </rollback>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1750045478802-2">
+        <createSequence incrementBy="50" sequenceName="message_recipient_seq" startValue="1"/>
+        <rollback>
+            <dropSequence sequenceName="message_recipient_seq"/>
+        </rollback>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1750045478802-3">
+        <createSequence incrementBy="50" sequenceName="user_conversation_seq" startValue="1"/>
+        <rollback>
+            <dropSequence sequenceName="user_conversation_seq"/>
+        </rollback>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1750045478802-4">
+        <createTable tableName="conversation">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="conversationPK"/>
+            </column>
+            <column name="created_at" type="TIMESTAMP(6) WITH TIME ZONE"/>
+            <column name="name" type="VARCHAR(255)"/>
+            <column name="status" type="SMALLINT"/>
+            <column name="type" type="VARCHAR(255)"/>
+        </createTable>
+        <rollback>
+            <dropTable tableName="conversation"/>
+        </rollback>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1750045478802-5">
+        <createTable tableName="message_recipient">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="message_recipientPK"/>
+            </column>
+            <column name="seen" type="BOOLEAN"/>
+            <column name="message_id" type="BIGINT"/>
+            <column name="user_conversation_id" type="BIGINT"/>
+        </createTable>
+        <rollback>
+            <dropTable tableName="message_recipient"/>
+        </rollback>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1750045478802-6">
+        <createTable tableName="user_conversation">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="user_conversationPK"/>
+            </column>
+            <column name="created_at" type="TIMESTAMP(6) WITH TIME ZONE"/>
+            <column name="role" type="SMALLINT"/>
+            <column name="seen" type="BOOLEAN">
+                <constraints nullable="false"/>
+            </column>
+            <column name="status" type="VARCHAR(255)"/>
+            <column name="conversation_id" type="BIGINT"/>
+            <column name="user_id" type="BIGINT"/>
+        </createTable>
+        <rollback>
+            <dropTable tableName="user_conversation"/>
+        </rollback>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1750045478802-7">
+        <addColumn tableName="users">
+            <column name="last_seen" type="TIMESTAMP(6) WITHOUT TIME ZONE"/>
+        </addColumn>
+        <rollback>
+            <dropColumn tableName="users" columnName="last_seen"/>
+        </rollback>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1750045478802-8">
+        <addColumn tableName="users">
+            <column name="online" type="BOOLEAN"/>
+        </addColumn>
+        <rollback>
+            <dropColumn tableName="users" columnName="online"/>
+        </rollback>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1750045478802-9">
+        <addColumn tableName="message">
+            <column name="reply_message_id" type="BIGINT"/>
+        </addColumn>
+        <rollback>
+            <dropColumn tableName="message" columnName="reply_message_id"/>
+        </rollback>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1750045478802-11">
+        <addUniqueConstraint columnNames="reply_message_id" constraintName="UC_MESSAGEREPLY_MESSAGE_ID_COL"
+                             tableName="message"/>
+        <rollback>
+            <dropUniqueConstraint tableName="message" constraintName="UC_MESSAGEREPLY_MESSAGE_ID_COL"/>
+        </rollback>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1750045478802-12">
+        <addForeignKeyConstraint baseColumnNames="user_id" baseTableName="user_conversation"
+                                 constraintName="FK1ku1u4d2bmps059vypee7c702" deferrable="false"
+                                 initiallyDeferred="false" referencedColumnNames="id" referencedTableName="users"
+                                 validate="true"/>
+        <rollback>
+            <dropForeignKeyConstraint
+                    baseTableName="user_conversation" constraintName="FK1ku1u4d2bmps059vypee7c702"/>
+        </rollback>
+    </changeSet>
+
+    <changeSet author="auhpp (generated)" id="1750045478802-14">
+        <addForeignKeyConstraint baseColumnNames="reply_message_id" baseTableName="message"
+                                 constraintName="FK50riwwo6dy6rvetiujop5rhsu" deferrable="false"
+                                 initiallyDeferred="false" referencedColumnNames="id" referencedTableName="message"
+                                 validate="true"/>
+        <rollback>
+            <dropForeignKeyConstraint
+                    baseTableName="message" constraintName="FK50riwwo6dy6rvetiujop5rhsu"/>
+        </rollback>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1750045478802-15">
+        <addForeignKeyConstraint baseColumnNames="conversation_id" baseTableName="user_conversation"
+                                 constraintName="FK76mq9xmjtpofin0ejri0bpnal" deferrable="false"
+                                 initiallyDeferred="false" referencedColumnNames="id" referencedTableName="conversation"
+                                 validate="true"/>
+        <rollback>
+            <dropForeignKeyConstraint
+                    baseTableName="user_conversation" constraintName="FK76mq9xmjtpofin0ejri0bpnal"/>
+        </rollback>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1750045478802-16">
+        <addForeignKeyConstraint baseColumnNames="message_id" baseTableName="message_recipient"
+                                 constraintName="FKdw3i7xc9tgt3nwkn5v8pe7tew" deferrable="false"
+                                 initiallyDeferred="false" referencedColumnNames="id" referencedTableName="message"
+                                 validate="true"/>
+        <rollback>
+            <dropForeignKeyConstraint
+                    baseTableName="message_recipient" constraintName="FKdw3i7xc9tgt3nwkn5v8pe7tew"/>
+        </rollback>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1750045478802-17">
+        <addForeignKeyConstraint baseColumnNames="user_conversation_id" baseTableName="message_recipient"
+                                 constraintName="FKe8la8igex3kme3qoiukadsm0t" deferrable="false"
+                                 initiallyDeferred="false" referencedColumnNames="id"
+                                 referencedTableName="user_conversation" validate="true"/>
+        <rollback>
+            <dropForeignKeyConstraint
+                    baseTableName="message_recipient" constraintName="FKe8la8igex3kme3qoiukadsm0t"/>
+        </rollback>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1750045478802-21">
+        <dropColumn columnName="receive_id" tableName="message"/>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1750297146979-4">
+        <dropColumn columnName="seen" tableName="user_conversation"/>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1750343057492-1">
+        <modifyDataType columnName="role" newDataType="varchar(255)" tableName="user_conversation"/>
+    </changeSet>
+</databaseChangeLog>

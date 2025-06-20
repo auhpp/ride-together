@@ -1,5 +1,7 @@
 package com.ride_together.util;
 
+import org.apache.commons.lang3.ObjectUtils;
+
 import java.lang.reflect.Field;
 import java.util.List;
 
@@ -20,6 +22,8 @@ public class ValidationUtils {
                         return value != null;
                     } else if (item.getType().getName().equals("java.lang.String")) {
                         return StringUtil.validate(value.toString());
+                    } else if (item.getType().getName().equals("java.util.List")) {
+                        return value != null && !ObjectUtils.isEmpty(value);
                     }
                 }
             }

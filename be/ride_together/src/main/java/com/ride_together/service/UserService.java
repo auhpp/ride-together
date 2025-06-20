@@ -35,4 +35,7 @@ public interface UserService {
 
     UserResponse getMyInfo();
 
+    UserResponse findById(Long id);
+
+
 }

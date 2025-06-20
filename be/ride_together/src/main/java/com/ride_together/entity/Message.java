@@ -5,6 +5,7 @@ import jakarta.persistence.*;
 import lombok.*;
 
 import java.time.ZonedDateTime;
+import java.util.List;
 
 @Entity
 @Getter
@@ -20,8 +21,6 @@ public class Message {
     @Column(nullable = false, columnDefinition = "TEXT")
     private String content;
 
-    @Column(nullable = false)
-    private Long receiveId;
 
     @Column(nullable = false)
     @Enumerated(EnumType.STRING)
@@ -32,4 +31,10 @@ public class Message {
 
     @ManyToOne
     private Users user;
+
+    @OneToOne
+    private Message replyMessage;
+
+    @OneToMany(mappedBy = "message", cascade = CascadeType.PERSIST)
+    private List<MessageRecipient> messageRecipients;
 }

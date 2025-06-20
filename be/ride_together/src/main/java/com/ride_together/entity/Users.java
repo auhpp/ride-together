@@ -6,6 +6,7 @@ import jakarta.persistence.*;
 import lombok.*;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.ZonedDateTime;
 import java.util.List;
 
@@ -53,11 +54,18 @@ public class Users {
     @Enumerated(EnumType.STRING)
     private Status status;
 
+    private Boolean online;
+
+    private LocalDateTime lastSeen;
+
     @ManyToOne
     private Role role;
 
     @OneToMany(mappedBy = "user")
     private List<RideRequestPost> rideRequestPosts;
+
+    @OneToMany(mappedBy = "user")
+    private List<UserConversation> userConversations;
 
     @OneToMany(mappedBy = "user")
     private List<Message> messages;
