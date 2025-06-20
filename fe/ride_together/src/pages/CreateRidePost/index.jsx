@@ -12,7 +12,9 @@ export default function CreateRidePost() {
     const ridePost = location.state?.ridePost
     return (
         <>
-            <Container>
+            <Container
+            style={{paddingBlock: 10}}
+            >
                 <Grid>
                     <div
                         className={cn("navigate-back")}

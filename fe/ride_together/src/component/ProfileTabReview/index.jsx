@@ -5,7 +5,7 @@ import ReviewItem from "../ReviewItem";
 import { Pagination } from "@mui/material";
 
 export default function ProfileTabReview({
-    user
+    userId
 }) {
     const location = useLocation();
     const navigate = useNavigate();
@@ -20,16 +20,16 @@ export default function ProfileTabReview({
     const handleChangePage = (_, newPage) => {
         navigate(`?type=${value}&currentPage=${newPage}`, { replace: true });
     };
-    
+
     //handle get reviews
     useEffect(() => {
         (async () => {
-            if (user) {
+            if (userId) {
                 try {
                     const data = await getReviews({
                         page: currentPage,
                         size: pageSize,
-                        userId: user?.id
+                        userId: userId
                     });
                     if (data.result?.data) {
                         setReviews(data.result.data);
@@ -41,7 +41,7 @@ export default function ProfileTabReview({
                 }
             }
         })()
-    }, [currentPage, user, value])
+    }, [currentPage, userId, value])
 
     return (
         <>

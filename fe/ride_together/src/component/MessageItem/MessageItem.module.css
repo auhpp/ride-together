@@ -1,0 +1,64 @@
+.message,
+.message-send {
+  font-size: 15px;
+  padding: 7px 12px;
+  background-color: var(--grey-bg);
+  border-radius: 16px;
+  width: fit-content;
+}
+
+.message-send {
+  background-color: var(--light-blue);
+  color: white;
+}
+
+.reply-icon {
+  font-size: 16px;
+  padding: 2px 2px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.reply-icon:hover {
+  background-color: var(--grey-bg);
+}
+
+.reply-message {
+  background-color: var(--grey-bg);
+  border-radius: 8px;
+  padding: 6px 6px 0 6px;
+  display: flex;
+  font-size: 14px;
+  justify-content: space-between;
+  width: 100%;
+  margin-right: 2px;
+}
+
+.reply-message .content {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  word-break: break-word;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+
+.reply {
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  color: var(--grey-text);
+  margin-right: 2px;
+}
+
+.reply-icon-message {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+}
+
+.time {
+  font-size: 14px;
+  color: var(--grey-text);
+}

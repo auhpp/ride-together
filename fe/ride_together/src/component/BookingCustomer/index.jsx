@@ -1,11 +1,14 @@
 import { useLocation, useNavigate } from "react-router-dom";
 import style from "./BookingCustomer.module.css";
 import classNames from "classnames/bind";
-import { useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import { Button, Grid, Pagination, Typography } from "@mui/material";
 import { createBooking, findBooking } from "../../services/bookingService";
 import PeopleAltIcon from '@mui/icons-material/PeopleAlt';
 import CustomerItem from "../../component/CustomerItem";
+import { routes } from "../../config/routes";
+import { createConversation } from "../../services/conversationService";
+import { AuthContext } from "../../context/AuthContext";
 const cn = classNames.bind(style);
 
 export default function BookingCustomer({ updateBooking, setUpdateBooking, ridePost }) {
@@ -16,7 +19,7 @@ export default function BookingCustomer({ updateBooking, setUpdateBooking, rideP
     const currentPage = Number(searchParams.get("currentPage") || 1);
     const [pageSize, setPageSize] = useState(10);
     const [totalPage, setTotalPage] = useState(0);
-
+    const { user } = useContext(AuthContext)
     //Pagination
     const handleChangePage = (_, newPage) => {
         navigate(`currentPage=${newPage}`, { replace: true });
@@ -62,6 +65,35 @@ export default function BookingCustomer({ updateBooking, setUpdateBooking, rideP
             console.error("Error deleting ride post:", error);
         }
     }
+
+    //Handle create a conversation
+    async function handleCreateConversation() {
+        try {
+            var userConversations = bookings.map(
+                it => {
+                    return {
+                        role: "MEMBER",
+                        userId: it.user.id
+                    }
+                }
+            )
+            userConversations.push({
+                role: "ADMIN", userId: user?.id
+            })
+            const data = await createConversation({
+                type: "PUBLIC",
+                userConversations: userConversations
+            });
+            if (data.code == 201) {
+                navigate(routes.chat + "?conversation=" + data.result.id,
+                    { state: { userEmails: bookings.map(a => a.user) } })
+            }
+
+        }
+        catch (error) {
+            console.error("Error creating booking:", error);
+        }
+    }
     return (
         <>
             {
@@ -70,18 +102,31 @@ export default function BookingCustomer({ updateBooking, setUpdateBooking, rideP
                         <Grid container alignItems={"center"} spacing={1} marginBottom={1}>
                             <PeopleAltIcon />
                             <Typography fontWeight={"bold"} >Khách hàng</Typography>
+                            {
+                                ridePost?.status == "IN_PROGRESS" &&
+                                <Button
+                                    onClick={() => {
+                                        handleCreateConversation()
+                                    }}
+                                >Tạo nhóm chat</Button>
+                            }
                         </Grid>
                         <div className={cn("note")}>
                             {
                                 bookings.map(
-                                    booking => (
-                                        <Grid key={booking.id}
+                                    (booking, index) => (
+                                        <Grid
+                                            className={cn("customer-item", {
+                                                last: index === bookings.length - 1
+                                            })}
+                                            key={booking.id}
                                             size={12}
                                             container
                                             justifyContent={"space-between"}
                                             alignItems={"center"}
                                         >
                                             <CustomerItem
+                                                ridePost={ridePost}
                                                 customer={booking.user}
                                             />
                                             {

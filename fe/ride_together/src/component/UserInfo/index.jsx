@@ -1,5 +1,5 @@
 import { Grid, Rating, Typography } from "@mui/material";
-import React from "react";
+import React, { useContext } from "react";
 import classNames from "classnames/bind";
 import style from "./UserInfo.module.css";
 import BorderColorIcon from '@mui/icons-material/BorderColor';
@@ -9,17 +9,23 @@ import Dialog from '@mui/material/Dialog';
 import DialogActions from '@mui/material/DialogActions';
 import DialogContent from '@mui/material/DialogContent';
 import DialogTitle from '@mui/material/DialogTitle';
-import { getMyInfo, updateUser } from "../../services/userService";
+import { findUserById, getMyInfo, updateUser } from "../../services/userService";
+import { AuthContext } from "../../context/AuthContext";
+import SmsIcon from '@mui/icons-material/Sms';
+import { useNavigate } from "react-router-dom";
+import { routes } from "../../config/routes";
 const cn = classNames.bind(style);
 
 export default function UserInfo({
-    refresh
+     userId
 }) {
-    const [value, setValue] = React.useState(0);
     const [open, setOpen] = React.useState(false);
     const [user, setUser] = React.useState();
     const [biography, setBiography] = React.useState();
     const [isRefresh, setIsRefresh] = React.useState();
+    const auth = useContext(AuthContext);
+    const currentUser = auth.user
+    const navigate = useNavigate();
     //open update form
     const handleClickOpen = () => {
         setOpen(true);
@@ -30,22 +36,30 @@ export default function UserInfo({
         setOpen(false);
     };
 
-
     //Get user info
     React.useEffect(() => {
         (async () => {
             try {
-                const data = await getMyInfo();
-                console.log("User info:", data);
-                if (data.code === 200) {
-                    setUser(data.result)
-                    setBiography(data.result.biography)
+                if (currentUser.id == userId) {
+                    const data = await getMyInfo();
+                    console.log("User info:", data);
+                    if (data.code === 200) {
+                        setUser(data.result)
+                    }
+                }
+                else {
+                    const userRes = await findUserById({
+                        id: userId
+                    });
+                    if (userRes.code == 200) {
+                        setUser(userRes.result)
+                    }
                 }
             } catch (error) {
                 console.error("Error fetching user info:", error);
             }
         })();
-    }, [isRefresh, refresh]);
+    }, [isRefresh, userId]);
 
     //Update basic user info 
     async function handleSubmit() {
@@ -70,63 +84,80 @@ export default function UserInfo({
                         spacing={1}
                         justifyContent="start" alignItems="center">
                         <Rating name="read-only" value={user && user.rating} readOnly />
-                        <span className={cn("rating")}>{user?.rating.toFixed(1)}</span>
+                        <span className={cn("rating")}>{user.rating.toFixed(1)}</span>
+                        {
+                            currentUser.id != userId &&
+                            <Button
+                                onClick={() => navigate(routes.chat, { state: { user: user } })}
+                                style={{ marginLeft: 2 }} variant="outlined" color="inherit" size="small">
+                                <Grid container alignItems={"center"}>
+                                    <SmsIcon />
+                                    <Typography marginLeft={1} fontSize={14} textTransform={"none"}>Nhắn tin</Typography>
+                                </Grid>
+                            </Button>
+                        }
                     </Grid>
-                    <Grid onClick={handleClickOpen}
-                        style={{ "cursor": "pointer" }}
-                        container spacing={1} justifyContent={"end"}>
-                        <Typography variant="subtitle2"
-                            color="primary"
-                        >Cập nhật giới thiệu</Typography>
-                        <BorderColorIcon />
-                    </Grid>
+                    {
+                        currentUser.id == userId && (
+                            <Grid onClick={handleClickOpen}
+                                style={{ "cursor": "pointer" }}
+                                container spacing={1} justifyContent={"end"}>
+                                <Typography variant="subtitle2"
+                                    color="primary"
+                                >Cập nhật giới thiệu</Typography>
+                                <BorderColorIcon />
+                            </Grid>
+                        )
+                    }
                     <p className={cn("introduce")}>{user?.biography}</p>
                 </div>
             }
-
-            <React.Fragment>
-                <Dialog
-                    open={open}
-                    onClose={handleClose}
-                    maxWidth="sm"
-                    fullWidth
-                    slotProps={{
-                        paper: {
-                            component: 'form',
-                            onSubmit: (event) => {
-                                event.preventDefault();
-                                const formData = new FormData(event.currentTarget);
-                                const formJson = Object.fromEntries(formData.entries());
-                                const email = formJson.email;
-                                console.log(email);
-                                handleClose();
+            {
+                currentUser.id == userId &&
+                <React.Fragment>
+                    <Dialog
+                        open={open}
+                        onClose={handleClose}
+                        maxWidth="sm"
+                        fullWidth
+                        slotProps={{
+                            paper: {
+                                component: 'form',
+                                onSubmit: (event) => {
+                                    event.preventDefault();
+                                    const formData = new FormData(event.currentTarget);
+                                    const formJson = Object.fromEntries(formData.entries());
+                                    const email = formJson.email;
+                                    console.log(email);
+                                    handleClose();
+                                },
                             },
-                        },
-                    }}
-                >
-                    <DialogTitle>Cập nhật lời giới thiệu</DialogTitle>
-                    <DialogContent>
-                        <TextField
-                            required
-                            margin="dense"
-                            id="name"
-                            name="email"
-                            label="Lời giới thiệu"
-                            type="Text"
-                            fullWidth
-                            multiline
-                            onChange={(e) => setBiography(e.target.value)}
-                            rows={4}
-                            value={biography}
-                            variant="outlined"
-                        />
-                    </DialogContent>
-                    <DialogActions>
-                        <Button onClick={handleClose} color="inherit">Hủy</Button>
-                        <Button onClick={handleSubmit} color="error" variant="contained">Cập nhật</Button>
-                    </DialogActions>
-                </Dialog>
-            </React.Fragment>
+                        }}
+                    >
+                        <DialogTitle>Cập nhật lời giới thiệu</DialogTitle>
+                        <DialogContent>
+                            <TextField
+                                required
+                                margin="dense"
+                                id="name"
+                                name="email"
+                                label="Lời giới thiệu"
+                                type="Text"
+                                fullWidth
+                                multiline
+                                onChange={(e) => setBiography(e.target.value)}
+                                rows={4}
+                                value={biography}
+                                variant="outlined"
+                            />
+                        </DialogContent>
+                        <DialogActions>
+                            <Button onClick={handleClose} color="inherit">Hủy</Button>
+                            <Button onClick={handleSubmit} color="error" variant="contained">Cập nhật</Button>
+                        </DialogActions>
+                    </Dialog>
+                </React.Fragment>
+            }
         </>
     )
 }

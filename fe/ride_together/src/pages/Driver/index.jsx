@@ -30,6 +30,7 @@ export default function Driver() {
                 display: 'grid',
                 gridTemplateColumns: 'repeat(auto-fill, minmax(min(200px, 100%), 1fr))',
                 gap: 2,
+                padding: 3
             }}
         >
             {cards.map((card, index) => (

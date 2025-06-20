@@ -1,0 +1,26 @@
+.inner-content .content-left {
+  border-right: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+.inner-content .content-right {
+  height: 100vh;
+}
+
+.head-title p {
+  padding: 14px 16px;
+  font-weight: bold;
+}
+
+.info-user {
+  border-bottom: 1px solid var(--grey-border);
+}
+
+.inner-content .message-input input {
+  padding: 8px 10px;
+  width: 100%;
+}
+
+.inner-content .content-body {
+  max-height: calc(100vh - calc(100vh / 4.4));
+  overflow: auto;
+}

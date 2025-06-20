@@ -14,6 +14,10 @@ import { createRidePost } from "../../services/ridePostService";
 import { useNavigate } from "react-router-dom";
 import { routes } from "../../config/routes";
 import dayjs from "dayjs";
+import VehicleForm from "../VehicleForm";
+import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline';
+
+
 const cn = classNames.bind(style);
 export default function CreateRidePostForm({
     ridePost
@@ -32,6 +36,8 @@ export default function CreateRidePostForm({
     var [currentPage, setCurrentPage] = useState(1);
     var [pageSize, setPageSize] = useState(10);
     const navigate = useNavigate()
+    const [vehicleOpen, setVehicleOpen] = useState(false);
+    const [isUpdate, setIsUpdate] = useState(false);
     //Get vehicles
     useEffect(() => {
         (async () => {
@@ -51,7 +57,7 @@ export default function CreateRidePostForm({
                 console.error("Error fetching data:", error);
             }
         })()
-    }, [currentPage])
+    }, [currentPage, isUpdate])
 
     //Pagination
     const handleChangePagination = (e, p) => {
@@ -91,6 +97,9 @@ export default function CreateRidePostForm({
             console.error("Error fetching data:", error);
         }
     }
+
+
+
     return (
         <>
             <div className={cn("inner-content")}>
@@ -159,8 +168,16 @@ export default function CreateRidePostForm({
                         </Grid>
                     </Grid>
                     <Grid size={12} marginBottom={1}>
-                        <FormLabel style={{ paddingLeft: "10px" }}>Chọn xe</FormLabel>
+                        <Grid container alignItems={"center"} spacing={1}>
+                            <FormLabel style={{ paddingLeft: "10px" }}>Chọn xe</FormLabel>
+                            <AddCircleOutlineIcon
+                                titleAccess="Thêm xe"
+                                onClick={() => setVehicleOpen(true)}
+                                style={{ "cursor": "pointer" }} />
+
+                        </Grid>
                         <div className={cn("vehicle")}>
+
                             {
                                 vehicles.map(
                                     (it, index) => (
@@ -217,6 +234,12 @@ export default function CreateRidePostForm({
                     </Grid>
                 </Grid>
             </div>
+            <VehicleForm
+                isUpdate={isUpdate}
+                setIsUpdate={setIsUpdate}
+                open={vehicleOpen}
+                setOpen={setVehicleOpen}
+            />
         </>
     )
 }

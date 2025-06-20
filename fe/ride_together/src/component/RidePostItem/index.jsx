@@ -1,5 +1,4 @@
 import * as React from 'react';
-import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
 import CardActions from '@mui/material/CardActions';
 import CardContent from '@mui/material/CardContent';
@@ -15,10 +14,10 @@ import style from "./RidePostItem.module.css";
 import classNames from "classnames/bind";
 import { useNavigate } from 'react-router-dom';
 import { routes } from '../../config/routes';
-import { getMyInfo } from '../../services/userService';
 import { getImage } from '../../services/imageService';
 import { BOOKING_STATUS, RIDE_POST_STATUS } from '../../utils/enums';
 import { AuthContext } from '../../context/AuthContext';
+import QuestionAnswerIcon from '@mui/icons-material/QuestionAnswer';
 const cn = classNames.bind(style);
 
 export default function RidePostItem({
@@ -55,7 +54,11 @@ export default function RidePostItem({
     }, []
     )
 
-
+    const navigateToProfile = (e) => {
+        e.stopPropagation()
+        if (ridePost)
+            navigate(routes.profile.replace(":id", ridePost.user.id))
+    }
     return (
         <>
             <Card
@@ -158,7 +161,9 @@ export default function RidePostItem({
                     {
                         ridePost &&
                         <Grid container marginTop={2}>
-                            <Grid size={6} container alignItems={"center"} >
+                            <Grid size={6}
+                                onClick={navigateToProfile}
+                                container alignItems={"center"} >
                                 <Grid size={2}>
                                     <Avatar
                                         setAvatarSrc={setAvatarSrc}
@@ -179,8 +184,24 @@ export default function RidePostItem({
                                             {ridePost.user.rating.toFixed(1)}
                                         </Typography>
                                     </Grid>
-
                                 </Grid>
+                                {
+                                    !isEdit &&
+                                    <Grid size="auto">
+                                        <Button
+                                            onClick={(e) => {
+                                                e.stopPropagation()
+                                                navigate(routes.chat, { state: { user: ridePost.user } })
+                                            }
+                                            }
+                                            style={{ marginLeft: 2 }} variant="outlined" color="inherit" size="small">
+                                            <Grid container alignItems={"center"}>
+                                                <QuestionAnswerIcon />
+                                                {/* <Typography marginLeft={1} fontSize={14} textTransform={"none"}>Nhắn tin</Typography> */}
+                                            </Grid>
+                                        </Button>
+                                    </Grid>
+                                }
                             </Grid>
                         </Grid>
                     }

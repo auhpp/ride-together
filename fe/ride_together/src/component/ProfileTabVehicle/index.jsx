@@ -6,6 +6,7 @@ import Vehicle from "../Vehicle";
 import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline';
 import style from "./ProfileTabVehicle.module.css";
 import classNames from "classnames/bind";
+import VehicleForm from "../VehicleForm";
 
 const cn = classNames.bind(style);
 export default function ProfileTabVehicle({
@@ -95,6 +96,12 @@ export default function ProfileTabVehicle({
                     className={cn("pagination")}
                 />
             }
+            <VehicleForm
+                isUpdate={isUpdate}
+                setIsUpdate={setIsUpdate}
+                open={vehicleOpen}
+                setOpen={setVehicleOpen}
+            />
         </>
     )
 }

@@ -1,13 +1,18 @@
-import { Grid } from "@mui/material";
+import { Button, Grid } from "@mui/material";
 import Avatar from "../Avatar";
 import { getImage } from "../../services/imageService";
-import React from "react";
+import React, { useContext } from "react";
+import { AuthContext } from "../../context/AuthContext";
+import QuestionAnswerIcon from '@mui/icons-material/QuestionAnswer';
+import { useNavigate } from "react-router-dom";
+import { routes } from "../../config/routes";
 
 export default function CustomerItem({
-    customer
+    customer, ridePost
 }) {
     const [avatarSrc, setAvatarSrc] = React.useState(undefined);
-    
+    const { user } = useContext(AuthContext);
+    const navigate = useNavigate()
     //get image
     React.useEffect(() => {
         (async () => {
@@ -40,9 +45,24 @@ export default function CustomerItem({
                         avatarSrc={avatarSrc}
                     />
                 </Grid>
-                <Grid size={9}>
-                    <div>{customer.fullName}</div>
-                    <div>{customer.email}</div>
+                <Grid size={9} container spacing={1} alignItems={'center'}>
+                    <Grid >
+                        <div>{customer.fullName}</div>
+                        <div>{customer.email}</div>
+                    </Grid>
+                    {
+                        user?.id == ridePost.user.id &&
+                        <Grid size="auto">
+                            <Button
+                                onClick={() => navigate(routes.chat, { state: { user: customer } })}
+                                style={{ marginLeft: 2 }} variant="outlined" color="inherit" size="small">
+                                <Grid container alignItems={"center"}>
+                                    <QuestionAnswerIcon />
+                                    {/* <Typography marginLeft={1} fontSize={14} textTransform={"none"}>Nhắn tin</Typography> */}
+                                </Grid>
+                            </Button>
+                        </Grid>
+                    }
                 </Grid>
             </Grid>
         </>

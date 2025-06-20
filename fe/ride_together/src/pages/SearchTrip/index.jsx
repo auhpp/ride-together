@@ -33,6 +33,7 @@ export default function SearchTrip() {
     var [currentPageRidePost, setCurrentPageRidePost] = useState(1);
     var [pageSizeRidePost, setPageSizeRidePost] = useState(10);
     const navigate = useNavigate()
+    
     useEffect(
         () => {
             navigate(
@@ -92,7 +93,9 @@ export default function SearchTrip() {
 
     return (
         <>
-            <Grid container justifyContent={"center"}>
+            <Grid container 
+            padding={3}
+            justifyContent={"center"}>
                 <Grid className={cn("inner-content")}>
                     <Grid container maxWidth={"sm"}>
                         <Grid size={12} marginBottom={1}>

@@ -26,7 +26,7 @@ export default function Trip() {
 
     return (
         <>
-            <Grid size={12}>
+            <Grid size={12} paddingBlock={4} paddingInline={2}>
                 <Box sx={{ width: '100%' }}>
                     <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
                         <Tabs value={value} onChange={handleChangeTab} aria-label="basic tabs example">

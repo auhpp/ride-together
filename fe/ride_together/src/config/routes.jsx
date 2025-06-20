@@ -3,12 +3,13 @@ export const routes = {
     register: "/register",
     resetPassword: "/password/reset",
     home: "/",
-    profile: "/profile",
+    profile: "/profile/:id",
     driver: "/driver",
     createRidePost: "/ride_post",
     ridePostDetail: "/ride_post/:id",
     searchTrip: "/search",
     resultBooking: "/booking/result/:result",
     trip: "/trip",
-    bookingDetail: "/booking/:id"
+    bookingDetail: "/booking/:id",
+    chat: "/direct/inbox"
 };

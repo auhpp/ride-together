@@ -1,6 +1,7 @@
 import { routes } from "../config/routes"
 import DefaultLayout from "../layouts/DefaultLayout"
 import BookingDetail from "../pages/BookingDetail"
+import Chat from "../pages/Chat"
 import CreateRidePost from "../pages/CreateRidePost"
 import Driver from "../pages/Driver"
 import ForgetPassword from "../pages/ForgetPassword"
@@ -29,6 +30,8 @@ export const privateRoutes = [
     { path: routes.resultBooking, page: ResultBooking, layout: DefaultLayout },
     { path: routes.trip, page: Trip, layout: DefaultLayout },
     { path: routes.bookingDetail, page: BookingDetail, layout: DefaultLayout },
+    { path: routes.chat, page: Chat, layout: DefaultLayout },
+
 ]
 
 export const adminRoutes = [

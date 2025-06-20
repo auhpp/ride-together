@@ -3,3 +3,12 @@
   padding: 10px;
   border-radius: 4px;
 }
+
+.customer-item {
+  margin: 4px 0;
+  border-bottom: 1px solid var(--grey-border);
+}
+
+.customer-item.last {
+  border-bottom: none;
+}

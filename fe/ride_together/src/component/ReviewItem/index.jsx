@@ -4,13 +4,14 @@ import { getImage } from "../../services/imageService";
 import React from "react";
 import Avatar from "../Avatar";
 import { formatDateTime } from "../../utils/formatDate";
+import { routes } from "../../config/routes";
 
 export default function ReviewItem({
     review
 }) {
     const [avatarSrc, setAvatarSrc] = React.useState(undefined);
     const navigate = useNavigate();
-    
+
     //get image
     React.useEffect(() => {
         (async () => {
@@ -35,7 +36,7 @@ export default function ReviewItem({
             {
                 review && (
                     <Grid container>
-                        <Grid size={1}>
+                        <Grid size={1} onClick={() => navigate(routes.profile.replace(":id", review.user.id))}>
                             <Avatar
                                 avatarSrc={avatarSrc}
                                 setAvatarSrc={setAvatarSrc}
@@ -48,7 +49,9 @@ export default function ReviewItem({
                                 name="read-only" value={review.rating} readOnly />
                             <Grid container alignItems={"center"}>
                                 <Typography
+                                    onClick={() => navigate(routes.profile.replace(":id", review.user.id))}
                                     fontSize={"14px"}
+                                    style={{ "cursor": "pointer" }}
                                     paddingRight={1}
                                     borderRight={1} borderColor={"silver"}>{review.user.fullName}</Typography>
                                 <Typography

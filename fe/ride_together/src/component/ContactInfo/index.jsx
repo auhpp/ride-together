@@ -6,15 +6,18 @@ import DialogContent from '@mui/material/DialogContent';
 import DialogTitle from '@mui/material/DialogTitle';
 import classNames from "classnames/bind";
 import style from "./ContactInfo.module.css";
-import React, { useEffect, useState } from 'react';
+import React, { useContext, useEffect, useState } from 'react';
 import { Grid } from '@mui/material';
 import BorderColorIcon from '@mui/icons-material/BorderColor';
-import { getMyInfo, updateUser } from '../../services/userService';
+import { findUserById, getMyInfo, updateUser } from '../../services/userService';
 import { isPhoneNumber } from '../../utils/validate';
+import { AuthContext } from '../../context/AuthContext';
 
 const cn = classNames.bind(style);
 
-export default function ContactInfo() {
+export default function ContactInfo({
+    userId
+}) {
     const [open, setOpen] = React.useState(false);
     const [user, setUser] = React.useState();
     const [isRefresh, setIsRefresh] = React.useState();
@@ -25,7 +28,8 @@ export default function ContactInfo() {
     const [error, setError] = useState({
         phoneNumber: ''
     });
-
+    const auth = useContext(AuthContext);
+    const currentUser = auth.user
     //Set value for user request
     const onInputChange = (e) => {
         const { name, value } = e.target;
@@ -67,13 +71,24 @@ export default function ContactInfo() {
 
 
     //Get user info
+    //Get user info
     React.useEffect(() => {
         (async () => {
             try {
-                const data = await getMyInfo();
-                console.log("User info:", data);
-                if (data.code === 200) {
-                    setUser(data.result)
+                if (currentUser.id == userId) {
+                    const data = await getMyInfo();
+                    console.log("User info:", data);
+                    if (data.code === 200) {
+                        setUser(data.result)
+                    }
+                }
+                else {
+                    const userRes = await findUserById({
+                        id: userId
+                    });
+                    if (userRes.code == 200) {
+                        setUser(userRes.result)
+                    }
                 }
             } catch (error) {
                 console.error("Error fetching user info:", error);
@@ -111,70 +126,81 @@ export default function ContactInfo() {
     };
     return (
         <>
-            <Grid container justifyContent={"space-between"}>
-                <h3>Thông tin liên hệ</h3>
-                <BorderColorIcon onClick={handleClickOpen} style={{ "cursor": "pointer" }} />
-            </Grid>
-            <div className={cn("info-item")}>
-                <Grid container>
-                    <Grid container size={12} paddingBlock={0.5}>
-                        <Grid size={4}>Email: </Grid>
-                        <Grid>hpphiau@gmail.com</Grid>
-                    </Grid>
-                    <Grid container size={12} paddingBlock={0.5}>
-                        <Grid size={4}>Số điện thoại:</Grid>
-                        <Grid>{user?.phoneNumber}</Grid>
-                    </Grid>
-                </Grid>
-            </div>
-
-            <React.Fragment>
-                <Dialog
-                    open={open}
-                    onClose={handleClose}
-                    maxWidth="sm"
-                    fullWidth
-                >
-                    <DialogTitle>Cập nhật thông tin liên hệ</DialogTitle>
-                    <DialogContent>
-                        <Grid container size={12} marginBottom={1} alignItems={"center"}>
-                            <TextField
-                                required
-                                margin="dense"
-                                id="name"
-                                name="email"
-                                type="Text"
-                                label="Email"
-                                fullWidth
-                                disabled
-                                value={user?.email}
-                                variant="outlined"
-                            />
+            {
+                user && (
+                    <>
+                        <Grid container justifyContent={"space-between"}>
+                            <h3>Thông tin liên hệ</h3>
+                            {
+                                currentUser.id == userId &&
+                                <BorderColorIcon onClick={handleClickOpen} style={{ "cursor": "pointer" }} />
+                            }
                         </Grid>
-                        <Grid container size={12} marginBottom={1} alignItems={"center"}>
-                            <TextField
-                                autoFocus
-                                required
-                                margin="dense"
-                                id="name"
-                                name="phoneNumber"
-                                type="tel"
-                                label="Số điện thoại"
-                                fullWidth
-                                onChange={onInputChange}
-                                value={userRequest?.phoneNumber}
-                                variant="outlined"
-                                error={error.phoneNumber !== ""}
-                                helperText={error.phoneNumber}
-                            />
-                        </Grid>
-                    </DialogContent>
-                    <DialogActions>
-                        <Button onClick={handleClose} color='inherit'>Hủy</Button>
-                        <Button onClick={handleSubmit} color='error' variant='contained'>Cập nhật</Button>
-                    </DialogActions>
-                </Dialog>
-            </React.Fragment>
+                        <div className={cn("info-item")}>
+                            <Grid container>
+                                <Grid container size={12} paddingBlock={0.5}>
+                                    <Grid size={4}>Email: </Grid>
+                                    <Grid>{user.email}</Grid>
+                                </Grid>
+                                <Grid container size={12} paddingBlock={0.5}>
+                                    <Grid size={4}>Số điện thoại:</Grid>
+                                    <Grid>{user?.phoneNumber}</Grid>
+                                </Grid>
+                            </Grid>
+                        </div>
+                        {
+                            currentUser.id == userId &&
+                            <React.Fragment>
+                                <Dialog
+                                    open={open}
+                                    onClose={handleClose}
+                                    maxWidth="sm"
+                                    fullWidth
+                                >
+                                    <DialogTitle>Cập nhật thông tin liên hệ</DialogTitle>
+                                    <DialogContent>
+                                        <Grid container size={12} marginBottom={1} alignItems={"center"}>
+                                            <TextField
+                                                required
+                                                margin="dense"
+                                                id="name"
+                                                name="email"
+                                                type="Text"
+                                                label="Email"
+                                                fullWidth
+                                                disabled
+                                                value={user?.email}
+                                                variant="outlined"
+                                            />
+                                        </Grid>
+                                        <Grid container size={12} marginBottom={1} alignItems={"center"}>
+                                            <TextField
+                                                autoFocus
+                                                required
+                                                margin="dense"
+                                                id="name"
+                                                name="phoneNumber"
+                                                type="tel"
+                                                label="Số điện thoại"
+                                                fullWidth
+                                                onChange={onInputChange}
+                                                value={userRequest?.phoneNumber}
+                                                variant="outlined"
+                                                error={error.phoneNumber !== ""}
+                                                helperText={error.phoneNumber}
+                                            />
+                                        </Grid>
+                                    </DialogContent>
+                                    <DialogActions>
+                                        <Button onClick={handleClose} color='inherit'>Hủy</Button>
+                                        <Button onClick={handleSubmit} color='error' variant='contained'>Cập nhật</Button>
+                                    </DialogActions>
+                                </Dialog>
+                            </React.Fragment>
+                        }
+                    </>
+                )
+            }
         </>
     )
 }

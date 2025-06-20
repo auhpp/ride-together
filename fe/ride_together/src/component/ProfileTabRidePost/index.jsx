@@ -5,7 +5,7 @@ import { findRidePost } from "../../services/ridePostService";
 import RidePostItem from "../RidePostItem";
 
 export default function ProfileTabRidePost({
-    user
+    userId
 }) {
     const location = useLocation();
     const navigate = useNavigate();
@@ -15,21 +15,22 @@ export default function ProfileTabRidePost({
     const [pageSize, setPageSize] = useState(10);
     const [totalPage, setTotalPage] = useState(0);
     const [ridePosts, setRidePosts] = useState([]);
-
     //Pagination
     const handleChangePage = (_, newPage) => {
         navigate(`?type=${value}&currentPage=${newPage}`, { replace: true });
     };
+
     //handle get ride posts
     useEffect(() => {
         (async () => {
             try {
-                if (user) {
+                if (userId) {
                     const data = await findRidePost({
                         page: currentPage,
                         size: pageSize,
-                        userId: user?.id
+                        userId: userId
                     });
+                    console.log("data ride post ", data)
                     if (data.code === 200) {
                         setRidePosts(data.result.data);
                         setTotalPage(data.result.totalPage)
@@ -40,7 +41,7 @@ export default function ProfileTabRidePost({
                 console.error("Error fetching reviews:", error);
             }
         })()
-    }, [currentPage, user, value])
+    }, [currentPage, userId, value])
 
     return (
         <>

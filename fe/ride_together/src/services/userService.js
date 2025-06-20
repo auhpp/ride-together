@@ -82,3 +82,15 @@ export async function updateUser({ id, fullName, address, phoneNumber, gender, d
     throw err;
   }
 }
+
+export async function findUserById({ id }) {
+  try {
+    const response = await API.get("/users/" + id, {
+      requiresAuth: true
+    });
+
+    return response.data;
+  } catch (err) {
+    throw err;
+  }
+}

@@ -138,135 +138,144 @@ export default function RidePostDetail() {
                     </Grid>
                 ) :
                     <>
-                        <Map
-                            start={ridePost?.startLocationCoordinates}
-                            end={ridePost?.endLocationCoordinates}
-                        />
-                        <div className={cn("inner-content")}>
-                            {
-                                isEdit && (
-                                    <Grid container justifyContent={"end"} marginBottom={1} spacing={1}>
-                                        {
-                                            errorDelete &&
-                                            <Alert severity="error">Chuyến đi đã được thực hiện</Alert>
-
-                                        }
-                                        {
-                                            ridePost && ridePost.status == "OPEN" && (
-                                                <Button
-                                                    onClick={() => navigate(routes.createRidePost,
-                                                        { state: { ridePost: ridePost } })}
-                                                    variant="contained" color="success">
-                                                    <EditIcon />
-                                                    Chỉnh sửa
-                                                </Button>
-                                            )
-                                        }
-                                    </Grid>
-                                )
-                            }
-                            {
-                                ridePost &&
-                                <RidePostItem
-                                    ridePost={ridePost}
-                                    isNavigate={false}
-                                />
-                            }
-                            {
-                                !isEdit && (
-                                    <Grid container size={6}>
-                                        <Grid container size={12}>
-                                            <ChairAltIcon />
-                                            <Typography fontWeight={"bold"}>Số lượng đặt chỗ ngồi</Typography>
-                                        </Grid>
-                                        <Grid size={1}>
-                                            <SeatInput
-                                                seat={seat}
-                                                setSeat={setSeat}
-                                            />
-                                        </Grid>
-                                    </Grid>
-                                )
-                            }
-                            <BookingCustomer
-                                setUpdateBooking={setUpdateBooking}
-                                updateBooking={updateBooking}
-                                ridePost={ridePost}
+                        <Grid padding={3}>
+                            <Map
+                                start={ridePost?.startLocationCoordinates}
+                                end={ridePost?.endLocationCoordinates}
                             />
-                            <Grid size={12} marginBottom={1} marginTop={2}>
-                                <Grid container alignItems={"center"} spacing={1} marginBottom={1}>
-                                    <ChatBubbleOutlineIcon />
-                                    <Typography fontWeight={"bold"} >Ghi chú</Typography>
-                                </Grid>
-                                <div className={cn("note")}>
-                                    <span>{ridePost?.note}</span>
-                                </div>
-                            </Grid>
-                            <Grid size={12} marginBottom={1} marginTop={2}>
-                                <Grid container alignItems={"center"} spacing={1} marginBottom={1}>
-                                    <DirectionsCarIcon />
-                                    <Typography fontWeight={"bold"}>Thông tin xe</Typography>
-                                </Grid>
-                                <Grid container size={12}
-                                    className={cn("car-item")}
-                                    paddingBlock={0.5}
-                                    alignItems={"center"}
-                                    justifyContent={"space-between"}
-                                >
-                                    <Vehicle
-                                        vehicle={ridePost?.vehicle}
-                                        isEdit={false}
+                            <div className={cn("inner-content")}>
+                                {
+                                    isEdit && (
+                                        <Grid container justifyContent={"end"} marginBottom={1} spacing={1}>
+                                            {
+                                                errorDelete &&
+                                                <Alert severity="error">Chuyến đi đã được thực hiện</Alert>
+
+                                            }
+                                            {
+                                                ridePost && ridePost.status == "OPEN" && (
+                                                    <Button
+                                                        onClick={() => navigate(routes.createRidePost,
+                                                            { state: { ridePost: ridePost } })}
+                                                        variant="contained" color="success">
+                                                        <EditIcon />
+                                                        Chỉnh sửa
+                                                    </Button>
+                                                )
+                                            }
+                                        </Grid>
+                                    )
+                                }
+                                {
+                                    ridePost &&
+                                    <RidePostItem
+                                        ridePost={ridePost}
+                                        isNavigate={false}
                                     />
-                                </Grid>
-                            </Grid>
-                            {
-                                isEdit ? (
-                                    <Grid size={12} container spacing={1} justifyContent={"end"}>
-                                        {
-                                            ridePost && ridePost.status == "OPEN" && (
-                                                <>
-                                                    <Grid size={2}>
-                                                        <Button variant="outlined" color="inherit" style={{ "width": "100%" }}
-                                                            onClick={() => handleConfirmRidePost("CANCEL")}
-
-                                                        >Hủy</Button>
-                                                    </Grid>
-                                                    <Grid size={2}>
-                                                        <Button variant="contained" color="error"
-                                                            onClick={() => setShowWarningDelete(true)}
-                                                            style={{ "width": "100%" }}>Xóa</Button>
-                                                    </Grid>
-                                                    <Grid size={2}>
-                                                        <Button variant="contained" color="success"
-                                                            onClick={() => handleConfirmRidePost("IN_PROGRESS")}
-                                                            style={{ "width": "100%" }}>Xác nhận</Button>
-                                                    </Grid>
-                                                </>
-                                            )
-                                        }
-                                        {
-                                            ridePost && ridePost.status == "IN_PROGRESS" &&
-                                            <Grid size={2}>
-                                                <Button variant="contained" color="success" style={{ "width": "100%" }}
-                                                    onClick={() => handleConfirmRidePost("COMPLETED")}
-
-                                                >Hoàn thành</Button>
+                                }
+                                {
+                                    !isEdit && (
+                                        <Grid container size={6}>
+                                            <Grid container size={12}>
+                                                <ChairAltIcon />
+                                                <Typography fontWeight={"bold"}>Số lượng đặt chỗ ngồi</Typography>
                                             </Grid>
-                                        }
+                                            <Grid size={1}>
+                                                <SeatInput
+                                                    seat={seat}
+                                                    setSeat={setSeat}
+                                                />
+                                            </Grid>
+                                        </Grid>
+                                    )
+                                }
+                                {
+                                    isEdit &&
+                                    <BookingCustomer
+                                        setUpdateBooking={setUpdateBooking}
+                                        updateBooking={updateBooking}
+                                        ridePost={ridePost}
+                                    />
+                                }
+                                <Grid size={12} marginBottom={1} marginTop={2}>
+                                    <Grid container alignItems={"center"} spacing={1} marginBottom={1}>
+                                        <ChatBubbleOutlineIcon />
+                                        <Typography fontWeight={"bold"} >Ghi chú</Typography>
                                     </Grid>
-                                ) : (
-                                    <Grid size={12}>
-                                        <Button variant="contained" color="primary" style={{ "width": "100%" }}
-                                            onClick={handleBookingTrip}>Đặt chuyến</Button>
+                                    <div className={cn("note")}>
+                                        <span>{ridePost?.note}</span>
+                                    </div>
+                                </Grid>
+                                <Grid size={12} marginBottom={1} marginTop={2}>
+                                    <Grid container alignItems={"center"} spacing={1} marginBottom={1}>
+                                        <DirectionsCarIcon />
+                                        <Typography fontWeight={"bold"}>Thông tin xe</Typography>
                                     </Grid>
-                                )
-                            }
-                        </div>
-                        <ModalWarningDelete
-                            onCLickAgree={handleDeleteRidePost}
-                            setShow={setShowWarningDelete}
-                            show={showWarningDelete}
-                        />
+                                    <Grid container size={12}
+                                        className={cn("car-item")}
+                                        paddingBlock={0.5}
+                                        alignItems={"center"}
+                                        justifyContent={"space-between"}
+                                    >
+                                        <Vehicle
+                                            vehicle={ridePost?.vehicle}
+                                            isEdit={false}
+                                        />
+                                    </Grid>
+                                </Grid>
+                                {
+                                    isEdit && (
+                                        <Grid size={12} container spacing={1} justifyContent={"end"}>
+                                            {
+                                                ridePost && ridePost.status == "OPEN" && (
+                                                    <>
+                                                        <Grid size={2}>
+                                                            <Button variant="outlined" color="inherit" style={{ "width": "100%" }}
+                                                                onClick={() => handleConfirmRidePost("CANCEL")}
+
+                                                            >Hủy</Button>
+                                                        </Grid>
+                                                        <Grid size={2}>
+                                                            <Button variant="contained" color="error"
+                                                                onClick={() => setShowWarningDelete(true)}
+                                                                style={{ "width": "100%" }}>Xóa</Button>
+                                                        </Grid>
+                                                        <Grid size={2}>
+                                                            <Button variant="contained" color="success"
+                                                                onClick={() => handleConfirmRidePost("IN_PROGRESS")}
+                                                                style={{ "width": "100%" }}>Xác nhận</Button>
+                                                        </Grid>
+                                                    </>
+                                                )
+                                            }
+                                            {
+                                                ridePost && ridePost.status == "IN_PROGRESS" &&
+                                                <Grid size={2}>
+                                                    <Button variant="contained" color="success" style={{ "width": "100%" }}
+                                                        onClick={() => handleConfirmRidePost("COMPLETED")}
+
+                                                    >Hoàn thành</Button>
+                                                </Grid>
+                                            }
+                                        </Grid>
+                                    )
+
+                                }
+                                {
+                                    ridePost?.status != "COMPLETED" && !isEdit && (
+                                        <Grid size={12}>
+                                            <Button variant="contained" color="primary" style={{ "width": "100%" }}
+                                                onClick={handleBookingTrip}>Đặt chuyến</Button>
+                                        </Grid>
+                                    )
+                                }
+                            </div>
+                            <ModalWarningDelete
+                                onCLickAgree={handleDeleteRidePost}
+                                setShow={setShowWarningDelete}
+                                show={showWarningDelete}
+                            />
+                        </Grid>
                     </>
             }
         </>

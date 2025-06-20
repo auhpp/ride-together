@@ -16,8 +16,7 @@ export default function DefaultLayout({ children }) {
                 <Box
                     className={cn("main")}
                     component="main"
-
-                    sx={{ flexGrow: 1, p: 3, width: { sm: `calc(100% - ${drawerWidth}px)` } }}
+                    sx={{ flexGrow: 1, width: { sm: `calc(100% - ${drawerWidth}px)` } }}
                 >
                     {children}
                 </Box>

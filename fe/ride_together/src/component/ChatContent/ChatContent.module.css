@@ -1,0 +1,41 @@
+.info-user {
+  border-bottom: 1px solid var(--grey-border);
+}
+.message-input input {
+  padding: 7px 10px;
+  width: 100%;
+}
+.content-body {
+  max-height: calc(100vh - calc(100vh / 4.4));
+  overflow: auto;
+}
+
+.inner-content {
+  height: 100vh;
+}
+
+.inbox-icon {
+  color: var(--grey-border);
+}
+
+.title {
+  font-weight: bold;
+  color: var(--grey-border);
+}
+
+.reply-message {
+  background-color: var(--grey-bg);
+  border-radius: 8px;
+  padding: 6px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.reply-message .content {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  word-break: break-word;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}

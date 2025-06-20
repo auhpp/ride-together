@@ -1,50 +1,58 @@
 import * as React from 'react';
 import AvatarMaterial from '@mui/material/Avatar';
 import ButtonBase from '@mui/material/ButtonBase';
-import { Alert, Button, Grid } from '@mui/material';
+import { Alert, Badge, Button, Grid, styled } from '@mui/material';
 import classNames from "classnames/bind";
 import style from "./Avatar.module.css";
 import { isValidImage } from '../../utils/validate';
-import { getMyInfo, uploadAvatar } from '../../services/userService';
+import { uploadAvatar } from '../../services/userService';
 import { getImage } from '../../services/imageService';
 const cn = classNames.bind(style);
 
+const StyledBadge = styled(Badge)(({ theme }) => ({
+    '& .MuiBadge-badge': {
+        backgroundColor: '#44b700',
+        color: '#44b700',
+        boxShadow: `0 0 0 2px ${theme.palette.background.paper}`
+    }
+}));
+
 export default function Avatar(
-    { isEdit, width, height, setAvatarSrc, avatarSrc }
+    { isEdit, width, height, setAvatarSrc, avatarSrc, isOnline, user }
 ) {
     // const [avatarSrc, setAvatarSrc] = React.useState(undefined);
     const [error, setError] = React.useState(false)
+    const [userAvatarSrc, setUserAvatarSrc] = React.useState(undefined)
+
     // //Get user info and get image
-    // React.useEffect(() => {
-    //     (async () => {
-    //         try {
-    //             const data = await getMyInfo();
-    //             console.log("User info:", data);
+    React.useEffect(() => {
+        (async () => {
+            try {
+                if (user) {
+                    const avatarUrl = user.avatar;
+                    const lastSlashIndex = avatarUrl.lastIndexOf("/");
+                    const fileName = avatarUrl.substring(lastSlashIndex + 1);
 
-    //             if (data.code === 200) {
-    //                 const avatarUrl = data.result.avatar;
-    //                 const lastSlashIndex = avatarUrl.lastIndexOf("/");
-    //                 const fileName = avatarUrl.substring(lastSlashIndex + 1);
+                    console.log("fileName =", fileName);
 
-    //                 console.log("fileName =", fileName);
+                    const image = await getImage({
+                        folder: "AVATAR",
+                        fileName: fileName,
+                        userEmail: user.email
+                    });
 
-    //                 const image = await getImage({
-    //                     folder: "AVATAR",
-    //                     fileName: fileName
-    //                 });
+                    console.log("image", image);
 
-    //                 console.log("image", image);
-
-    //                 if (image) {
-    //                     setAvatarSrc(image);
-    //                 }
-    //             }
-    //         } catch (error) {
-    //             console.error("Error fetching avatar:", error);
-    //             setAvatarSrc(undefined);
-    //         }
-    //     })();
-    // }, []);
+                    if (image) {
+                        setUserAvatarSrc(image);
+                    }
+                }
+            } catch (error) {
+                console.error("Error fetching avatar:", error);
+                setUserAvatarSrc(undefined);
+            }
+        })();
+    }, [user]);
 
     //Change user avatar
     async function handleAvatarChange(event) {
@@ -94,7 +102,23 @@ export default function Avatar(
                             },
                         }}
                     >
-                        <AvatarMaterial sx={{ width: width, height: height }} alt="Upload new avatar" src={avatarSrc} />
+                        {
+                            isOnline ? (
+                                <StyledBadge
+                                    overlap="circular"
+                                    anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
+                                    variant="dot"
+                                >
+                                    <AvatarMaterial alt="Remy Sharp"
+                                        sx={{ width: width, height: height }} src={avatarSrc} />
+                                </StyledBadge>
+                            ) : (
+                                <>
+                                    <AvatarMaterial sx={{ width: width, height: height }} alt="Upload new avatar"
+                                        src={user ? userAvatarSrc : avatarSrc} />
+                                </>
+                            )
+                        }
                         {
                             isEdit && (
                                 <input

@@ -20,6 +20,7 @@ import { getImage } from '../../../services/imageService';
 import MapIcon from '@mui/icons-material/Map';
 import LogoutIcon from '@mui/icons-material/Logout';
 import { AuthContext } from '../../../context/AuthContext';
+import TelegramIcon from '@mui/icons-material/Telegram';
 const drawerWidth = 240;
 
 export default function SideBar() {
@@ -29,6 +30,7 @@ export default function SideBar() {
     const [avatarSrc, setAvatarSrc] = React.useState(undefined);
     const { user } = React.useContext(AuthContext);
     const { logoutAction, token } = React.useContext(AuthContext);
+    
     const handleDrawerClose = () => {
         setIsClosing(true);
         setMobileOpen(false);
@@ -37,19 +39,22 @@ export default function SideBar() {
     const handleDrawerTransitionEnd = () => {
         setIsClosing(false);
     };
+
     React.useEffect(() => {
         (async () => {
             if (user) {
-                const avatarUrl = user.avatar;
-                const lastSlashIndex = avatarUrl.lastIndexOf("/");
-                const fileName = avatarUrl.substring(lastSlashIndex + 1);
-                const image = await getImage({
-                    folder: "AVATAR",
-                    fileName: fileName,
-                    userEmail: user.email
-                });
-                if (image) {
-                    setAvatarSrc(image);
+                if (user.avatar) {
+                    const avatarUrl = user.avatar;
+                    const lastSlashIndex = avatarUrl.lastIndexOf("/");
+                    const fileName = avatarUrl.substring(lastSlashIndex + 1);
+                    const image = await getImage({
+                        folder: "AVATAR",
+                        fileName: fileName,
+                        userEmail: user.email
+                    });
+                    if (image) {
+                        setAvatarSrc(image);
+                    }
                 }
             }
         })();
@@ -86,15 +91,21 @@ export default function SideBar() {
         },
         {
             id: 4,
+            name: "Tin nhắn",
+            icon: <TelegramIcon sx={{ width: "30px", height: "30px" }} />,
+            route: routes.chat
+        },
+        {
+            id: 5,
             name: "Tài khoản",
             icon: <Avatar
                 avatarSrc={avatarSrc}
                 setAvatarSrc={setAvatarSrc}
                 isEdit={false} width={40} height={40} />,
-            route: routes.profile
+            route: user && routes.profile.replace(":id", user.id)
         },
         {
-            id: 5,
+            id: 6,
             name: "Đăng xuất",
             icon: <LogoutIcon />,
             onClick: logoutAction
