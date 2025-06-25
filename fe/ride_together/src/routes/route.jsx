@@ -7,6 +7,7 @@ import Driver from "../pages/Driver"
 import ForgetPassword from "../pages/ForgetPassword"
 import Home from "../pages/Home"
 import Login from "../pages/Login"
+import Notification from "../pages/Notification"
 import Profile from "../pages/Profile"
 import Register from "../pages/Register"
 import ResultBooking from "../pages/ResultBooking"
@@ -31,6 +32,8 @@ export const privateRoutes = [
     { path: routes.trip, page: Trip, layout: DefaultLayout },
     { path: routes.bookingDetail, page: BookingDetail, layout: DefaultLayout },
     { path: routes.chat, page: Chat, layout: DefaultLayout },
+    { path: routes.notification, page: Notification, layout: DefaultLayout },
+
 
 ]
 

@@ -1,0 +1,95 @@
+import { Grid, Typography } from "@mui/material";
+import Avatar from "../Avatar";
+import style from "./Notification.module.css";
+import classNames from "classnames/bind";
+import LongMenu from "./../LongMenu";
+import { getImage } from "../../services/imageService";
+import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { deleteNotification } from "../../services/notificationService";
+import { formatDateTime } from "../../utils/formatDate";
+const cn = classNames.bind(style)
+export default function NotificationItem({
+    notification, setNotifications
+}) {
+    const [avatarSrc, setAvatarSrc] = useState(undefined)
+    const navigate = useNavigate()
+    const [isUpdateAvatar, setIsUpdateAvatar] = useState(new Date());
+
+    //Handle delete a notification
+    async function handleDeleteNotification() {
+        try {
+            if (notification) {
+                const data = await deleteNotification({
+                    id: notification.id
+                });
+                if (data.code == 200) {
+                    setNotifications(prev => {
+                        const next = prev.filter(a => a.id !== notification.id);
+                        return next.length === prev.length ? prev : next;
+                    });
+                    setIsUpdateAvatar(new Date())
+                }
+            }
+        }
+        catch (error) {
+            console.error("Error creating booking:", error);
+        }
+    }
+
+    const options = [
+        {
+            label: "Xóa thông báo này",
+            onClick: handleDeleteNotification
+        }
+    ];
+
+
+    // get image
+    useEffect(() => {
+        (async () => {
+            if (notification) {
+                const avatarUrl = notification.notificationSubject.image;
+                const firstSlashIndex = avatarUrl.indexOf("/");
+                const lastSlashIndex = avatarUrl.lastIndexOf("/");
+                const fileName = avatarUrl.substring(lastSlashIndex + 1);
+                const email = avatarUrl.substring(firstSlashIndex + 1, lastSlashIndex)
+                const image = await getImage({
+                    folder: "AVATAR",
+                    fileName: fileName,
+                    userEmail: email
+                });
+                if (image) {
+                    setAvatarSrc(image);
+                }
+            }
+        })();
+    }, [notification]
+    )
+    return (
+        <>
+            {
+                notification && (
+                    <Grid container direction={"row"} alignItems={"center"} marginBlock={1}
+                        className={cn("noti-item")}
+                        onClick={() => navigate(notification.url)}
+                    >
+                        <Grid size={2}>
+                            <Avatar avatarSrc={avatarSrc} width={56} height={56} />
+                        </Grid>
+                        <Grid size={9}>
+                            <Typography className={cn("noti-content")}>{notification.content}
+                            </Typography>
+                            <div className={cn("time")}>{formatDateTime(notification.createdAt)}</div>
+                        </Grid>
+                        <Grid size={1}>
+                            <LongMenu
+                                options={options}
+                            />
+                        </Grid>
+                    </Grid>
+                )
+            }
+        </>
+    )
+}

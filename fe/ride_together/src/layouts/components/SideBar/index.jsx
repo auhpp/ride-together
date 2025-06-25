@@ -15,13 +15,16 @@ import Avatar from '../../../component/Avatar';
 import AvatarMaterial from '@mui/material/Avatar';
 import LocalTaxiIcon from '@mui/icons-material/LocalTaxi';
 import SearchIcon from '@mui/icons-material/Search';
-import { getMyInfo } from '../../../services/userService';
 import { getImage } from '../../../services/imageService';
 import MapIcon from '@mui/icons-material/Map';
 import LogoutIcon from '@mui/icons-material/Logout';
 import { AuthContext } from '../../../context/AuthContext';
 import TelegramIcon from '@mui/icons-material/Telegram';
+import style from "./SIdebar.module.css";
+import classNames from 'classnames/bind';
+import NotificationsIcon from '@mui/icons-material/Notifications';
 const drawerWidth = 240;
+const cn = classNames.bind(style)
 
 export default function SideBar() {
     const [mobileOpen, setMobileOpen] = React.useState(false);
@@ -31,6 +34,7 @@ export default function SideBar() {
     const { user } = React.useContext(AuthContext);
     const { logoutAction, token } = React.useContext(AuthContext);
     
+
     const handleDrawerClose = () => {
         setIsClosing(true);
         setMobileOpen(false);
@@ -97,6 +101,12 @@ export default function SideBar() {
         },
         {
             id: 5,
+            name: "Thông báo",
+            icon: <NotificationsIcon sx={{ width: "30px", height: "30px" }} />,
+            route: routes.notification
+        },
+        {
+            id: 6,
             name: "Tài khoản",
             icon: <Avatar
                 avatarSrc={avatarSrc}
@@ -105,7 +115,7 @@ export default function SideBar() {
             route: user && routes.profile.replace(":id", user.id)
         },
         {
-            id: 6,
+            id: 7,
             name: "Đăng xuất",
             icon: <LogoutIcon />,
             onClick: logoutAction
@@ -137,7 +147,7 @@ export default function SideBar() {
         </div>
     );
 
-
+  
     return (
         <>
             {/* <AppBar
@@ -166,8 +176,9 @@ export default function SideBar() {
                 component="nav"
                 sx={{ width: { sm: drawerWidth }, flexShrink: { sm: 0 } }}
                 aria-label="mailbox folders"
+                position={"relative"}
             >
-                <Drawer
+                {/* <Drawer
                     variant="temporary"
                     open={mobileOpen}
                     onTransitionEnd={handleDrawerTransitionEnd}
@@ -183,7 +194,7 @@ export default function SideBar() {
                     }}
                 >
                     {drawer}
-                </Drawer>
+                </Drawer> */}
                 <Drawer
                     variant="permanent"
                     sx={{
@@ -191,10 +202,12 @@ export default function SideBar() {
                         '& .MuiDrawer-paper': { boxSizing: 'border-box', width: drawerWidth },
                     }}
                     open
+
                 >
                     {drawer}
                 </Drawer>
             </Box>
+       
         </>
     );
 }

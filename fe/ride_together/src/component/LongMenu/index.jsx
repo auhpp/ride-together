@@ -12,11 +12,13 @@ export default function LongMenu({
 }) {
     const [anchorEl, setAnchorEl] = React.useState(null);
     const open = Boolean(anchorEl);
-    
+
     const handleClick = (event) => {
+        event.stopPropagation()
         setAnchorEl(event.currentTarget);
     };
-    const handleClose = () => {
+    const handleClose = (e) => {
+        e.stopPropagation()
         setAnchorEl(null);
     };
 
@@ -50,8 +52,9 @@ export default function LongMenu({
                 }}
             >
                 {options.map((option) => (
-                    <MenuItem key={option} selected={option === 'Pyxis'} onClick={() => {
-                        handleClose()
+                    <MenuItem key={option} selected={option === 'Pyxis'} onClick={(e) => {
+                        e.stopPropagation()
+                        handleClose(e)
                         option.onClick()
                     }
                     }>

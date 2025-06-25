@@ -1,5 +1,4 @@
 import { Button, Grid, List, TextField, Typography } from "@mui/material";
-import MessageUserRecipient from "../MessageUserRecipitent";
 import MessageItem from "../MessageItem";
 import style from "./ChatContent.module.css";
 import classNames from "classnames/bind";
@@ -14,6 +13,8 @@ import CloseIcon from '@mui/icons-material/Close';
 import LongMenu from "../LongMenu";
 import StringForm from "../StringForm";
 import ModalWarningDelete from "../ModalWarningDelete";
+import ChatUserRecipient from "../ChatUserRecipient";
+import ChatUserProfile from "../ChatUserProfile";
 
 const cn = classNames.bind(style)
 
@@ -147,7 +148,7 @@ export default function ChatContent({
     useEffect(
         () => {
             if (conversation) {
-                if (conversation.type == "PRIVATE" && !userReceive) {
+                if (conversation.type == "PRIVATE") {
                     var userConversation = ""
                     conversation.userConversations.forEach(element => {
                         if (element.user.email != user.email) {
@@ -282,7 +283,7 @@ export default function ChatContent({
                 setMessages(prev =>
                     prev.map(msg => {
                         if (msg.id === updatedMessage.id) {
-                            return updatedMessage; 
+                            return updatedMessage;
                         }
                         return msg;
                     })
@@ -338,9 +339,10 @@ export default function ChatContent({
                                                             name={conversation.name}
                                                         />
                                                         :
-                                                        <MessageUserRecipient
+                                                        <ChatUserRecipient
                                                             userReceive={userReceive}
-                                                            showMessage={false} />
+                                                            conversation={conversation}
+                                                        />
                                                 }
 
                                             </Grid>
@@ -368,9 +370,8 @@ export default function ChatContent({
                                                     users={users}
                                                 />
                                                 :
-                                                <MessageUserRecipient
-                                                    userReceive={userReceive}
-                                                    showProfile={true} showMessage={false} />
+                                                <ChatUserProfile
+                                                    userReceive={userReceive} />
                                         }
                                     </Grid>
                                     <List style={{ width: "100%" }}>

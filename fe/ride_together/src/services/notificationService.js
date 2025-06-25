@@ -1,0 +1,32 @@
+import API from "../config/api";
+
+export async function getNotifications({ page, size
+}) {
+    try {
+        const response = await API.get("/notification", {
+            params: {
+                page, size
+            }
+        }, {
+            headers: { 'Content-Type': 'application/json' },
+            requiresAuth: true
+        });
+        return response.data;
+    } catch (err) {
+        throw err;
+    }
+}
+
+export async function deleteNotification({ id
+}) {
+    try {
+        const response = await API.delete("/notification/" + id, {
+            headers: { 'Content-Type': 'application/json' },
+            requiresAuth: true
+        });
+        return response.data;
+    } catch (err) {
+        throw err;
+    }
+}
+

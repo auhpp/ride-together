@@ -1,14 +1,37 @@
 import { List, ListItem, ListItemButton } from "@mui/material";
-import MessageUserRecipient from "../MessageUserRecipitent";
 import { useContext, useEffect, useRef, useState } from "react";
 import { getConversations } from "../../services/conversationService";
 import { AuthContext } from "../../context/AuthContext";
-import { Client } from "@stomp/stompjs";
+import useStompClient from "../../hooks/useStompClient";
+import MessageRecipient from "../MessageRecipient";
 
-export default function ChatUserRecipientList({
-    setUserReceive, isUpdate, setIsUpdate
-}) {
+export default function ChatUserRecipientList() {
     const [conversations, setConversations] = useState([]);
+    const { token, user } = useContext(AuthContext);
+    const { client, connected } = useStompClient(token);
+
+    //Handle subscribe new message channel
+    useEffect(() => {
+        console.log("conect OK")
+        if (client && connected && user) {
+            const sub = client.subscribe('/topic/newMessage/' + user.email, (greeting) => {
+                const newMessage = JSON.parse(greeting.body);
+                setConversations(prev => {
+                    var found = prev.find(a => a.id == newMessage.conversation.id)
+                    if (found) {
+                        return prev
+                    }
+                    else {
+                        return [newMessage.conversation, ...prev]
+                    }
+                })
+                console.log("res = ", greeting)
+            });
+
+            return () => sub.unsubscribe();
+        }
+    }, [connected, user]);
+
     //Handle fetch conversations
     async function fetchConversations() {
         const data = await getConversations({
@@ -22,28 +45,23 @@ export default function ChatUserRecipientList({
 
     useEffect(() => {
         fetchConversations();
-    }, [isUpdate]);
+    }, []);
 
     return (
         <>
+
             <List>
                 {
                     conversations && conversations.map(
                         it => (
                             <>
                                 {
-                                    // it.userConversations.find(
-                                    //     a => a.chatted == true
-                                    // ) &&
                                     <ListItem
                                         disablePadding>
                                         <ListItemButton>
-                                            <MessageUserRecipient
-                                                setUserReceive={setUserReceive}
+                                            <MessageRecipient
                                                 conversation={it}
-                                                showMessage={true}
-                                                isUpdate={isUpdate}
-                                                setIsUpdate={setIsUpdate}
+
                                             />
                                         </ListItemButton>
                                     </ListItem>

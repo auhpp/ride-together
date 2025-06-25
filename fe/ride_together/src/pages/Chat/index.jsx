@@ -1,11 +1,7 @@
-import { Box, Button, Drawer, Grid, List, ListItem, ListItemButton, Paper, TextField, Toolbar, Typography } from "@mui/material";
-import MessageUserRecipient from "../../component/MessageUserRecipitent";
+import { Grid, Typography } from "@mui/material";
 import style from "./Chat.module.css";
 import classNames from "classnames/bind";
-import MessageItem from "../../component/MessageItem";
-import { Client } from "@stomp/stompjs";
-import { useContext, useEffect, useRef, useState } from "react";
-import { AuthContext } from "./../../context/AuthContext";
+import { useEffect, useState } from "react";
 import ChatUserRecipientList from "../../component/ChatUserRecipientList";
 import ChatContent from "../../component/ChatContent";
 import { useLocation } from "react-router-dom";
@@ -39,8 +35,8 @@ export default function Chat() {
                     </div>
                     <ChatUserRecipientList
                         setUserReceive={setUserRecieve}
-                        setIsUpdate={setIsUpdate}
-                        isUpdate={isUpdate}
+                    // setIsUpdate={setIsUpdate}
+                    // isUpdate={isUpdate}
                     />
                 </Grid>
 

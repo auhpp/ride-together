@@ -11,5 +11,6 @@ export const routes = {
     resultBooking: "/booking/result/:result",
     trip: "/trip",
     bookingDetail: "/booking/:id",
-    chat: "/direct/inbox"
+    chat: "/direct/inbox",
+    notification: "/notification"
 };

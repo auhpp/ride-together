@@ -22,7 +22,7 @@ const cn = classNames.bind(style);
 export default function RidePostDetail() {
     const location = useLocation();
     const id = location.pathname.substring(location.pathname.lastIndexOf("/") + 1)
-    const isEdit = location.state?.isEdit;
+    const [isEdit, setIsEdit] = useState();
     const [ridePost, setRidePost] = useState()
     const navigate = useNavigate()
     const [showWarningDelete, setShowWarningDelete] = useState(false)
@@ -33,6 +33,16 @@ export default function RidePostDetail() {
     const [loading, setLoading] = useState(false);
     const [updateBooking, setUpdateBooking] = useState(false);
     const [updateRidePost, setUpdateRidePost] = useState(false);
+
+    useEffect(
+        () => {
+            if (ridePost) {
+                if (ridePost.user.id == user.id) {
+                    setIsEdit(true)
+                }
+            }
+        }, [ridePost]
+    )
 
     //Get ride posts
     useEffect(() => {

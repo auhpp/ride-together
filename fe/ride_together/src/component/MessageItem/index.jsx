@@ -2,11 +2,13 @@ import { Grid, Typography } from "@mui/material";
 import Avatar from "../Avatar";
 import style from "./MessageItem.module.css"
 import classNames from "classnames/bind";
-import { useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import { getImage } from "../../services/imageService";
 import ReplyIcon from '@mui/icons-material/Reply';
 import { getLastWord } from "../../utils/stringUtils";
 import { formatDateTime } from "../../utils/formatDate";
+import { AuthContext } from "../../context/AuthContext";
+import useStompClient from "../../hooks/useStompClient";
 const cn = classNames.bind(style)
 export default function MessageItem({
     message, isSend, userSender, size, index, setReplyMessage
@@ -14,6 +16,9 @@ export default function MessageItem({
     const [showReplyIcon, setShowReplyIcon] = useState(false)
     const [avatarSrc, setAvatarSrc] = useState("")
     const [showSeen, setShowSeen] = useState(false)
+    const { token } = useContext(AuthContext)
+    const { client, connected } = useStompClient(token);
+    const [isOnline, setIsOnline] = useState(userSender?.online)
 
     //get image
     useEffect(() => {
@@ -32,8 +37,22 @@ export default function MessageItem({
                 }
             }
         })();
-    }, []
+    }, [userSender]
     )
+
+    //Handle subscribe user online channel
+    useEffect(() => {
+        console.log("conect OK")
+        if (client && connected && userSender) {
+            const sub = client.subscribe(`/topic/userOnline/${userSender.email}`, (msg) => {
+                const newMessage = JSON.parse(msg.body);
+                console.log("online = ", newMessage)
+                setIsOnline(newMessage.online)
+            });
+
+            return () => sub.unsubscribe();
+        }
+    }, [connected]);
 
     useEffect(
         () => {
@@ -42,7 +61,7 @@ export default function MessageItem({
             }
         }, [message]
     )
-    
+
     return (
         <>
             {
@@ -53,7 +72,7 @@ export default function MessageItem({
                     size={1}
                     alignItems={"center"}
                 >
-                    <Avatar avatarSrc={avatarSrc} isOnline={true} width={32} height={32}
+                    <Avatar avatarSrc={avatarSrc} isOnline={isOnline} width={32} height={32}
                     />
                 </Grid>
             }
