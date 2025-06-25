@@ -1,16 +1,20 @@
 package com.ride_together.service.impl;
 
 import com.ride_together.converter.RidePostConverter;
+import com.ride_together.dto.request.NotificationRequest;
 import com.ride_together.dto.request.RidePostRequest;
 import com.ride_together.dto.request.RidePostSearchRequest;
 import com.ride_together.dto.response.PageResponse;
 import com.ride_together.dto.response.RidePostResponse;
 import com.ride_together.entity.RidePost;
+import com.ride_together.enums.NotificationSubjectType;
+import com.ride_together.enums.NotificationType;
 import com.ride_together.enums.RidePostStatus;
 import com.ride_together.exception.AppException;
 import com.ride_together.exception.ErrorCode;
 import com.ride_together.repository.RidePostRepository;
 import com.ride_together.repository.VehicleRepository;
+import com.ride_together.service.NotificationService;
 import com.ride_together.service.RidePostService;
 import com.ride_together.util.StringUtil;
 import com.ride_together.util.ValidationUtils;
@@ -32,10 +36,9 @@ import java.util.List;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class RidePostServiceImp implements RidePostService {
     RidePostRepository ridePostRepository;
-
     VehicleRepository vehicleRepository;
-
     RidePostConverter ridePostConverter;
+    NotificationService notificationService;
 
     Double DISTANCE_IN_METERS = 10000.0;
 
@@ -65,13 +68,14 @@ public class RidePostServiceImp implements RidePostService {
                 ridePost.setVehicle(vehicleRepository.findById(
                         ridePostRequest.getVehicleId()
                 ).orElseThrow(() -> new AppException(ErrorCode.VEHICLE_NOT_EXISTED)));
+
             //Update status
             if (StringUtil.validate(ridePostRequest.getStatus())) {
                 if (ridePostRequest.getStatus().equals(RidePostStatus.COMPLETED.name())) {
                     ridePost.setStatus(RidePostStatus.COMPLETED);
                 } else if (ridePostRequest.getStatus().equals(RidePostStatus.CANCELLED.name())) {
                     ridePost.setStatus(RidePostStatus.CANCELLED);
-                    } else if (ridePostRequest.getStatus().equals(RidePostStatus.IN_PROGRESS.name())) {
+                } else if (ridePostRequest.getStatus().equals(RidePostStatus.IN_PROGRESS.name())) {
                     ridePost.setStatus(RidePostStatus.IN_PROGRESS);
                 }
             }
@@ -103,6 +107,19 @@ public class RidePostServiceImp implements RidePostService {
             }
             ridePost.setUpdatedAt(ZonedDateTime.now());
             ridePostRepository.save(ridePost);
+            //create notification
+            if (ridePost.getBookings() != null && !ridePost.getBookings().isEmpty()) {
+                notificationService.createNotification(NotificationRequest.builder()
+                        .type(NotificationType.UPDATE_RIDE_POST)
+                        .recipientIds(ridePost.getBookings().stream().map(
+                                it -> it.getUser().getId()
+                        ).toList())
+                        .subjectId(ridePost.getVehicle().getUser().getId())
+                        .subjectType(NotificationSubjectType.USER)
+                        .targetId(ridePost.getId())
+                        .targetType(NotificationSubjectType.RIDE_POST)
+                        .build());
+            }
             return ridePostConverter.toResponse(ridePost);
         } else {
             //Create ride post

@@ -1,4 +1,4 @@
-package com.ride_together.configuration;
+package com.ride_together.configuration.websocket;
 
 import com.nimbusds.jose.JOSEException;
 import com.nimbusds.jwt.SignedJWT;

@@ -1,4 +1,4 @@
-package com.ride_together.websocket.web.controller;
+package com.ride_together.web.rest;
 
 import com.ride_together.dto.request.MessageRequest;
 import com.ride_together.dto.request.SeenMessageRequest;

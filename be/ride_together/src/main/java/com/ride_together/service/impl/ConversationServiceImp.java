@@ -63,7 +63,8 @@ public class ConversationServiceImp implements ConversationService {
                     conversationRequest.getUserConversations().stream().map(
                             UserConversationRequest::getUserId
                     ).toList(),
-                    2L
+                    2L,
+                    ConversationType.PRIVATE.name()
             );
             if (userConversation.isPresent() && userConversation.get().size() == 2) {
                 return conversationConverter.toResponse(userConversation.get().getFirst().getConversation());

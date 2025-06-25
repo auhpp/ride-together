@@ -15,12 +15,13 @@ import org.springframework.stereotype.Component;
 public class MessageConverter {
     ModelMapper modelMapper;
     UserConverter userConverter;
+    ConversationConverter conversationConverter;
 
     public MessageResponse toResponse(Message message) {
         MessageResponse response = modelMapper.map(message, MessageResponse.class);
         response.setSenderUser(userConverter.toResponse(message.getUser()));
-        response.setConversationId(message.getMessageRecipients().getFirst()
-                .getUserConversation().getConversation().getId());
+        response.setConversation(conversationConverter.toResponse(message.getMessageRecipients().getFirst()
+                .getUserConversation().getConversation()));
         response.setMessageRecipients(
                 message.getMessageRecipients().stream().map(
                         it -> MessageRecipientResponse.builder()
@@ -35,8 +36,9 @@ public class MessageConverter {
             response.setReplyMessage(
                     MessageResponse.builder()
                             .id(replyMess.getId())
-                            .conversationId(replyMess.getMessageRecipients().getFirst()
-                                    .getUserConversation().getConversation().getId())
+                            .conversation(conversationConverter.toResponse(
+                                    replyMess.getMessageRecipients().getFirst()
+                                            .getUserConversation().getConversation()))
                             .content(replyMess.getContent())
                             .senderUser(userConverter.toResponse(replyMess.getUser()))
                             .build()

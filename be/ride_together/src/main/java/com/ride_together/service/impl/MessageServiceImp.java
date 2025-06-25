@@ -43,6 +43,7 @@ public class MessageServiceImp implements MessageService {
     public void sendMessage(MessageRequest messageRequest, Principal principal) throws IllegalAccessException {
         if (ValidationUtils.params(messageRequest, List.of("id", "status", "replyMessageId"))) {
             Message message = new Message();
+            //Handle reply message
             if (messageRequest.getReplyMessageId() != null) {
                 Message replyMessage = messageRepository.findById(messageRequest.getReplyMessageId()).orElseThrow(
                         () -> new AppException(ErrorCode.MESSAGE_NOT_EXISTED)
@@ -50,6 +51,7 @@ public class MessageServiceImp implements MessageService {
                 message.setReplyMessage(replyMessage);
             }
             message.setContent(messageRequest.getContent());
+
             String email = principal.getName();
             Users user = userRepository.findByEmail(email).orElseThrow(
                     () -> new AppException(ErrorCode.USER_NOT_EXISTED)
@@ -60,6 +62,7 @@ public class MessageServiceImp implements MessageService {
             Conversation conversation = conversationRepository.findById(messageRequest.getConversationId())
                     .orElseThrow(() -> new AppException(ErrorCode.CONVERSATION_NOT_EXISTED));
             List<UserConversation> userConversations = conversation.getUserConversations();
+            //Create message recipients
             List<MessageRecipient> messageRecipients = userConversations.stream().filter(
                     it -> !Objects.equals(it.getUser().getId(), user.getId())
             ).map(
@@ -71,9 +74,19 @@ public class MessageServiceImp implements MessageService {
             ).toList();
             message.setMessageRecipients(messageRecipients);
             messageRepository.save(message);
+            //Send to conversation
             simpMessageSendingOperations.convertAndSend(
                     "/topic/conversation/" + conversation.getId(),
                     messageConverter.toResponse(message)
+            );
+            //Send to user conversations
+            conversation.getUserConversations().forEach(
+                    it ->
+                            simpMessageSendingOperations.convertAndSend(
+                                    "/topic/newMessage/" + it.getUser().getEmail(),
+                                    messageConverter.toResponse(message)
+                            )
+
             );
         } else {
             throw new AppException(ErrorCode.PARAMS_NOT_VALID);
@@ -86,6 +99,7 @@ public class MessageServiceImp implements MessageService {
         if (messageRequest.getMessageId() != null) {
             List<Message> messages = messageRepository.findAllById(messageRequest.getMessageId());
             String email = principal.getName();
+            //Update message recipient
             List<MessageRecipient> messageRecipients = messages.stream().map(
                     ms -> {
                         Optional<MessageRecipient> messageRecipient =
@@ -100,13 +114,11 @@ public class MessageServiceImp implements MessageService {
                     Objects::nonNull
             ).toList();
             if (!messageRecipients.isEmpty()) {
-                messageRecipients = messageRecipients.stream().map(
-                        it -> {
-                            it.setSeen(true);
-                            return it;
-                        }
+                messageRecipients = messageRecipients.stream().peek(
+                        it -> it.setSeen(true)
                 ).toList();
                 messageRecipientRepository.saveAll(messageRecipients);
+                //Send to sender user
                 messages.forEach(message -> {
                     String senderEmail = message.getUser().getEmail();
                     if (!senderEmail.equals(email)) {

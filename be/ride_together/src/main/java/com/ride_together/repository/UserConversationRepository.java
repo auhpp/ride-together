@@ -14,7 +14,8 @@ import java.util.Optional;
 public interface UserConversationRepository extends JpaRepository<UserConversation, Long> {
     @Query(
             value = "SELECT uc.* FROM user_conversation uc" +
-                    " WHERE uc.conversation_id IN (" +
+                    " INNER JOIN conversation c ON c.id = uc.conversation_id " +
+                    " WHERE c.type = :type AND uc.conversation_id IN (" +
                     "   SELECT conversation_id " +
                     "   FROM user_conversation " +
                     "   WHERE user_id IN (:userIds) " +
@@ -24,9 +25,9 @@ public interface UserConversationRepository extends JpaRepository<UserConversati
                     " AND uc.user_id IN (:userIds) ",
             nativeQuery = true
     )
-    Optional<List<UserConversation>> existedConversation(List<Long> userIds, Long size);
+    Optional<List<UserConversation>> existedConversation(List<Long> userIds, Long size, String type);
 
-//    @Query(
+    //    @Query(
 //            value = "SELECT uc.* FROM user_conversation uc" +
 //                    " INNER JOIN message m ON m.user_id = uc.user_id " +
 //                    " LEFT JOIN message_recipient mr ON mr.user_conversation_id = uc.id " +

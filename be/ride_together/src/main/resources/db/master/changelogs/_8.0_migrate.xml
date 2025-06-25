@@ -1,0 +1,350 @@
+<?xml version="1.1" encoding="UTF-8" standalone="no"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet author="auhpp (generated)" id="1750682886241-23">
+        <dropForeignKeyConstraint baseTableName="notification_change" constraintName="FK7ig86knokyc4yk4t1apfldg8u"/>
+        <rollback>
+            <addForeignKeyConstraint baseColumnNames="notification_object_id" baseTableName="notification_change"
+                                     constraintName="FK7ig86knokyc4yk4t1apfldg8u" deferrable="false"
+                                     initiallyDeferred="false" referencedColumnNames="id"
+                                     referencedTableName="notification_object" validate="true"/>
+        </rollback>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1750682886241-24">
+        <dropForeignKeyConstraint baseTableName="notification_change" constraintName="FKax4nfq8xqgaso2sg3t2cimnyr"/>
+        <rollback>
+            <addForeignKeyConstraint baseColumnNames="user_id" baseTableName="notification_change"
+                                     constraintName="FKax4nfq8xqgaso2sg3t2cimnyr" deferrable="false"
+                                     initiallyDeferred="false" referencedColumnNames="id" referencedTableName="users"
+                                     validate="true"/>
+        </rollback>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1750682886241-25">
+        <dropForeignKeyConstraint baseTableName="notification" constraintName="FKne4u7v8nquoxeowvrb16ycx9d"/>
+        <rollback>
+            <addForeignKeyConstraint baseColumnNames="notification_object_id" baseTableName="notification"
+                                     constraintName="FKne4u7v8nquoxeowvrb16ycx9d" deferrable="false"
+                                     initiallyDeferred="false" referencedColumnNames="id"
+                                     referencedTableName="notification_object" validate="true"/>
+        </rollback>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1750682886241-26">
+        <dropForeignKeyConstraint baseTableName="notification" constraintName="FKnk4ftb5am9ubmkv1661h15ds9"/>
+        <rollback>
+            <addForeignKeyConstraint baseColumnNames="user_id" baseTableName="notification"
+                                     constraintName="FKnk4ftb5am9ubmkv1661h15ds9" deferrable="false"
+                                     initiallyDeferred="false" referencedColumnNames="id" referencedTableName="users"
+                                     validate="true"/>
+        </rollback>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1750682886241-27">
+        <dropForeignKeyConstraint baseTableName="notification_object" constraintName="FKp63dwfb2nn0l1od0ushu42no1"/>
+        <rollback>
+            <addForeignKeyConstraint baseColumnNames="entity_type_id" baseTableName="notification_object"
+                                     constraintName="FKp63dwfb2nn0l1od0ushu42no1" deferrable="false"
+                                     initiallyDeferred="false" referencedColumnNames="id"
+                                     referencedTableName="entity_type"
+                                     validate="true"/>
+        </rollback>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1750682886241-1">
+        <createSequence incrementBy="50" sequenceName="decorator_seq" startValue="1"/>
+        <rollback>
+            <dropSequence sequenceName="decorator_seq"/>
+        </rollback>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1750682886241-2">
+        <createSequence incrementBy="50" sequenceName="notification_decorator_seq" startValue="1"/>
+        <rollback>
+            <dropSequence sequenceName="notification_decorator_seq"/>
+        </rollback>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1750682886241-3">
+        <createSequence incrementBy="50" sequenceName="notification_recipient_seq" startValue="1"/>
+        <rollback>
+            <dropSequence sequenceName="notification_recipient_seq"/>
+        </rollback>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1750682886241-4">
+        <createSequence incrementBy="50" sequenceName="notification_subject_seq" startValue="1"/>
+        <rollback>
+            <dropSequence sequenceName="notification_subject_seq"/>
+        </rollback>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1750682886241-5">
+        <createSequence incrementBy="50" sequenceName="notification_target_seq" startValue="1"/>
+        <rollback>
+            <dropSequence sequenceName="notification_target_seq"/>
+        </rollback>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1750682886241-6">
+        <createTable tableName="decorator">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="decoratorPK"/>
+            </column>
+            <column name="length" type="INTEGER"/>
+            <column name="offset" type="INTEGER"/>
+        </createTable>
+        <rollback>
+            <dropTable tableName="decorator"/>
+        </rollback>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1750682886241-7">
+        <createTable tableName="notification_decorator">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="notification_decoratorPK"/>
+            </column>
+            <column name="decorator_id" type="BIGINT"/>
+            <column name="notification_id" type="BIGINT"/>
+        </createTable>
+        <rollback>
+            <dropTable tableName="notification_decorator"/>
+        </rollback>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1750682886241-8">
+        <createTable tableName="notification_recipient">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="notification_recipientPK"/>
+            </column>
+            <column name="created_at" type="TIMESTAMP(6) WITH TIME ZONE"/>
+            <column name="notification_id" type="BIGINT"/>
+            <column name="user_id" type="BIGINT"/>
+        </createTable>
+        <rollback>
+            <dropTable tableName="notification_recipient"/>
+        </rollback>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1750682886241-9">
+        <createTable tableName="notification_subject">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="notification_subjectPK"/>
+            </column>
+            <column name="image" type="VARCHAR(255)"/>
+            <column name="name" type="VARCHAR(255)"/>
+            <column name="subject_id" type="BIGINT"/>
+            <column name="type" type="VARCHAR(255)"/>
+        </createTable>
+        <rollback>
+            <dropTable tableName="notification_subject"/>
+        </rollback>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1750682886241-10">
+        <createTable tableName="notification_target">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="notification_targetPK"/>
+            </column>
+            <column name="name" type="VARCHAR(255)"/>
+            <column name="target_id" type="BIGINT"/>
+            <column name="type" type="VARCHAR(255)"/>
+        </createTable>
+        <rollback>
+            <dropTable tableName="notification_target"/>
+        </rollback>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1750682886241-11">
+        <addColumn tableName="notification">
+            <column name="content" type="VARCHAR(255)"/>
+        </addColumn>
+        <rollback>
+            <dropColumn columnName="content" tableName="notification"/>
+        </rollback>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1750682886241-12">
+        <addColumn tableName="notification">
+            <column name="created_at" type="TIMESTAMP(6) WITH TIME ZONE"/>
+        </addColumn>
+        <rollback>
+            <dropColumn columnName="created_at" tableName="notification"/>
+        </rollback>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1750682886241-13">
+        <addColumn tableName="notification">
+            <column name="notification_subject_id" type="BIGINT"/>
+        </addColumn>
+        <rollback>
+            <dropColumn columnName="notification_subject_id" tableName="notification"/>
+        </rollback>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1750682886241-14">
+        <addColumn tableName="notification">
+            <column name="notification_target_id" type="BIGINT"/>
+        </addColumn>
+        <rollback>
+            <dropColumn columnName="notification_target_id" tableName="notification"/>
+        </rollback>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1750682886241-15">
+        <addColumn tableName="notification">
+            <column name="type" type="VARCHAR(255)"/>
+        </addColumn>
+        <rollback>
+            <dropColumn columnName="type" tableName="notification"/>
+        </rollback>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1750682886241-16">
+        <addColumn tableName="notification">
+            <column name="url" type="VARCHAR(255)"/>
+        </addColumn>
+        <rollback>
+            <dropColumn columnName="url" tableName="notification"/>
+        </rollback>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1750682886241-17">
+        <addForeignKeyConstraint baseColumnNames="notification_id" baseTableName="notification_decorator"
+                                 constraintName="FK1gxbgn7w3sslbnpwn5pqeejm" deferrable="false"
+                                 initiallyDeferred="false" referencedColumnNames="id" referencedTableName="notification"
+                                 validate="true"/>
+        <rollback>
+            <dropForeignKeyConstraint baseTableName="notification_decorator"
+                                      constraintName="FK1gxbgn7w3sslbnpwn5pqeejm"/>
+        </rollback>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1750682886241-18">
+        <addForeignKeyConstraint baseColumnNames="user_id" baseTableName="notification_recipient"
+                                 constraintName="FK4jkplfker16hbd5ykoud6218x" deferrable="false"
+                                 initiallyDeferred="false" referencedColumnNames="id" referencedTableName="users"
+                                 validate="true"/>
+        <rollback>
+            <dropForeignKeyConstraint baseTableName="notification_recipient"
+                                      constraintName="FK4jkplfker16hbd5ykoud6218x"/>
+        </rollback>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1750682886241-19">
+        <addForeignKeyConstraint baseColumnNames="decorator_id" baseTableName="notification_decorator"
+                                 constraintName="FK8n51vxuo3cd0x4vbes4xr3be5" deferrable="false"
+                                 initiallyDeferred="false" referencedColumnNames="id" referencedTableName="decorator"
+                                 validate="true"/>
+        <rollback>
+            <dropForeignKeyConstraint baseTableName="notification_decorator"
+                                      constraintName="FK8n51vxuo3cd0x4vbes4xr3be5"/>
+        </rollback>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1750682886241-20">
+        <addForeignKeyConstraint baseColumnNames="notification_subject_id" baseTableName="notification"
+                                 constraintName="FKb6mwy1blt6u73dllytjh6v0p5" deferrable="false"
+                                 initiallyDeferred="false" referencedColumnNames="id"
+                                 referencedTableName="notification_subject" validate="true"/>
+        <rollback>
+            <dropForeignKeyConstraint baseTableName="notification"
+                                      constraintName="FKb6mwy1blt6u73dllytjh6v0p5"/>
+        </rollback>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1750682886241-21">
+        <addForeignKeyConstraint baseColumnNames="notification_target_id" baseTableName="notification"
+                                 constraintName="FKeveq0yp87cws6nhxrpqq2x48n" deferrable="false"
+                                 initiallyDeferred="false" referencedColumnNames="id"
+                                 referencedTableName="notification_target" validate="true"/>
+        <rollback>
+            <dropForeignKeyConstraint baseTableName="notification"
+                                      constraintName="FKeveq0yp87cws6nhxrpqq2x48n"/>
+        </rollback>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1750682886241-22">
+        <addForeignKeyConstraint baseColumnNames="notification_id" baseTableName="notification_recipient"
+                                 constraintName="FKsb691ohcapb481gtapcm6humu" deferrable="false"
+                                 initiallyDeferred="false" referencedColumnNames="id" referencedTableName="notification"
+                                 validate="true"/>
+        <rollback>
+            <dropForeignKeyConstraint baseTableName="notification_recipient"
+                                      constraintName="FKsb691ohcapb481gtapcm6humu"/>
+        </rollback>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1750682886241-30">
+        <dropTable tableName="entity_type"/>
+        <rollback>
+            <createTable tableName="entity_type">
+                <column autoIncrement="true" name="id" type="BIGINT">
+                    <constraints nullable="false" primaryKey="true" primaryKeyName="entity_typePK"/>
+                </column>
+                <column name="entity_table" type="VARCHAR(255)">
+                    <constraints nullable="false"/>
+                </column>
+                <column name="notification_description" type="TEXT">
+                    <constraints nullable="false"/>
+                </column>
+                <column name="notification_type" type="SMALLINT">
+                    <constraints nullable="false"/>
+                </column>
+            </createTable>
+        </rollback>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1750682886241-31">
+        <dropTable tableName="notification_change"/>
+        <rollback>
+            <createTable tableName="notification_change">
+                <column autoIncrement="true" name="id" type="BIGINT">
+                    <constraints nullable="false" primaryKey="true" primaryKeyName="notification_changePK"/>
+                </column>
+                <column name="notification_object_id" type="BIGINT"/>
+                <column name="user_id" type="BIGINT"/>
+            </createTable>
+        </rollback>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1750682886241-32">
+        <dropTable tableName="notification_object"/>
+        <rollback>
+            <createTable tableName="notification_object">
+                <column autoIncrement="true" name="id" type="BIGINT">
+                    <constraints nullable="false" primaryKey="true" primaryKeyName="notification_objectPK"/>
+                </column>
+                <column name="created_at" type="TIMESTAMP(6) WITH TIME ZONE"/>
+                <column name="entity_id" type="BIGINT">
+                    <constraints nullable="false"/>
+                </column>
+                <column name="entity_type_id" type="BIGINT"/>
+            </createTable>
+        </rollback>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1750682886241-34">
+        <dropColumn columnName="notification_object_id" tableName="notification"/>
+        <rollback>
+            <addColumn tableName="notification">
+                <column name="notification_object_id" type="BIGINT"/>
+            </addColumn>
+        </rollback>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1750682886241-35">
+        <dropColumn columnName="user_id" tableName="notification"/>
+        <rollback>
+            <addColumn tableName="notification">
+                <column name="user_id" type="BIGINT"/>
+            </addColumn>
+        </rollback>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1750682886241-36">
+        <dropSequence sequenceName="entity_type_seq"/>
+        <rollback>
+            <createSequence incrementBy="50" sequenceName="entity_type_seq" startValue="1"/>
+        </rollback>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1750682886241-37">
+        <dropSequence sequenceName="notification_change_seq"/>
+        <rollback>
+            <createSequence incrementBy="50" sequenceName="notification_change_seq" startValue="1"/>
+        </rollback>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1750682886241-38">
+        <dropSequence sequenceName="notification_object_seq"/>
+        <rollback>
+            <createSequence incrementBy="50" sequenceName="notification_object_seq" startValue="1"/>
+        </rollback>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1750693725465-1">
+        <addColumn tableName="decorator">
+            <column name="offset_value" type="INTEGER"/>
+        </addColumn>
+        <rollback>
+            <dropColumn columnName="offset_value" tableName="decorator"/>
+        </rollback>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1750693725465-5">
+        <dropColumn columnName="offset" tableName="decorator"/>
+        <rollback>
+            <addColumn tableName="decorator">
+                <column name="offset" type="INTEGER"/>
+            </addColumn>
+        </rollback>
+    </changeSet>
+</databaseChangeLog>

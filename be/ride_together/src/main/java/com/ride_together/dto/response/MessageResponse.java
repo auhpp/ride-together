@@ -18,7 +18,7 @@ public class MessageResponse {
     private String content;
     private MessageStatus status;
     private UserResponse senderUser;
-    private Long conversationId;
+    private ConversationResponse conversation;
     private List<MessageRecipientResponse> messageRecipients;
     private MessageResponse replyMessage;
     private ZonedDateTime createdAt;

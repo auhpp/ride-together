@@ -21,7 +21,7 @@ public class BookingResource {
 
     @PostMapping
     public ResponseEntity<BookingResponse> createBooking(
-            @RequestBody BookingRequest bookingRequest) {
+            @RequestBody BookingRequest bookingRequest) throws IllegalAccessException {
         BookingResponse response = bookingService.createBooking(bookingRequest);
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }

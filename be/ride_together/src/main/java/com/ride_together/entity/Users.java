@@ -80,9 +80,6 @@ public class Users {
     private List<Booking> bookings;
 
     @OneToMany(mappedBy = "user")
-    private List<NotificationChange> notificationChanges;
-
-    @OneToMany(mappedBy = "user")
-    private List<Notification> notifications;
+    private List<NotificationRecipient> notificationRecipients;
 
 }

@@ -3,12 +3,15 @@ package com.ride_together.service.impl;
 import com.ride_together.converter.BookingConverter;
 import com.ride_together.dto.request.BookingRequest;
 import com.ride_together.dto.request.BookingSearchRequest;
+import com.ride_together.dto.request.NotificationRequest;
 import com.ride_together.dto.response.BookingResponse;
 import com.ride_together.dto.response.PageResponse;
 import com.ride_together.entity.Booking;
 import com.ride_together.entity.RidePost;
 import com.ride_together.entity.Users;
 import com.ride_together.enums.BookingStatus;
+import com.ride_together.enums.NotificationSubjectType;
+import com.ride_together.enums.NotificationType;
 import com.ride_together.enums.RidePostStatus;
 import com.ride_together.exception.AppException;
 import com.ride_together.exception.ErrorCode;
@@ -18,6 +21,7 @@ import com.ride_together.repository.UserRepository;
 import com.ride_together.repository.specification.BaseSpecification;
 import com.ride_together.repository.specification.SearchCriteria;
 import com.ride_together.service.BookingService;
+import com.ride_together.service.NotificationService;
 import com.ride_together.util.SecurityUtil;
 import com.ride_together.util.StringUtil;
 import lombok.AccessLevel;
@@ -41,10 +45,11 @@ public class BookingServiceImp implements BookingService {
     RidePostRepository ridePostRepository;
     UserRepository userRepository;
     BookingConverter bookingConverter;
+    NotificationService notificationService;
 
     @Override
     @Transactional
-    public BookingResponse createBooking(BookingRequest bookingRequest) {
+    public BookingResponse createBooking(BookingRequest bookingRequest) throws IllegalAccessException {
         if (bookingRequest.getBookingId() != null) {
             Booking booking = bookingRepository.findById(bookingRequest.getBookingId()).orElseThrow(
                     () -> new AppException(ErrorCode.BOOKING_NOT_EXISTED)
@@ -61,6 +66,14 @@ public class BookingServiceImp implements BookingService {
                     if (seatAvailable > 0
                             && bookingRequest.getSeat() <= seatAvailable) {
                         booking.setStatus(BookingStatus.CONFIRM);
+                        notificationService.createNotification(NotificationRequest.builder()
+                                .type(NotificationType.CONFIRM_BOOKING)
+                                .recipientIds(List.of(booking.getUser().getId()))
+                                .subjectId(ridePost.getVehicle().getUser().getId())
+                                .subjectType(NotificationSubjectType.USER)
+                                .targetId(booking.getId())
+                                .targetType(NotificationSubjectType.BOOKING)
+                                .build());
                     } else {
                         throw new AppException(ErrorCode.SEAT_NOT_AVAILABLE);
                     }
@@ -68,6 +81,14 @@ public class BookingServiceImp implements BookingService {
                         && booking.getStatus().equals(BookingStatus.WAIT)
                 ) {
                     bookingRepository.delete(booking);
+                    notificationService.createNotification(NotificationRequest.builder()
+                            .type(NotificationType.CANCEL_BOOKING)
+                            .recipientIds(List.of(booking.getUser().getId()))
+                            .subjectId(ridePost.getVehicle().getUser().getId())
+                            .subjectType(NotificationSubjectType.USER)
+                            .targetId(ridePost.getId())
+                            .targetType(NotificationSubjectType.RIDE_POST)
+                            .build());
                     return bookingConverter.toResponse(booking);
                 }
             } else {
@@ -115,6 +136,16 @@ public class BookingServiceImp implements BookingService {
             booking.setSeat(bookingRequest.getSeat());
             booking.setStatus(BookingStatus.WAIT);
             bookingRepository.save(booking);
+
+            //Create notification
+            notificationService.createNotification(NotificationRequest.builder()
+                    .type(NotificationType.WAIT_BOOKING)
+                    .recipientIds(List.of(ridePost.getVehicle().getUser().getId()))
+                    .subjectId(member.getId())
+                    .subjectType(NotificationSubjectType.USER)
+                    .targetId(ridePost.getId())
+                    .targetType(NotificationSubjectType.RIDE_POST)
+                    .build());
             return bookingConverter.toResponse(booking);
         }
     }

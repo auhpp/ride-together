@@ -7,7 +7,7 @@ import com.ride_together.dto.response.PageResponse;
 import com.ride_together.entity.RidePost;
 
 public interface BookingService {
-    BookingResponse createBooking(BookingRequest bookingRequest);
+    BookingResponse createBooking(BookingRequest bookingRequest) throws IllegalAccessException;
 
     PageResponse<BookingResponse> findBooking(BookingSearchRequest bookingSearchRequest,
                                               int page, int size);

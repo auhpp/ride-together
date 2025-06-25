@@ -4,6 +4,7 @@ import lombok.*;
 import lombok.experimental.FieldDefaults;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.ZonedDateTime;
 
 @Getter
@@ -40,4 +41,8 @@ public class UserResponse {
     String status;
 
     Float rating;
+
+    Boolean online;
+
+    LocalDateTime lastSeen;
 }
