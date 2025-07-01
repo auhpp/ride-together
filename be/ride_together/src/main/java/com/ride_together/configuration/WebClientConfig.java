@@ -1,4 +1,4 @@
-package com.ride_together.configuration.websocket;
+package com.ride_together.configuration;
 
 import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.context.annotation.Bean;

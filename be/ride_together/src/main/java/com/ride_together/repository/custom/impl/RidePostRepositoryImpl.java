@@ -52,7 +52,8 @@ public class RidePostRepositoryImpl implements RidePostRepositoryCustom {
             params.put("distanceInMeters", req.getDistanceInMeters());
         }
         if (req.getDepartureDate() != null) {
-            where.append(" AND rp.departure_date = :departureDate ");
+            where.append(" AND rp.departure_date >= :departureDate " +
+                    " AND rp.departure_date >= now() ");
             params.put("departureDate", req.getDepartureDate());
         }
 

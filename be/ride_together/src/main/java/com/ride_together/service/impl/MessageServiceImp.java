@@ -12,6 +12,7 @@ import com.ride_together.repository.MessageRecipientRepository;
 import com.ride_together.repository.MessageRepository;
 import com.ride_together.repository.UserRepository;
 import com.ride_together.service.MessageService;
+import com.ride_together.util.SecurityUtil;
 import com.ride_together.util.ValidationUtils;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -127,10 +128,23 @@ public class MessageServiceImp implements MessageService {
                                 "/queue/seenMessage",
                                 messageConverter.toResponse(message)
                         );
+                        simpMessageSendingOperations.convertAndSend(
+                                "/topic/newMessage/" + email,
+                                messageConverter.toResponse(message)
+                        );
                     }
                 });
 
             }
         }
+    }
+
+    @Override
+    public Long countUnSeenMessage() {
+        String email = SecurityUtil.getCurrentUserLogin();
+        Users user = userRepository.findByEmail(email).orElseThrow(
+                () -> new AppException(ErrorCode.USER_NOT_EXISTED)
+        );
+        return messageRecipientRepository.countUnSeen(user.getId());
     }
 }

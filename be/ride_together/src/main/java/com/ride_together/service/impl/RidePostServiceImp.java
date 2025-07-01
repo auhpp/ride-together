@@ -9,6 +9,7 @@ import com.ride_together.dto.response.RidePostResponse;
 import com.ride_together.entity.RidePost;
 import com.ride_together.enums.NotificationSubjectType;
 import com.ride_together.enums.NotificationType;
+import com.ride_together.enums.PriceType;
 import com.ride_together.enums.RidePostStatus;
 import com.ride_together.exception.AppException;
 import com.ride_together.exception.ErrorCode;
@@ -56,8 +57,21 @@ public class RidePostServiceImp implements RidePostService {
                 ridePost.setDepartureDate(ridePostRequest.getDepartureDate());
             if (ridePostRequest.getDepartureTime() != null)
                 ridePost.setDepartureTime(ridePostRequest.getDepartureTime());
-            if (ridePostRequest.getPricePerKm() != null)
-                ridePost.setPricePerKm(ridePostRequest.getPricePerKm());
+            //Update price
+            if (StringUtil.validate(ridePostRequest.getPriceType())) {
+                if (ridePostRequest.getPriceType().equals(PriceType.NEGOTIATED.name())) {
+                    ridePost.setPriceType(PriceType.NEGOTIATED);
+                    ridePost.setPrice(ridePost.getPrice());
+                } else if (ridePostRequest.getPriceType().equals(PriceType.FIXED_TRIP.name())) {
+                    ridePost.setPriceType(PriceType.FIXED_TRIP);
+                } else {
+                    ridePost.setPriceType(PriceType.PER_KILOMETER);
+                }
+            }
+            if (ridePostRequest.getPrice() != null) {
+                ridePost.setPrice(ridePost.getPrice());
+            }
+
             if (ridePostRequest.getSeat() != null)
                 ridePost.setSeat(ridePostRequest.getSeat());
             if (StringUtil.validate(ridePostRequest.getStartLocation()))
@@ -124,11 +138,25 @@ public class RidePostServiceImp implements RidePostService {
         } else {
             //Create ride post
             RidePost ridePost = new RidePost();
-            if (ValidationUtils.params(ridePostRequest, List.of("id", "note"))) {
+            if (ValidationUtils.params(ridePostRequest, List.of("id", "note", "price"))) {
                 ridePost.setNote(ridePostRequest.getNote());
                 ridePost.setDepartureDate(ridePostRequest.getDepartureDate());
                 ridePost.setDepartureTime(ridePostRequest.getDepartureTime());
-                ridePost.setPricePerKm(ridePostRequest.getPricePerKm());
+
+                if (ridePostRequest.getPriceType().equals(PriceType.NEGOTIATED.name())) {
+                    ridePost.setPriceType(PriceType.NEGOTIATED);
+                } else if (ridePostRequest.getPriceType().equals(PriceType.FIXED_TRIP.name())) {
+                    ridePost.setPriceType(PriceType.FIXED_TRIP);
+                    if (ridePostRequest.getPrice() != null) {
+                        ridePost.setPrice(ridePostRequest.getPrice());
+                    }
+                } else {
+                    if (ridePostRequest.getPrice() != null) {
+                        ridePost.setPrice(ridePostRequest.getPrice());
+                    }
+                    ridePost.setPriceType(PriceType.PER_KILOMETER);
+                }
+
                 ridePost.setSeat(ridePostRequest.getSeat());
                 ridePost.setCreatedAt(ZonedDateTime.now());
                 ridePost.setUpdatedAt(ZonedDateTime.now());

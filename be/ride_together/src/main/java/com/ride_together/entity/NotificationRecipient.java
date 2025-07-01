@@ -18,6 +18,8 @@ public class NotificationRecipient {
 
     private ZonedDateTime createdAt;
 
+    private Boolean seen;
+
     @ManyToOne
     private Users user;
 

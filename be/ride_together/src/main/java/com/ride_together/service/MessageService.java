@@ -9,4 +9,7 @@ public interface MessageService {
     void sendMessage(MessageRequest messageRequest, Principal principal) throws IllegalAccessException;
 
     void seenMessage(SeenMessageRequest messageRequest, Principal principal);
+
+    Long countUnSeenMessage();
+
 }

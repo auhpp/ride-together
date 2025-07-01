@@ -10,4 +10,9 @@ public interface NotificationService {
     PageResponse<NotificationResponse> getNotifications(int page, int size);
 
     void deleteNotification(Long id);
+
+    NotificationResponse seenNotification(Long id);
+
+    Long countUnSeenNotification();
+
 }

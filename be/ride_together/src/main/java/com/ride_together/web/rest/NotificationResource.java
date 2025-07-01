@@ -28,6 +28,20 @@ public class NotificationResource {
         return ResponseEntity.status(HttpStatus.OK).body(res);
     }
 
+    @PostMapping("/seen/{id}")
+    public ResponseEntity<NotificationResponse> seenNotification(
+            @PathVariable(name = "id") Long id
+    ) {
+        NotificationResponse notification = notificationService.seenNotification(id);
+        return ResponseEntity.status(HttpStatus.OK).body(notification);
+    }
+
+    @GetMapping("/seen/count")
+    public ResponseEntity<Long> count() {
+        Long numberOfNotification = notificationService.countUnSeenNotification();
+        return ResponseEntity.status(HttpStatus.OK).body(numberOfNotification);
+    }
+
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteNotification(@PathVariable("id") Long id) {
         notificationService.deleteNotification(id);

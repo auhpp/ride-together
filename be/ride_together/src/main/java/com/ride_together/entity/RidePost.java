@@ -1,5 +1,6 @@
 package com.ride_together.entity;
 
+import com.ride_together.enums.PriceType;
 import com.ride_together.enums.RidePostStatus;
 import jakarta.persistence.*;
 import lombok.*;
@@ -42,8 +43,10 @@ public class RidePost {
     @Column(columnDefinition = "geometry(Point, 4326)")
     private Point endLocationCoordinates;
 
-    @Column(nullable = false)
-    private Long pricePerKm;
+    private Long price;
+
+    @Enumerated(EnumType.STRING)
+    private PriceType priceType;
 
     @Column(columnDefinition = "TEXT")
     private String note;

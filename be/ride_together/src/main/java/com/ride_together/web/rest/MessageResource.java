@@ -6,9 +6,12 @@ import com.ride_together.service.MessageService;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.messaging.handler.annotation.MessageMapping;
 import org.springframework.messaging.handler.annotation.Payload;
 import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.GetMapping;
 
 import java.security.Principal;
 
@@ -33,5 +36,10 @@ public class MessageResource {
         messageService.seenMessage(messageRequest, user);
     }
 
+    @GetMapping("/message/seen/count")
+    public ResponseEntity<Long> countUnSeenMessage() {
+        Long numberOfMessage = messageService.countUnSeenMessage();
+        return ResponseEntity.status(HttpStatus.OK).body(numberOfMessage);
+    }
 
 }

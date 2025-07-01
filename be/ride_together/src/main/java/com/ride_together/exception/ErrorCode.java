@@ -30,7 +30,9 @@ public enum ErrorCode {
     USER_NOT_BOOKING(1021, "User not booking", HttpStatus.BAD_REQUEST),
     MESSAGE_NOT_EXISTED(1022, "Message not existed", HttpStatus.BAD_REQUEST),
     CONVERSATION_NOT_EXISTED(1023, "Conversation not existed", HttpStatus.BAD_REQUEST),
-    CREATE_USER_CONVERSATION_FAIL(1024, "Create user conversation fail", HttpStatus.INTERNAL_SERVER_ERROR);
+    CREATE_USER_CONVERSATION_FAIL(1024, "Create user conversation fail",
+            HttpStatus.INTERNAL_SERVER_ERROR),
+    NOTIFICATION_NOT_EXISTED(1025, "Notification not existed", HttpStatus.BAD_REQUEST);
 
 
     private final int code;

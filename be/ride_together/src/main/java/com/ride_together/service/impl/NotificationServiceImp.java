@@ -122,6 +122,7 @@ public class NotificationServiceImp implements NotificationService {
                     it -> NotificationRecipient.builder()
                             .createdAt(ZonedDateTime.now())
                             .user(it)
+                            .seen(false)
                             .notification(notification)
                             .build()
             ).toList();
@@ -162,9 +163,45 @@ public class NotificationServiceImp implements NotificationService {
     }
 
     @Override
+    @Transactional
     public void deleteNotification(Long id) {
         if (id != null) {
-            notificationRepository.deleteById(id);
+            String email = SecurityUtil.getCurrentUserLogin();
+            Users user = userRepository.findByEmail(email).orElseThrow(
+                    () -> new AppException(ErrorCode.USER_NOT_EXISTED)
+            );
+            notificationRepository.deleteRecipientById(id, user.getId());
+            simpMessageSendingOperations.convertAndSend(
+                    "/topic/notification/update/" + email,
+                    id
+            );
         }
+    }
+
+    @Override
+    @Transactional
+    public NotificationResponse seenNotification(Long id) {
+        String email = SecurityUtil.getCurrentUserLogin();
+        Notification notification = notificationRepository.findById(id).orElseThrow(
+                () -> new AppException(ErrorCode.NOTIFICATION_NOT_EXISTED)
+        );
+        Optional<NotificationRecipient> notificationRecipient = notification.getNotificationRecipients()
+                .stream().filter(it -> it.getUser().getEmail().equals(email)).findFirst();
+        notificationRecipient.ifPresent(recipient -> recipient.setSeen(true));
+        notificationRepository.save(notification);
+        simpMessageSendingOperations.convertAndSend(
+                "/topic/notification/update/" + email,
+                id
+        );
+        return notificationConverter.toResponse(notification);
+    }
+
+    @Override
+    public Long countUnSeenNotification() {
+        String email = SecurityUtil.getCurrentUserLogin();
+        Users user = userRepository.findByEmail(email).orElseThrow(
+                () -> new AppException(ErrorCode.USER_NOT_EXISTED)
+        );
+        return notificationRepository.countUnSeen(user.getId());
     }
 }

@@ -1,0 +1,39 @@
+<?xml version="1.1" encoding="UTF-8" standalone="no"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+    <changeSet author="auhpp (generated)" id="1751160876511-1">
+        <addColumn tableName="notification_recipient">
+            <column name="seen" type="BOOLEAN"/>
+        </addColumn>
+        <rollback>
+            <dropColumn tableName="notification_recipient" columnName="seen"/>
+        </rollback>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1751187866622-1">
+        <addColumn tableName="ride_post">
+            <column name="price" type="BIGINT"/>
+        </addColumn>
+        <rollback>
+            <dropColumn tableName="ride_post" columnName="price"/>
+        </rollback>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1751187866622-2">
+        <addColumn tableName="ride_post">
+            <column name="price_type" type="text">
+            </column>
+        </addColumn>
+        <rollback>
+            <dropColumn tableName="ride_post" columnName="price_type"/>
+        </rollback>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1751187866622-6">
+        <dropColumn columnName="price_per_km" tableName="ride_post"/>
+        <rollback>
+            <addColumn tableName="ride_post">
+                <column name="price_per_km" type="BIGINT">
+                </column>
+            </addColumn>
+        </rollback>
+    </changeSet>
+</databaseChangeLog>

@@ -33,7 +33,9 @@ public class RidePostResponse {
 
     PointResponse endLocationCoordinates;
 
-    Long pricePerKm;
+    Long price;
+
+    String priceType;
 
     String note;
 

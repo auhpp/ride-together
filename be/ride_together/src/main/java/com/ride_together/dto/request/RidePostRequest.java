@@ -33,7 +33,9 @@ public class RidePostRequest {
 
     Double endLocationLatitude;
 
-    Long pricePerKm;
+    Long price;
+
+    String priceType;
 
     String note;
 

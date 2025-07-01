@@ -30,7 +30,9 @@ import lombok.experimental.FieldDefaults;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.domain.Specification;
+import org.springframework.messaging.simp.SimpMessageSendingOperations;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -46,6 +48,7 @@ public class BookingServiceImp implements BookingService {
     UserRepository userRepository;
     BookingConverter bookingConverter;
     NotificationService notificationService;
+    SimpMessageSendingOperations simpMessageSendingOperations;
 
     @Override
     @Transactional
@@ -77,9 +80,7 @@ public class BookingServiceImp implements BookingService {
                     } else {
                         throw new AppException(ErrorCode.SEAT_NOT_AVAILABLE);
                     }
-                } else if (bookingRequest.getStatus().equals(BookingStatus.CANCEL.name())
-                        && booking.getStatus().equals(BookingStatus.WAIT)
-                ) {
+                } else if (bookingRequest.getStatus().equals(BookingStatus.CANCEL.name())) {
                     bookingRepository.delete(booking);
                     notificationService.createNotification(NotificationRequest.builder()
                             .type(NotificationType.CANCEL_BOOKING)
@@ -98,6 +99,11 @@ public class BookingServiceImp implements BookingService {
                 } else if (bookingRequest.getStatus().equals(BookingStatus.CANCEL.name())
                         && booking.getStatus().equals(BookingStatus.WAIT)) {
                     bookingRepository.delete(booking);
+                    booking.setStatus(BookingStatus.CANCEL);
+                    simpMessageSendingOperations.convertAndSend(
+                            "/topic/booking/" + ridePost.getVehicle().getUser().getEmail(),
+                            bookingConverter.toResponse(booking)
+                    );
                     return bookingConverter.toResponse(booking);
                 }
             }
@@ -146,6 +152,10 @@ public class BookingServiceImp implements BookingService {
                     .targetId(ridePost.getId())
                     .targetType(NotificationSubjectType.RIDE_POST)
                     .build());
+            simpMessageSendingOperations.convertAndSend(
+                    "/topic/booking/" + ridePost.getVehicle().getUser().getEmail(),
+                    bookingConverter.toResponse(booking)
+            );
             return bookingConverter.toResponse(booking);
         }
     }
@@ -198,7 +208,8 @@ public class BookingServiceImp implements BookingService {
             );
             spec = spec.and(specRidePostId);
         }
-        Pageable pageable = PageRequest.of(page - 1, size);
+        Pageable pageable = PageRequest.of(page - 1, size,
+                Sort.by("createdAt").descending());
         Page<Booking> bookings = bookingRepository.findAll(spec, pageable);
         return PageResponse.<BookingResponse>builder()
                 .currentPage(page)
