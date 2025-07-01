@@ -144,7 +144,22 @@ export default function RidePostItem({
                                 <Typography className={cn('info-label')}>Giá: </Typography>
                             </Grid>
                             <Grid size={8}>
-                                <Typography className={cn('price')}>{VND.format(ridePost?.pricePerKm)} đồng/km</Typography>
+                                <Typography className={cn('price')}>
+                                    {
+                                        ridePost?.priceType == "NEGOTIATED" ? "Thỏa thuận" :
+                                            <>
+                                                {
+                                                    ridePost?.priceType == "PER_KILOMETER" ?
+                                                        <>
+                                                            {VND.format(ridePost?.price)} đồng/km
+                                                        </> :
+                                                        <>
+                                                            {VND.format(ridePost?.price)} đồng
+                                                        </>
+                                                }
+                                            </>
+                                    }
+                                </Typography>
                             </Grid>
                         </Grid>
                     </Grid>

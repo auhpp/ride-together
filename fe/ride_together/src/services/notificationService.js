@@ -30,3 +30,27 @@ export async function deleteNotification({ id
     }
 }
 
+export async function countUnSeenNotification() {
+    try {
+        const response = await API.get("/notification/seen/count", {
+            headers: { 'Content-Type': 'application/json' },
+            requiresAuth: true
+        });
+        return response.data;
+    } catch (err) {
+        throw err;
+    }
+}
+
+export async function seenNotification({ id
+}) {
+    try {
+        const response = await API.post("/notification/seen/" + id, {
+            headers: { 'Content-Type': 'application/json' },
+            requiresAuth: true
+        });
+        return response.data;
+    } catch (err) {
+        throw err;
+    }
+}

@@ -1,4 +1,4 @@
-import { Button, FormControl, FormHelperText, FormLabel, Grid, Input, InputAdornment, InputLabel, Pagination, Radio, TextField } from "@mui/material";
+import { Button, FormControl, FormControlLabel, FormHelperText, FormLabel, Grid, Input, InputAdornment, InputLabel, Pagination, Radio, RadioGroup, TextField } from "@mui/material";
 import style from "./CreateRidePostForm.module.css";
 import classNames from "classnames/bind";
 import LocationInput from "../LocationInput";
@@ -22,15 +22,30 @@ const cn = classNames.bind(style);
 export default function CreateRidePostForm({
     ridePost
 }) {
+    const priceTypeOption = [
+        {
+            name: "Giá trên Kilomet",
+            code: "PER_KILOMETER"
+        },
+        {
+            name: "Thỏa thuận",
+            code: "NEGOTIATED"
+        },
+        {
+            name: "Giá cả chuyến đi",
+            code: "FIXED_TRIP"
+        },
+    ]
     const [startLocation, setStartLocation] = useState({ name: ridePost?.startLocation ?? "" });
     const [endLocation, setEndLocation] = useState({ name: ridePost?.endLocation ?? "" });
     const [departureDate, setDepartureDate] = useState(ridePost?.departureDate ?? dayjs(new Date()).format('YYYY-MM-DD'))
     const [departureTime, setDepartureTime] = useState(ridePost?.departureTime ?? "")
     const [seat, setSeat] = useState(ridePost?.seat ?? 1)
-    const [price, setPrice] = useState(ridePost?.pricePerKm ?? "")
+    const [price, setPrice] = useState(ridePost?.price ?? "")
     const [priceError, setPriceError] = useState("")
     const [note, setNote] = useState(ridePost?.note ?? "")
     const [vehicle, setVehicle] = useState(ridePost?.vehicle ?? "")
+    const [priceType, setPriceType] = useState(ridePost?.priceType ? { code: ridePost.priceType } : priceTypeOption[0])
     var [vehicles, setVehicles] = useState([]);
     var [totalPage, setTotalPage] = useState(1);
     var [currentPage, setCurrentPage] = useState(1);
@@ -68,12 +83,16 @@ export default function CreateRidePostForm({
         try {
             var valid = true;
             if (startLocation == "" || endLocation == "" || departureDate == "" ||
-                departureTime == "" || seat == "" || price == "" || vehicle == ""
+                departureTime == "" || seat == "" || priceType == "" || vehicle == ""
             ) {
                 valid = false;
             }
+            if (priceType.code !== "NEGOTIATED") {
+                if (price == "") valid = false;
+            }
             if (valid) {
                 console.log(valid)
+
                 const data = await createRidePost({
                     id: ridePost?.id ? ridePost.id : "",
                     departureDate: departureDate, departureTime: departureTime,
@@ -84,7 +103,8 @@ export default function CreateRidePostForm({
                     startLocationLatitude: startLocation.latitude,
                     startLocationLongitude: startLocation.longitude,
                     note: note,
-                    pricePerKm: price,
+                    price: priceType.code == "NEGOTIATED" ? "" : price,
+                    priceType: priceType.code,
                     seat: seat,
                     vehicleId: vehicle.id
                 });
@@ -130,46 +150,97 @@ export default function CreateRidePostForm({
                             time={departureTime}
                             setTime={setDepartureTime}
                         />
-                    </Grid>
-                    <Grid container marginBottom={1} spacing={4}>
-                        <Grid size={6}>
+                        <Grid size={4}>
                             <SeatInput
                                 seat={seat}
                                 setSeat={setSeat}
                             />
                         </Grid>
-                        <Grid size={6}>
-                            <FormControl fullWidth sx={{ m: 1 }} variant="standard">
-                                <InputLabel
-                                    error={priceError != ""}
-                                    htmlFor="standard-adornment-amount">Giá</InputLabel>
-                                <Input
-                                    value={price}
-                                    onChange={(e) => {
-                                        setPrice(e.target.value)
-                                        if (!e.target.value) {
-                                            setPriceError("Nhập giá")
-                                        }
-                                        else {
-                                            setPriceError("")
-                                        }
-                                    }}
-                                    id="standard-adornment-amount"
-                                    startAdornment={<InputAdornment position="start">
-                                        <PaymentsIcon />
-                                    </InputAdornment>}
-                                    endAdornment={<InputAdornment position="start">đồng / Km</InputAdornment>}
-                                    error={priceError != ""}
-                                />
-                                {priceError && (
-                                    <FormHelperText style={{ "color": "#d32f2f" }}>{priceError}</FormHelperText>
-                                )}
-                            </FormControl>
-                        </Grid>
                     </Grid>
+                    <div>
+                        <InputLabel
+                            error={priceError != ""}
+                            htmlFor="standard-adornment-amount">Giá</InputLabel>
+                        <Grid container alignItems={"center"} marginBottom={1}>
+                            <Grid>
+                                <RadioGroup
+                                    aria-labelledby="demo-radio-buttons-group-label"
+                                    defaultValue={priceTypeOption[0].code}
+                                    name="radio-buttons-group"
+                                    row
+                                >
+                                    {
+                                        priceTypeOption.map(
+                                            it => (
+                                                <FormControlLabel
+                                                    onClick={() => setPriceType(it)}
+                                                    value={it.code} control={<Radio />} label={it.name} />
+                                            )
+                                        )
+                                    }
+                                </RadioGroup>
+                            </Grid>
+                            <Grid >
+                                {
+                                    priceType.code == "PER_KILOMETER" &&
+                                    <FormControl fullWidth variant="standard">
+
+                                        <Input
+                                            value={price}
+                                            onChange={(e) => {
+                                                setPrice(e.target.value)
+                                                if (!e.target.value) {
+                                                    setPriceError("Nhập giá")
+                                                }
+                                                else {
+                                                    setPriceError("")
+                                                }
+                                            }}
+                                            id="standard-adornment-amount"
+                                            startAdornment={<InputAdornment position="start">
+                                                <PaymentsIcon />
+                                            </InputAdornment>}
+                                            endAdornment={<InputAdornment position="start">đồng / Km</InputAdornment>}
+                                            error={priceError != ""}
+                                        />
+                                        {priceError && (
+                                            <FormHelperText style={{ "color": "#d32f2f" }}>{priceError}</FormHelperText>
+                                        )}
+                                    </FormControl>
+                                }
+                                {
+                                    priceType.code == "FIXED_TRIP" &&
+                                    <FormControl fullWidth variant="standard">
+
+                                        <Input
+                                            value={price}
+                                            onChange={(e) => {
+                                                setPrice(e.target.value)
+                                                if (!e.target.value) {
+                                                    setPriceError("Nhập giá")
+                                                }
+                                                else {
+                                                    setPriceError("")
+                                                }
+                                            }}
+                                            id="standard-adornment-amount"
+                                            startAdornment={<InputAdornment position="start">
+                                                <PaymentsIcon />
+                                            </InputAdornment>}
+                                            endAdornment={<InputAdornment position="start">đồng</InputAdornment>}
+                                            error={priceError != ""}
+                                        />
+                                        {priceError && (
+                                            <FormHelperText style={{ "color": "#d32f2f" }}>{priceError}</FormHelperText>
+                                        )}
+                                    </FormControl>
+                                }
+                            </Grid>
+                        </Grid>
+                    </div>
                     <Grid size={12} marginBottom={1}>
-                        <Grid container alignItems={"center"} spacing={1}>
-                            <FormLabel style={{ paddingLeft: "10px" }}>Chọn xe</FormLabel>
+                        <Grid container alignItems={"center"} spacing={1} marginBottom={1}>
+                            <FormLabel style={{ paddingLeft: "0" }}>Chọn xe</FormLabel>
                             <AddCircleOutlineIcon
                                 titleAccess="Thêm xe"
                                 onClick={() => setVehicleOpen(true)}

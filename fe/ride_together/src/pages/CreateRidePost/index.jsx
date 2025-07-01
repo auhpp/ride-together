@@ -24,7 +24,7 @@ export default function CreateRidePost() {
                         <span>Đăng chuyến</span>
                     </div>
                 </Grid>
-                <Container maxWidth="sm">
+                <Container maxWidth="md">
                     <CreateRidePostForm
                         ridePost={ridePost}
                     />

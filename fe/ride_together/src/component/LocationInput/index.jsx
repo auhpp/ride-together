@@ -4,6 +4,20 @@ import axios from "axios";
 import { useEffect, useState } from "react";
 import { useRef } from 'react';
 
+function cleanAddress(raw) {
+    const parts = raw.split(',').map(p => p.trim());
+
+    if (/^(\d{5})(,\s*\d{5})*$/.test(parts[parts.length - 1])) {
+        parts.pop();
+    }
+
+    if (parts.length >= 2 && parts[parts.length - 1] === parts[parts.length - 2]) {
+        parts.pop();
+    }
+
+    return parts.join(', ');
+}
+
 export default function LocationInput({
     label, location, setLocation
 }) {
@@ -21,38 +35,63 @@ export default function LocationInput({
         if (!value) setError("Nhập thông tin")
         else setError("")
 
-        const apiUrl = process.env.REACT_APP_ORS_API;
-        const orsKey = process.env.REACT_APP_ORS_KEY;
+        // const apiUrl = process.env.REACT_APP_ORS_API;
+        // const orsKey = process.env.REACT_APP_ORS_KEY;
+        const tomtomApiUrl = process.env.REACT_APP_TOM_TOM_API;
+        const tomtomKey = process.env.REACT_APP_TOM_TOM_KEY;
+
 
         if (debounceRef.current) clearTimeout(debounceRef.current);
 
         if (value !== "") {
             debounceRef.current = setTimeout(() => {
                 //Call api auto complete of ORS
-                axios.get(`${apiUrl}/autocomplete`, {
+                // axios.get(`${apiUrl}/autocomplete`, {
+                //     params: {
+                //         api_key: orsKey,
+                //         text: value,
+                //         'boundary.country': 'VN',
+                //         layers: 'address,venue,street,locality'
+                //     }
+                // }).then(res => {
+                //     console.log("res ", res)
+                //     const addresses = res.data.features.map(address => {
+                //         const props = address.properties;
+
+                //         const nameParts = [
+                //             props.locality,
+                //             props.county,
+                //             props.region
+                //         ].filter(Boolean);
+
+                //         const name = nameParts.join(', ');
+
+                //         return {
+                //             name,
+                //             longitude: address.geometry.coordinates[0],
+                //             latitude: address.geometry.coordinates[1],
+                //         };
+                //     });
+
+                //     setAddresses(addresses);
+                // });
+
+                //Call api auto complete of Tom Tom
+                const encodedValue = encodeURIComponent(value);
+                axios.get(`${tomtomApiUrl}/geocode/` + encodedValue + ".json", {
                     params: {
-                        api_key: orsKey,
+                        key: tomtomKey,
                         text: value,
-                        'boundary.country': 'VN',
-                        layers: 'address,venue,street,locality'
+                        language: 'vi-VN',
+                        countrySet: 'VN'
                     }
                 }).then(res => {
-                    console.log("res ", res)
-                    const addresses = res.data.features.map(address => {
-                        const props = address.properties;
-
-                        const nameParts = [
-                            props.locality,
-                            props.county,
-                            props.region
-                        ].filter(Boolean);
-
-                        const name = nameParts.join(', ');
-
+                    console.log("res = ", res)
+                    const addresses = res.data.results.map(it => {
                         return {
-                            name,
-                            longitude: address.geometry.coordinates[0],
-                            latitude: address.geometry.coordinates[1],
+                            name: cleanAddress(it.address.freeformAddress),
+                            longitude: it.position.lon,
+                            latitude: it.position.lat,
                         };
                     });
 

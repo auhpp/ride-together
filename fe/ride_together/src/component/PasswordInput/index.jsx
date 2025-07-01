@@ -14,16 +14,18 @@ export default function PasswordInput({
     const validateInput = (e) => {
         var value = e.target.value;
         setPassword(value)
-        if (!value) {
-            setError("Vui lòng nhập mật khẩu");
-        } else if (isValidateStrength) {
-            console.log("isValidateStrength: ", isValidateStrength);
-            const [strength, tips] = checkPasswordStrength(value);
-            if (strength < 4) setError(tips);
-            else setError("");
-        }
-        else {
-            setError("")
+        if (isValidateStrength) {
+            if (!value) {
+                setError("Vui lòng nhập mật khẩu");
+            } else if (isValidateStrength) {
+                console.log("isValidateStrength: ", isValidateStrength);
+                const [strength, tips] = checkPasswordStrength(value);
+                if (strength < 4) setError(tips);
+                else setError("");
+            }
+            else {
+                setError("")
+            }
         }
     }
 

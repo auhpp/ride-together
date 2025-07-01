@@ -6,7 +6,7 @@ import LongMenu from "./../LongMenu";
 import { getImage } from "../../services/imageService";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { deleteNotification } from "../../services/notificationService";
+import { deleteNotification, seenNotification } from "../../services/notificationService";
 import { formatDateTime } from "../../utils/formatDate";
 const cn = classNames.bind(style)
 export default function NotificationItem({
@@ -66,13 +66,22 @@ export default function NotificationItem({
         })();
     }, [notification]
     )
+
+
+    const handleSeenNoti = async () => {
+        const data = await seenNotification({ id: notification.id })
+    }
     return (
         <>
             {
                 notification && (
                     <Grid container direction={"row"} alignItems={"center"} marginBlock={1}
                         className={cn("noti-item")}
-                        onClick={() => navigate(notification.url)}
+                        onClick={() => {
+                            handleSeenNoti()
+                            navigate(notification.url)
+                        }
+                        }
                     >
                         <Grid size={2}>
                             <Avatar avatarSrc={avatarSrc} width={56} height={56} />

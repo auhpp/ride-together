@@ -50,7 +50,6 @@ export default function MessageItem({
                 setIsOnline(newMessage.online)
             });
 
-            return () => sub.unsubscribe();
         }
     }, [connected]);
 

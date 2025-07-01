@@ -1,4 +1,5 @@
 .main {
   /* background-color: var(--white-bg); */
   position: relative;
+  height: 100vh;
 }

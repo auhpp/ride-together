@@ -2,12 +2,12 @@ import { useContext, useEffect, useRef, useState } from "react";
 import style from "./Notification.module.css";
 import classNames from "classnames/bind";
 import { useLocation, useNavigate } from "react-router-dom";
-import { getNotifications } from "../../services/notificationService";
+import { getNotifications, seenNotification } from "../../services/notificationService";
 import NotificationItem from "../../component/NotificationItem";
 import { Container, Grid, Pagination, Typography } from "@mui/material";
 import { AuthContext } from "../../context/AuthContext";
-import { Client } from "@stomp/stompjs";
 import NotificationsOffIcon from '@mui/icons-material/NotificationsOff';
+import useStompClient from "../../hooks/useStompClient";
 const cn = classNames.bind(style);
 
 export default function Notification() {
@@ -19,7 +19,7 @@ export default function Notification() {
     const [pageSize, setPageSize] = useState(10);
     const [totalPage, setTotalPage] = useState(0);
     const { token, user } = useContext(AuthContext);
-    const clientRef = useRef(null);
+    const { client, connected } = useStompClient(token);
 
     //Get notifications
     useEffect(() => {
@@ -34,38 +34,16 @@ export default function Notification() {
                 setPageSize(data.result.pageSize)
             }
         })();
-    }, []
+    }, [currentPage]
     )
-    //Connect to websocket backend
-    useEffect(() => {
-        const client = new Client({
-            brokerURL: 'ws://localhost:8080/ws',
-            connectHeaders: {
-                Authorization: `Bearer ${token}`,
-            },
-            reconnectDelay: 5000,
-            onConnect: (frame) => {
-                console.log('Connected: ', frame);
-                clientRef.current = client;
-            },
-            onWebSocketError: (error) => console.error('WebSocket error', error),
-            onStompError: (frame) => console.error('Broker error:', frame.headers['message']),
-        });
-
-        client.activate();
-
-        return () => {
-            client.deactivate();
-        };
-    }, [token]);
 
     //subrice to receive messages in real-time
     useEffect(() => {
         if (
-            clientRef.current &&
-            clientRef.current.connected && user
+            client &&
+            connected && user
         ) {
-            const subscription = clientRef.current.subscribe(
+            const subscription = client.subscribe(
                 `/topic/notification/${user.email}`,
                 (message) => {
                     const newNotification = JSON.parse(message.body);
@@ -73,15 +51,14 @@ export default function Notification() {
                     console.log("new message: ", newNotification);
                 }
             );
-
-            return () => subscription.unsubscribe();
         }
-    }, [clientRef.current?.connected]);
+    }, [connected]);
 
     //Pagination
     const handleChangePage = (_, newPage) => {
         navigate(`?currentPage=${newPage}`, { replace: true });
     };
+
     return (
         <>
             <Container maxWidth="sm" className={cn("inner-content")}>
@@ -100,7 +77,7 @@ export default function Notification() {
                 {
                     notifications.length == 0 && (
                         <Grid className={cn("noti-empty")}>
-                            <NotificationsOffIcon className={cn("icon-noti")}/>
+                            <NotificationsOffIcon className={cn("icon-noti")} />
                             <Typography className={cn("content")}>Chưa có thông báo</Typography>
                         </Grid>
                     )

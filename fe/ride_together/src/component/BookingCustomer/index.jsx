@@ -9,6 +9,7 @@ import CustomerItem from "../../component/CustomerItem";
 import { routes } from "../../config/routes";
 import { createConversation } from "../../services/conversationService";
 import { AuthContext } from "../../context/AuthContext";
+import useStompClient from "../../hooks/useStompClient";
 const cn = classNames.bind(style);
 
 export default function BookingCustomer({ updateBooking, setUpdateBooking, ridePost }) {
@@ -19,7 +20,9 @@ export default function BookingCustomer({ updateBooking, setUpdateBooking, rideP
     const currentPage = Number(searchParams.get("currentPage") || 1);
     const [pageSize, setPageSize] = useState(10);
     const [totalPage, setTotalPage] = useState(0);
-    const { user } = useContext(AuthContext)
+    const { user, token } = useContext(AuthContext)
+    const { client, connected } = useStompClient(token);
+
     //Pagination
     const handleChangePage = (_, newPage) => {
         navigate(`currentPage=${newPage}`, { replace: true });
@@ -65,6 +68,18 @@ export default function BookingCustomer({ updateBooking, setUpdateBooking, rideP
             console.error("Error deleting ride post:", error);
         }
     }
+
+
+    //Handle subscribe user online channel
+    useEffect(() => {
+        if (client && connected) {
+            const sub = client.subscribe(`/topic/booking/${user.email}`, (booking) => {
+                const bookinRecev = JSON.parse(booking.body);
+                setUpdateBooking(new Date())
+            });
+
+        }
+    }, [connected]);
 
     //Handle create a conversation
     async function handleCreateConversation() {
@@ -129,10 +144,10 @@ export default function BookingCustomer({ updateBooking, setUpdateBooking, rideP
                                                 ridePost={ridePost}
                                                 customer={booking.user}
                                             />
-                                            {
-                                                booking.status == "WAIT" &&
-                                                <Grid container
-                                                    spacing={1}>
+                                            <Grid container
+                                                spacing={1}>
+                                                {
+                                                    ridePost.status !== "IN_PROCESS" &&
                                                     <Grid>
                                                         <Button
                                                             variant="outlined"
@@ -145,6 +160,8 @@ export default function BookingCustomer({ updateBooking, setUpdateBooking, rideP
                                                             }}
                                                         >Hủy</Button>
                                                     </Grid>
+                                                }
+                                                {booking.status == "WAIT" &&
                                                     <Grid>
                                                         <Button
                                                             variant="outlined"
@@ -157,9 +174,8 @@ export default function BookingCustomer({ updateBooking, setUpdateBooking, rideP
                                                             }}
                                                         >Xác nhận</Button>
                                                     </Grid>
-
-                                                </Grid>
-                                            }
+                                                }
+                                            </Grid>
                                         </Grid>
                                     )
                                 )

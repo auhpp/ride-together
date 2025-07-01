@@ -15,6 +15,7 @@ import StringForm from "../StringForm";
 import ModalWarningDelete from "../ModalWarningDelete";
 import ChatUserRecipient from "../ChatUserRecipient";
 import ChatUserProfile from "../ChatUserProfile";
+import useStompClient from "../../hooks/useStompClient";
 
 const cn = classNames.bind(style)
 
@@ -23,7 +24,6 @@ export default function ChatContent({
 }) {
     const [messageRequest, setMessageRequest] = useState("");
     const { token, user } = useContext(AuthContext);
-    const clientRef = useRef(null);
     const [messages, setMessages] = useState([])
     const bottomRef = useRef(null);
     const [conversation, setConversation] = useState();
@@ -36,6 +36,7 @@ export default function ChatContent({
     const [openChangeNameForm, setOpenChangeNameForm] = useState(false);
     const [nameGroup, setNameGroup] = useState("");
     const [openWaringModal, setOpenWarningModal] = useState(false);
+    const { client, connected } = useStompClient(token);
 
     //Handle show warning modal
     const handleShowModal = () => {
@@ -143,6 +144,24 @@ export default function ChatContent({
         })();
     }, [conversationId]
     )
+    //Fetch messages
+    const fetchMessages = async () => {
+        try {
+            if (conversation) {
+                const data = await getMessages({
+                    id: conversation.id,
+                    page: 1,
+                    size: 100,
+                });
+
+                if (data.code === 200) {
+                    setMessages(Array.isArray(data.result.data) ? data.result.data : []);
+                }
+            }
+        } catch (error) {
+            console.error("Error getting messages:", error);
+        }
+    };
 
     //Get user receive message, set conversation type, set user conversations and fetch messages of this conversation
     useEffect(
@@ -165,25 +184,6 @@ export default function ChatContent({
                     ))
                 }
             }
-            //Fetch messages
-            const fetchMessages = async () => {
-                try {
-                    if (conversation) {
-                        const data = await getMessages({
-                            id: conversation.id,
-                            page: 1,
-                            size: 100,
-                        });
-
-                        if (data.code === 200) {
-                            setMessages(Array.isArray(data.result.data) ? data.result.data : []);
-                        }
-                    }
-                } catch (error) {
-                    console.error("Error getting messages:", error);
-                }
-            };
-
             fetchMessages();
         }, [conversation]
     )
@@ -194,35 +194,12 @@ export default function ChatContent({
         }, [userReceive]
     )
 
-    //Connect to websocket backend
-    useEffect(() => {
-        const client = new Client({
-            brokerURL: 'ws://localhost:8080/ws',
-            connectHeaders: {
-                Authorization: `Bearer ${token}`,
-            },
-            reconnectDelay: 5000,
-            onConnect: () => {
-                console.log('Connected');
-                clientRef.current = client;
-            },
-            onWebSocketError: (error) => console.error('WebSocket error', error),
-            onStompError: (frame) => console.error('Broker error:', frame.headers['message']),
-        });
-
-        client.activate();
-
-        return () => {
-            client.deactivate();
-        };
-    }, [token]);
-
 
     // Call seenMessage
     useEffect(() => {
         if (
-            clientRef.current &&
-            clientRef.current.connected &&
+           client &&
+           connected &&
             messages.length > 0
         ) {
             const unseenMessageIds = messages
@@ -230,7 +207,7 @@ export default function ChatContent({
                 .map(msg => msg.id);
 
             if (unseenMessageIds.length > 0) {
-                clientRef.current.publish({
+               client.publish({
                     destination: "/app/seenMessage",
                     body: JSON.stringify({ messageId: unseenMessageIds }),
                 });
@@ -245,11 +222,11 @@ export default function ChatContent({
     //subrice to receive messages in real-time
     useEffect(() => {
         if (
-            clientRef.current &&
-            clientRef.current.connected &&
+            client &&
+            connected &&
             conversation?.id
         ) {
-            const subscription = clientRef.current.subscribe(
+            const subscription = client.subscribe(
                 `/topic/conversation/${conversation.id}`,
                 (message) => {
                     const newMessage = JSON.parse(message.body);
@@ -258,11 +235,11 @@ export default function ChatContent({
 
                     // Seen message after receive
                     if (
-                        clientRef.current &&
-                        clientRef.current.connected &&
+                        client &&
+                        connected &&
                         newMessage.senderId !== user.id
                     ) {
-                        clientRef.current.publish({
+                        client.publish({
                             destination: "/app/seenMessage",
                             body: JSON.stringify({ messageId: [newMessage.id] }),
                         });
@@ -270,14 +247,13 @@ export default function ChatContent({
                 }
             );
 
-            return () => subscription.unsubscribe();
         }
-    }, [conversation?.id, clientRef.current?.connected]);
+    }, [conversation?.id, connected]);
 
     // Subscribe seen message
     useEffect(() => {
-        if (clientRef.current && clientRef.current.connected) {
-            const subscription = clientRef.current.subscribe('/user/queue/seenMessage', (message) => {
+        if (client && connected) {
+            const subscription = client.subscribe('/user/queue/seenMessage', (message) => {
                 const updatedMessage = JSON.parse(message.body);
 
                 setMessages(prev =>
@@ -290,14 +266,13 @@ export default function ChatContent({
                 );
             });
 
-            return () => subscription.unsubscribe();
         }
-    }, [clientRef.current?.connected]);
+    }, [connected]);
 
     //hadle send message
     function sendName() {
-        if (clientRef.current && clientRef.current.connected && conversation) {
-            clientRef.current.publish({
+        if (client && connected && conversation) {
+            client.publish({
                 destination: "/app/sendMessage",
                 body: JSON.stringify({
                     content: messageRequest, conversationId: conversation.id,

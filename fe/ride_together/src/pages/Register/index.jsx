@@ -27,16 +27,18 @@ export default function Register() {
 
     //Check if password is match
     const checkPasswordMatch = () => {
-        if ((confirmPassword && password) !== confirmPassword || (password && confirmPassword !== password)) {
-            setConfirmPasswordError('Mật khẩu không khớp. ');
-        }
-        else {
-            setConfirmPasswordError("")
+        if (confirmPassword) {
+            if ((confirmPassword && password) !== confirmPassword || (password && confirmPassword !== password)) {
+                setConfirmPasswordError('Mật khẩu không khớp. ');
+            }
+            else {
+                setConfirmPasswordError("")
+            }
         }
     };
     useEffect(() => {
         checkPasswordMatch()
-    }, [confirmPassword])
+    }, [confirmPassword, password])
 
     //Send otp by email 
     async function handleFormSubmit() {
@@ -56,10 +58,7 @@ export default function Register() {
                 }
             }
             catch (error) {
-                if (error.response.data.code == 1006) {
-                    setEmailError("Email này đã được sử dụng")
-                }
-                console.error("Error fetching data:", error);
+                setEmailError("Email này đã được sử dụng")
             }
             finally {
                 setLoading(false);

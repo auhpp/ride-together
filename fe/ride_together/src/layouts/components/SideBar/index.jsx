@@ -8,7 +8,7 @@ import ListItemIcon from '@mui/material/ListItemIcon';
 import ListItemText from '@mui/material/ListItemText';
 import Toolbar from '@mui/material/Toolbar';
 import logo from "./../../../assets/images/logo_grey.png";
-import { Typography } from '@mui/material';
+import { Badge, Typography } from '@mui/material';
 import { routes } from '../../../config/routes';
 import { useNavigate } from 'react-router-dom'
 import Avatar from '../../../component/Avatar';
@@ -23,6 +23,9 @@ import TelegramIcon from '@mui/icons-material/Telegram';
 import style from "./SIdebar.module.css";
 import classNames from 'classnames/bind';
 import NotificationsIcon from '@mui/icons-material/Notifications';
+import useStompClient from '../../../hooks/useStompClient';
+import { countUnSeenNotification } from '../../../services/notificationService';
+import { countUnSeenMessage } from '../../../services/messageService';
 const drawerWidth = 240;
 const cn = classNames.bind(style)
 
@@ -33,7 +36,11 @@ export default function SideBar() {
     const [avatarSrc, setAvatarSrc] = React.useState(undefined);
     const { user } = React.useContext(AuthContext);
     const { logoutAction, token } = React.useContext(AuthContext);
-    
+    const [numberOfNoti, setNumberOfNoti] = React.useState(0)
+    const [numberOfMessage, setNumberOfMessage] = React.useState(0)
+    const [countNoti, setCountNoti] = React.useState(new Date())
+    const [countMessage, setCountMessage] = React.useState(new Date())
+    const { client, connected } = useStompClient(token);
 
     const handleDrawerClose = () => {
         setIsClosing(true);
@@ -65,6 +72,75 @@ export default function SideBar() {
     }, [user]
     )
 
+    const fetchUnseenMessage = async () => {
+        const data = await countUnSeenMessage();
+        if (data.code == 200) {
+            setNumberOfMessage(data.result)
+        }
+    }
+
+    React.useEffect(
+        () => {
+            fetchUnseenMessage();
+        }, [countMessage]
+    )
+
+
+    const fetchUnseenNoti = async () => {
+        const data = await countUnSeenNotification();
+        if (data.code == 200) {
+            setNumberOfNoti(data.result)
+        }
+    }
+
+    React.useEffect(
+        () => {
+            fetchUnseenNoti();
+        }, [countNoti]
+    )
+
+    //subrice to receive messages in real-time
+    React.useEffect(() => {
+        if (
+            client &&
+            connected && user
+        ) {
+            client.subscribe(
+                `/topic/newMessage/${user.email}`,
+                (message) => {
+                    setCountMessage(new Date())
+                }
+            );
+        }
+    }, [connected]);
+
+    React.useEffect(() => {
+        if (
+            client &&
+            connected && user
+        ) {
+            client.subscribe(
+                `/topic/notification/update/${user.email}`,
+                (message) => {
+                    setCountNoti(new Date())
+                }
+            );
+        }
+    }, [connected]);
+
+    React.useEffect(() => {
+        if (
+            client &&
+            connected && user
+        ) {
+            client.subscribe(
+                `/topic/notification/${user.email}`,
+                (message) => {
+                    setCountNoti(new Date())
+                }
+            );
+        }
+    }, [connected]);
 
 
     // const handleDrawerToggle = () => {
@@ -96,13 +172,19 @@ export default function SideBar() {
         {
             id: 4,
             name: "Tin nhắn",
-            icon: <TelegramIcon sx={{ width: "30px", height: "30px" }} />,
+            icon:
+                <Badge badgeContent={numberOfMessage} max={10} color="error">
+                    <TelegramIcon sx={{ width: "30px", height: "30px" }} />
+                </Badge>,
             route: routes.chat
         },
         {
             id: 5,
             name: "Thông báo",
-            icon: <NotificationsIcon sx={{ width: "30px", height: "30px" }} />,
+            icon:
+                <Badge badgeContent={numberOfNoti} max={10} color="error">
+                    <NotificationsIcon sx={{ width: "30px", height: "30px" }} />
+                </Badge>,
             route: routes.notification
         },
         {
@@ -147,7 +229,7 @@ export default function SideBar() {
         </div>
     );
 
-  
+
     return (
         <>
             {/* <AppBar
@@ -207,7 +289,7 @@ export default function SideBar() {
                     {drawer}
                 </Drawer>
             </Box>
-       
+
         </>
     );
 }

@@ -2,14 +2,14 @@ import API from "../config/api";
 
 export async function createRidePost({ id, departureDate, departureTime, seat,
     startLocation, startLocationLongitude, startLocationLatitude, endLocation,
-    endLocationLongitude, endLocationLatitude, pricePerKm, note, vehicleId, status
+    endLocationLongitude, endLocationLatitude, price, priceType, note, vehicleId, status
 }) {
     try {
         const response = await API.post("/ride_post", {
             id,
             departureDate, departureTime, seat,
             startLocation, startLocationLongitude, startLocationLatitude, endLocation,
-            endLocationLongitude, endLocationLatitude, pricePerKm, note, vehicleId,
+            endLocationLongitude, endLocationLatitude, price, priceType, note, vehicleId,
             status
         }, {
             headers: { 'Content-Type': 'application/json' },

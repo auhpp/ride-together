@@ -22,7 +22,7 @@ export default function MessageRecipient({
     const { token, user } = useContext(AuthContext);
     const [userConversation, setUserConversation] = useState()
     const { client, connected } = useStompClient(token);
-
+    const [readMessage, setReadMessage] = useState(false)
     //get image
     useEffect(() => {
         (async () => {
@@ -51,7 +51,20 @@ export default function MessageRecipient({
         })();
     }, [conversation, user]
     )
+    // Subscribe seen message
+    useEffect(() => {
+        if (client && connected) {
+            const subscription = client.subscribe('/topic/newMessage/' + user.email, (message) => {
+                const updatedMessage = JSON.parse(message.body);
+                updatedMessage.messageRecipients.forEach(element => {
+                    if (element.user.email == user.email) {
+                        setReadMessage(element.seen)
+                    }
+                });
+            });
 
+        }
+    }, [connected]);
     //Handle fetch messages
     async function handleGetMessages() {
         try {
@@ -63,7 +76,13 @@ export default function MessageRecipient({
                 });
                 if (data.code == 200) {
                     console.log(data)
-                    setMessage(data.result.data[data.result.data.length - 1]);
+                    var messageRecev = data.result.data[data.result.data.length - 1];
+                    setMessage(messageRecev);
+                    messageRecev.messageRecipients.forEach(element => {
+                        if (element.user.id == user.id) {
+                            setReadMessage(element.seen)
+                        }
+                    });
                 }
             }
         }
@@ -86,7 +105,6 @@ export default function MessageRecipient({
                 console.log("res = ", greeting)
             });
 
-            return () => sub.unsubscribe();
         }
     }, [connected, conversation, user]);
 
@@ -140,7 +158,7 @@ export default function MessageRecipient({
                 }
                 {
                     message ?
-                        <div className={cn("message")}>{
+                        <div className={cn("message", !readMessage && message.senderUser.id != user.id && "bold")}>{
                             message?.senderUser.email == user?.email ?
                                 "Bạn: " + message?.content :
                                 getLastWord(message?.senderUser.fullName) + ": " + message?.content}</div>

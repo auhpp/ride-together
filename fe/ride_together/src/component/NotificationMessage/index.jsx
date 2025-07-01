@@ -39,7 +39,6 @@ export default function NotificationMessage() {
 
     //Handle subscribe new message channel
     useEffect(() => {
-        console.log("conect OK")
         if (client && connected && user) {
             const sub = client.subscribe('/topic/newMessage/' + user.email, (greeting) => {
                 const newMessage = JSON.parse(greeting.body);
@@ -55,10 +54,7 @@ export default function NotificationMessage() {
                     });
                 }
 
-                console.log("res = ", greeting)
             });
-
-            return () => sub.unsubscribe();
         }
     }, [connected, user]);
 
@@ -75,7 +71,8 @@ export default function NotificationMessage() {
                         right: 8,
                         width: 400,
                         maxHeight: 200,
-                        overflowY: "auto"
+                        overflowY: "auto", 
+                        marginBottom: 4
                     }}
                     className={cn("notifi-message")}
                 >

@@ -71,7 +71,6 @@ export default function ContactInfo({
 
 
     //Get user info
-    //Get user info
     React.useEffect(() => {
         (async () => {
             try {

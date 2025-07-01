@@ -8,24 +8,50 @@ import { useNavigate } from "react-router-dom";
 import { AuthContext } from "../../context/AuthContext";
 import useStompClient from "../../hooks/useStompClient";
 import { formatDate } from "../../utils/formatDate";
+import { findUserById } from "../../services/userService";
 
 const cn = classNames.bind(style);
 
 export default function ChatUserRecipient({
-    conversation, userReceive
+    conversation
 }) {
     const [avatarSrc, setAvatarSrc] = useState("")
     const navigate = useNavigate()
     const { token, user } = useContext(AuthContext);
     const { client, connected } = useStompClient(token);
-    const [isOnline, setIsOnline] = useState(userReceive?.online ?? false)
+    const [userReceive, setUserReceive] = useState();
+    const [isOnline, setIsOnline] = useState(false)
     const [lastSeen, setLastSeen] = useState("")
     const [lastOnline, setLastOnline] = useState()
     console.log("us r", userReceive)
 
+    const fetchInfoUser = async (id) => {
+        const data = await findUserById({ id: id })
+        if (data.code == 200) {
+            setUserReceive(data.result)
+            setIsOnline(data.result.online)
+        }
+    }
+
+    useEffect(
+        () => {
+            if (conversation?.userConversations) {
+                var id = ""
+                conversation.userConversations.forEach(
+                    a => {
+                        if (a.user.id != user.id) {
+                            id = a.user.id;
+                        }
+                    }
+                );
+                fetchInfoUser(id)
+            }
+        }, [conversation]
+    )
+
     //Handle set active state of user
     useEffect(() => {
-        if (conversation && isOnline == false && conversation.type === "PRIVATE") {
+        if (conversation && isOnline == false && userReceive && conversation.type === "PRIVATE") {
             console.log("render")
             const now = new Date();
             let past = null;
@@ -86,7 +112,6 @@ export default function ChatUserRecipient({
                 setIsOnline(newMessage.online)
             });
 
-            return () => sub.unsubscribe();
         }
     }, [connected]);
 

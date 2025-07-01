@@ -12,7 +12,6 @@ export default function ChatUserRecipientList() {
 
     //Handle subscribe new message channel
     useEffect(() => {
-        console.log("conect OK")
         if (client && connected && user) {
             const sub = client.subscribe('/topic/newMessage/' + user.email, (greeting) => {
                 const newMessage = JSON.parse(greeting.body);
@@ -25,10 +24,8 @@ export default function ChatUserRecipientList() {
                         return [newMessage.conversation, ...prev]
                     }
                 })
-                console.log("res = ", greeting)
             });
 
-            return () => sub.unsubscribe();
         }
     }, [connected, user]);
 
