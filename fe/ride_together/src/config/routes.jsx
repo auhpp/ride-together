@@ -12,5 +12,9 @@ export const routes = {
     trip: "/trip",
     bookingDetail: "/booking/:id",
     chat: "/direct/inbox",
-    notification: "/notification"
+    notification: "/notification",
+    homeAdmin: "/admin",
+    userDetail: "/admin/user/:id",
+    searchRidePost: "/admin/trip",
+    ridePostDetailAdmin: "/admin/ride_post/:id"
 };

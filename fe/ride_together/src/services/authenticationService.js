@@ -1,5 +1,4 @@
 import API from "../config/api";
-
 export async function authenticate({ username, password }) {
   try {
     const response = await API.post("/auth/token", { username, password }, {
@@ -7,11 +6,20 @@ export async function authenticate({ username, password }) {
       requiresAuth: false
     });
 
-    return response.data;
+    return response.data; 
   } catch (err) {
-    throw err;
+    if (err.response && err.response.data) {
+      return err.response.data; 
+    }
+
+    return {
+      code: 500,
+      message: 'Network error',
+      error: err.message,
+    };
   }
 }
+
 
 export async function logout() {
   try {

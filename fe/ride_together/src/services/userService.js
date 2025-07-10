@@ -67,11 +67,12 @@ export async function getMyInfo() {
   }
 }
 
-export async function updateUser({ id, fullName, address, phoneNumber, gender, dateOfBirth, biography, drivingExperience }) {
+export async function updateUser({ id, fullName, address, phoneNumber, gender, dateOfBirth, biography,
+  drivingExperience, status }) {
   try {
     const response = await API.post("/users", {
       id, fullName, address, phoneNumber, gender, dateOfBirth, biography,
-      drivingExperience
+      drivingExperience, status
     }, {
       requiresAuth: true,
       headers: { 'Content-Type': 'application/json' },
@@ -89,6 +90,24 @@ export async function findUserById({ id }) {
       requiresAuth: true
     });
 
+    return response.data;
+  } catch (err) {
+    throw err;
+  }
+}
+
+
+export async function getUsers({ id, email, fullName, phoneNumber, status, page, size }) {
+  try {
+    const response = await API.get("/users", {
+      params: {
+        id, email, fullName, phoneNumber, status,
+        page,
+        size,
+      },
+      headers: { 'Content-Type': 'application/json' },
+      requiresAuth: true
+    });
     return response.data;
   } catch (err) {
     throw err;

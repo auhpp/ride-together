@@ -14,16 +14,16 @@ export const AuthProvider = ({ children }) => {
     //Handling login
     const loginAction = async (email, password) => {
         try {
-            const { code, result } = await authenticate({ username: email, password });
-            if (code === 200) {
-                localStorage.setItem('access_token', result.accessToken);
-                setToken(result.accessToken);
+            const data = await authenticate({ username: email, password });
+            if (data.code === 200) {
+                localStorage.setItem('access_token', data.result.accessToken);
+                setToken(data.result.accessToken);
                 return true;
             }
         } catch (error) {
+            console.log(error)
             return false;
         }
-
     };
 
     //Handling logout

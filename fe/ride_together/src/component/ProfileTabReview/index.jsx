@@ -2,7 +2,12 @@ import { useEffect, useState } from "react";
 import { getReviews } from "../../services/reviewService";
 import { useLocation, useNavigate } from "react-router-dom";
 import ReviewItem from "../ReviewItem";
-import { Pagination } from "@mui/material";
+import { Grid, Pagination, Typography } from "@mui/material";
+import RateReviewIcon from '@mui/icons-material/RateReview';
+import style from "./ProfileTabReview.module.css";
+import classNames from "classnames/bind";
+
+const cn = classNames.bind(style)
 
 export default function ProfileTabReview({
     userId
@@ -11,14 +16,14 @@ export default function ProfileTabReview({
     const navigate = useNavigate();
     const searchParams = new URLSearchParams(location.search);
     const value = Number(searchParams.get("type") || 0);
-    const currentPage = Number(searchParams.get("currentPage") || 1);
+    const currentPage = Number(searchParams.get("currentPageReview") || 1);
     const [pageSize, setPageSize] = useState(10);
     const [totalPage, setTotalPage] = useState(0);
     const [reviews, setReviews] = useState([]);
 
     //Pagination
     const handleChangePage = (_, newPage) => {
-        navigate(`?type=${value}&currentPage=${newPage}`, { replace: true });
+        navigate(`?type=${value}&currentPageReview=${newPage}`, { replace: true });
     };
 
     //handle get reviews
@@ -45,6 +50,14 @@ export default function ProfileTabReview({
 
     return (
         <>
+            {
+                reviews.length === 0 && (
+                    <Grid className={cn("noti-empty")}>
+                        <RateReviewIcon className={cn("icon-noti")} />
+                        <Typography className={cn("content")}>Chưa có đánh giá</Typography>
+                    </Grid>
+                )
+            }
             {
                 reviews.map(
                     it => (

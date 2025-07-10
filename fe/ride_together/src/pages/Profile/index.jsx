@@ -69,23 +69,6 @@ export default function Profile() {
         }, [id, currentUser]
     )
 
-    //Get image
-    // useEffect(() => {
-    //     if (user) {
-    //         (async () => {
-    //             if (user.avatar) {
-    //                 const fileName = user.avatar.split("/").pop();
-    //                 const image = await getImage({
-    //                     folder: "AVATAR",
-    //                     fileName,
-    //                     userEmail: user.email
-    //                 });
-    //                 if (image) setAvatarSrc(image);
-    //             }
-    //         })();
-    //     }
-    // }, [user]);
-
     //Change tab
     const handleChangeTab = (_, newType) => {
         navigate(`?type=${newType}`, { replace: true });

@@ -15,8 +15,32 @@ export const BOOKING_STATUS = {
 }
 
 export const RIDE_POST_STATUS = {
-    OPEN: "Còn mở",
-    IN_PROGRESS: "Đang thực hiện",
-    COMPLETED: "Đã hoàn thành",
-    CANCEL: "Hủy"
+    OPEN: {
+        name: "Còn mở",
+        color: "warning"
+    },
+    IN_PROGRESS: {
+        name: "Đang thực hiện",
+        color: "info"
+    },
+    COMPLETED: {
+        name: "Đã hoàn thành",
+        color: "success"
+    },
+    CANCEL: {
+        name: "Đã hủy",
+        color: "error"
+    }
 }
+
+export const UserStatus = {
+    ACTIVE: {
+        name: "Đang hoạt động",
+        color: "info"
+    },
+    INACTIVE: {
+        name: "Ngừng hoạt động",
+        color: "error"
+    }
+}
+

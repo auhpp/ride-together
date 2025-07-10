@@ -1,0 +1,20 @@
+.rating {
+  border-left: 1px solid var(--white-bg);
+  padding-left: 4px;
+  font-weight: bold;
+  color: var(--yellow-star);
+  font-size: 18px;
+}
+
+.noti-empty {
+  padding: 20px 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.noti-empty .icon-noti,
+.noti-empty .content {
+  color: var(--grey-text);
+  font-size: 22px;
+}

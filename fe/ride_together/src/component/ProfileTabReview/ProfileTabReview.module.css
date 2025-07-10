@@ -1,0 +1,12 @@
+.noti-empty {
+  padding: 20px 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.noti-empty .icon-noti,
+.noti-empty .content {
+  color: var(--grey-text);
+  font-size: 22px;
+}

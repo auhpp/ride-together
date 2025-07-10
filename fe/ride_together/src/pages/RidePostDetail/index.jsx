@@ -154,6 +154,7 @@ export default function RidePostDetail() {
                                 <Map
                                     start={ridePost?.startLocationCoordinates}
                                     end={ridePost?.endLocationCoordinates}
+                                    savedRoute={ridePost.routes}
                                 />
                                 <div className={cn("inner-content")}>
                                     {

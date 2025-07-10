@@ -19,7 +19,7 @@ export default function BookingCustomer({ updateBooking, setUpdateBooking, rideP
     const searchParams = new URLSearchParams(location.search)
     const currentPage = Number(searchParams.get("currentPage") || 1);
     const [pageSize, setPageSize] = useState(10);
-    const [totalPage, setTotalPage] = useState(0);
+    const [totalPage, setTotalPage] = useState(1);
     const { user, token } = useContext(AuthContext)
     const { client, connected } = useStompClient(token);
 
@@ -118,7 +118,7 @@ export default function BookingCustomer({ updateBooking, setUpdateBooking, rideP
                             <PeopleAltIcon />
                             <Typography fontWeight={"bold"} >Khách hàng</Typography>
                             {
-                                ridePost?.status == "IN_PROGRESS" &&
+                                ridePost?.status == "IN_PROGRESS" && updateBooking &&
                                 <Button
                                     onClick={() => {
                                         handleCreateConversation()
@@ -144,38 +144,41 @@ export default function BookingCustomer({ updateBooking, setUpdateBooking, rideP
                                                 ridePost={ridePost}
                                                 customer={booking.user}
                                             />
-                                            <Grid container
-                                                spacing={1}>
-                                                {
-                                                    ridePost.status !== "IN_PROCESS" &&
-                                                    <Grid>
-                                                        <Button
-                                                            variant="outlined"
-                                                            color="error"
-                                                            onClick={() => {
-                                                                handleConfirmCustomer(
-                                                                    booking,
-                                                                    "CANCEL"
-                                                                )
-                                                            }}
-                                                        >Hủy</Button>
-                                                    </Grid>
-                                                }
-                                                {booking.status == "WAIT" &&
-                                                    <Grid>
-                                                        <Button
-                                                            variant="outlined"
-                                                            color="success"
-                                                            onClick={() => {
-                                                                handleConfirmCustomer(
-                                                                    booking,
-                                                                    "CONFIRM"
-                                                                )
-                                                            }}
-                                                        >Xác nhận</Button>
-                                                    </Grid>
-                                                }
-                                            </Grid>
+                                            {
+                                                updateBooking &&
+                                                <Grid container
+                                                    spacing={1}>
+                                                    {
+                                                        ridePost.status !== "IN_PROCESS" &&
+                                                        <Grid>
+                                                            <Button
+                                                                variant="outlined"
+                                                                color="error"
+                                                                onClick={() => {
+                                                                    handleConfirmCustomer(
+                                                                        booking,
+                                                                        "CANCEL"
+                                                                    )
+                                                                }}
+                                                            >Hủy</Button>
+                                                        </Grid>
+                                                    }
+                                                    {booking.status == "WAIT" &&
+                                                        <Grid>
+                                                            <Button
+                                                                variant="outlined"
+                                                                color="success"
+                                                                onClick={() => {
+                                                                    handleConfirmCustomer(
+                                                                        booking,
+                                                                        "CONFIRM"
+                                                                    )
+                                                                }}
+                                                            >Xác nhận</Button>
+                                                        </Grid>
+                                                    }
+                                                </Grid>
+                                            }
                                         </Grid>
                                     )
                                 )

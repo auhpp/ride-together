@@ -2,7 +2,7 @@ import API from "../config/api";
 
 export async function createRidePost({ id, departureDate, departureTime, seat,
     startLocation, startLocationLongitude, startLocationLatitude, endLocation,
-    endLocationLongitude, endLocationLatitude, price, priceType, note, vehicleId, status
+    endLocationLongitude, endLocationLatitude, price, priceType, note, vehicleId, status, routes
 }) {
     try {
         const response = await API.post("/ride_post", {
@@ -10,7 +10,7 @@ export async function createRidePost({ id, departureDate, departureTime, seat,
             departureDate, departureTime, seat,
             startLocation, startLocationLongitude, startLocationLatitude, endLocation,
             endLocationLongitude, endLocationLatitude, price, priceType, note, vehicleId,
-            status
+            status, routes
         }, {
             headers: { 'Content-Type': 'application/json' },
             requiresAuth: true
@@ -23,7 +23,7 @@ export async function createRidePost({ id, departureDate, departureTime, seat,
 
 export async function findRidePost({ id, startLocationLongitude, startLocationLatitude,
     endLocationLongitude, endLocationLatitude, departureDate, seat, distanceInMeters,
-    userId, customerId, page, size }) {
+    userId, customerId, status, page, size, userEmail, userPhoneNumber, fullName }) {
     try {
         const response = await API.get("/ride_post", {
             params: {
@@ -37,8 +37,10 @@ export async function findRidePost({ id, startLocationLongitude, startLocationLa
                 distanceInMeters,
                 userId,
                 customerId,
+                status,
                 page,
                 size,
+                userEmail, userPhoneNumber, fullName
             },
             headers: { 'Content-Type': 'application/json' },
             requiresAuth: true

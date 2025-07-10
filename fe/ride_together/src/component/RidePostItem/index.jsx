@@ -92,9 +92,9 @@ export default function RidePostItem({
                                         <Grid container size={12} >
                                             <Grid size={12} textAlign={"end"}>
                                                 <Typography fontWeight={"bold"}
-                                                    color='error'
+                                                    color={RIDE_POST_STATUS[ridePost.status].color}
                                                     textTransform={"uppercase"}
-                                                >{RIDE_POST_STATUS[ridePost.status]}</Typography>
+                                                >{RIDE_POST_STATUS[ridePost.status].name}</Typography>
                                             </Grid>
                                         </Grid>
                                     </>

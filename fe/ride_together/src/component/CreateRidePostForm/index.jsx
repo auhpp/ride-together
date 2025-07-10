@@ -16,6 +16,7 @@ import { routes } from "../../config/routes";
 import dayjs from "dayjs";
 import VehicleForm from "../VehicleForm";
 import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline';
+import Map from "../Map";
 
 
 const cn = classNames.bind(style);
@@ -47,6 +48,7 @@ export default function CreateRidePostForm({
     const [vehicle, setVehicle] = useState(ridePost?.vehicle ?? "")
     const [priceType, setPriceType] = useState(ridePost?.priceType ? { code: ridePost.priceType } : priceTypeOption[0])
     var [vehicles, setVehicles] = useState([]);
+    const [routeRidePosts, setRouteRidePosts] = useState([]);
     var [totalPage, setTotalPage] = useState(1);
     var [currentPage, setCurrentPage] = useState(1);
     var [pageSize, setPageSize] = useState(10);
@@ -92,7 +94,6 @@ export default function CreateRidePostForm({
             }
             if (valid) {
                 console.log(valid)
-
                 const data = await createRidePost({
                     id: ridePost?.id ? ridePost.id : "",
                     departureDate: departureDate, departureTime: departureTime,
@@ -106,10 +107,11 @@ export default function CreateRidePostForm({
                     price: priceType.code == "NEGOTIATED" ? "" : price,
                     priceType: priceType.code,
                     seat: seat,
-                    vehicleId: vehicle.id
+                    vehicleId: vehicle.id,
+                    routes: routeRidePosts
                 });
                 if (data.code == 201) {
-                    navigate(routes.driver, { replace: true })
+                    navigate(routes.ridePostDetail.replace(":id", ridePost.id), { replace: true })
                 }
             }
         }
@@ -118,10 +120,52 @@ export default function CreateRidePostForm({
         }
     }
 
+    const fetchTomTomRoutes = async () => {
+        if (!startLocation.latitude || !startLocation.longitude || !endLocation.latitude
+            || !startLocation.longitude
+        ) return;
+        const url =
+            `https://api.tomtom.com/routing/1/calculateRoute/${startLocation.latitude},${startLocation.longitude}:${endLocation.latitude},${endLocation.longitude}/json?key=${process.env.REACT_APP_TOM_TOM_KEY}`;
 
+        try {
+            const res = await fetch(url);
+            const data = await res.json();
 
+            const routesCoords = data.routes[0].legs[0].points
+
+            console.log("route ", routesCoords)
+
+            setRouteRidePosts(routesCoords);
+        } catch (err) {
+            console.error("Failed to fetch TomTom routes", err);
+        }
+    }
+
+    const handleChangeRoute = (index, summary, coordinates) => {
+        var routes = coordinates.map(
+            it => ({
+                latitude: it[0],
+                longitude: it[1]
+            })
+        );
+        setRouteRidePosts(routes)
+    }
+
+    useEffect(
+        () => {
+            fetchTomTomRoutes()
+        }, [startLocation, endLocation]
+    )
     return (
         <>
+            {
+                ridePost &&
+                <Map
+                    start={ridePost.startLocationCoordinates}
+                    end={ridePost.endLocationCoordinates}
+                    onRouteChange={handleChangeRoute}
+                />
+            }
             <div className={cn("inner-content")}>
                 <Grid container>
                     <Grid size={12} marginBottom={1}>

@@ -4,6 +4,7 @@ import classNames from "classnames/bind";
 import CreateRidePostForm from "../../component/CreateRidePostForm";
 import { useLocation, useNavigate } from "react-router-dom";
 import ArrowBackIosIcon from '@mui/icons-material/ArrowBackIos';
+import Map from "../../component/Map";
 const cn = classNames.bind(style);
 
 export default function CreateRidePost() {
@@ -13,7 +14,7 @@ export default function CreateRidePost() {
     return (
         <>
             <Container
-            style={{paddingBlock: 10}}
+                style={{ paddingBlock: 10 }}
             >
                 <Grid>
                     <div
@@ -25,6 +26,7 @@ export default function CreateRidePost() {
                     </div>
                 </Grid>
                 <Container maxWidth="md">
+                 
                     <CreateRidePostForm
                         ridePost={ridePost}
                     />

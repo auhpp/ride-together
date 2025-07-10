@@ -1,5 +1,8 @@
 import { routes } from "../config/routes"
+import DefaultAdminLayout from "../layouts/DefaultAdminLayout"
 import DefaultLayout from "../layouts/DefaultLayout"
+import SearchUser from "../pages/admin/SearchUser"
+import UserDetail from "../pages/admin/UserDetail"
 import BookingDetail from "../pages/BookingDetail"
 import Chat from "../pages/Chat"
 import CreateRidePost from "../pages/CreateRidePost"
@@ -10,10 +13,13 @@ import Login from "../pages/Login"
 import Notification from "../pages/Notification"
 import Profile from "../pages/Profile"
 import Register from "../pages/Register"
-import ResultBooking from "../pages/ResultBooking"
-import RidePostDetail from "../pages/RidePostDetail"
-import SearchTrip from "../pages/SearchTrip"
+import ResultBooking from "../pages/ResultBooking";
 import Trip from "../pages/Trip"
+import SearchTrip from "../pages/SearchTrip"
+import SearchRidePost from "../pages/admin/SearchRidePost"
+import RidePostDetailAdmin from "../pages/admin/RidePostDetailAdmin"
+import RidePostDetail from "../pages/RidePostDetail";
+
 
 export const publicRoutes = [
     { path: routes.login, page: Login, layout: null },
@@ -33,8 +39,10 @@ export const privateRoutes = [
     { path: routes.bookingDetail, page: BookingDetail, layout: DefaultLayout },
     { path: routes.chat, page: Chat, layout: DefaultLayout },
     { path: routes.notification, page: Notification, layout: DefaultLayout },
-
-
+    { path: routes.homeAdmin, page: SearchUser, layout: DefaultAdminLayout },
+    { path: routes.userDetail, page: UserDetail, layout: DefaultAdminLayout },
+    { path: routes.searchRidePost, page: SearchRidePost, layout: DefaultAdminLayout },
+    { path: routes.ridePostDetailAdmin, page: RidePostDetailAdmin, layout: DefaultAdminLayout },
 ]
 
 export const adminRoutes = [
