@@ -1,6 +1,7 @@
 package com.ride_together.service.impl;
 
 import com.ride_together.entity.Users;
+import com.ride_together.enums.Status;
 import com.ride_together.exception.AppException;
 import com.ride_together.exception.ErrorCode;
 import com.ride_together.repository.UserRepository;
@@ -27,6 +28,7 @@ public class UserDetailsServiceImp implements UserDetailsService {
         Users user = userRepository.findByEmail(username).orElseThrow(
                 () -> new AppException(ErrorCode.USER_NOT_EXISTED)
         );
+        if (user.getStatus() == Status.INACTIVE) throw new AppException(ErrorCode.FORBIDDEN);
         return new User(user.getEmail(), user.getPassword(),
                 Collections.singletonList(new SimpleGrantedAuthority("ROLE_USER")));
     }

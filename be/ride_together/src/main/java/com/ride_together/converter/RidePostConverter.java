@@ -10,6 +10,8 @@ import lombok.experimental.FieldDefaults;
 import org.modelmapper.ModelMapper;
 import org.springframework.stereotype.Component;
 
+import java.util.Arrays;
+
 @Component
 @RequiredArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -21,6 +23,13 @@ public class RidePostConverter {
     public RidePostResponse toResponse(RidePost ridePost) {
         RidePostResponse response = modelMapper.map(ridePost, RidePostResponse.class);
         response.setVehicle(vehicleConverter.toResponse(ridePost.getVehicle()));
+        if (ridePost.getRoute() != null)
+            response.setRoutes(
+                    Arrays.stream(ridePost.getRoute().getCoordinates()).map(
+                            it -> PointResponse.builder().longitude(it.getX())
+                                    .latitude(it.getY()).build()
+                    ).toList()
+            );
         response.setStartLocationCoordinates(PointResponse.builder()
                 .longitude(ridePost.getStartLocationCoordinates().getX())
                 .latitude(ridePost.getStartLocationCoordinates().getY())

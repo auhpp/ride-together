@@ -6,6 +6,8 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.locationtech.jts.geom.LineString;
+import org.locationtech.jts.geom.Point;
 
 import java.time.LocalDate;
 import java.time.ZonedDateTime;
@@ -15,7 +17,7 @@ import java.time.ZonedDateTime;
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
-public class RideRequestPost {
+public class RideRequest {
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE)
     private Long id;
@@ -27,13 +29,22 @@ public class RideRequestPost {
     private String departureTime;
 
     @Column(nullable = false)
-    private Integer seatNeeded;
+    private Integer seat;
 
     @Column(nullable = false, columnDefinition = "TEXT")
-    private String pickupLocation;
+    private String startLocation;
+
+    @Column(columnDefinition = "geometry(Point, 4326)")
+    private Point startLocationCoordinates;
 
     @Column(nullable = false, columnDefinition = "TEXT")
-    private String dropOffLocation;
+    private String endLocation;
+
+    @Column(columnDefinition = "geometry(Point, 4326)")
+    private Point endLocationCoordinates;
+
+    @Column(columnDefinition = "geometry(LineString, 4326)")
+    private LineString route;
 
     @Column(columnDefinition = "TEXT")
     private String note;

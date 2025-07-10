@@ -1,0 +1,75 @@
+<?xml version="1.1" encoding="UTF-8" standalone="no"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+    <changeSet author="auhpp (generated)" id="1751944711286-4">
+        <dropForeignKeyConstraint baseTableName="ride_request_post" constraintName="FKiu4390au29hqexile5x1todcy"/>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1751944711286-1">
+        <createSequence incrementBy="50" sequenceName="ride_request_seq" startValue="1"/>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1751944711286-2">
+        <createTable tableName="ride_request">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="ride_requestPK"/>
+            </column>
+            <column name="created_at" type="TIMESTAMP(6) WITH TIME ZONE">
+                <constraints nullable="false"/>
+            </column>
+            <column name="departure_date" type="date">
+                <constraints nullable="false"/>
+            </column>
+            <column name="departure_time" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="end_location" type="TEXT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="end_location_coordinates" type="GEOMETRY"/>
+            <column name="note" type="TEXT"/>
+            <column name="seat" type="INTEGER">
+                <constraints nullable="false"/>
+            </column>
+            <column name="start_location" type="TEXT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="start_location_coordinates" type="GEOMETRY"/>
+            <column name="status" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="updated_at" type="TIMESTAMP(6) WITH TIME ZONE">
+                <constraints nullable="false"/>
+            </column>
+            <column name="user_id" type="BIGINT"/>
+        </createTable>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1751944711286-3">
+        <addForeignKeyConstraint
+                baseColumnNames="user_id" baseTableName="ride_request"
+                constraintName="FK49gh9g98e2ahp4022ffyfr4ga" deferrable="false"
+                initiallyDeferred="false" referencedColumnNames="id"
+                referencedTableName="users" validate="true"/>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1751944711286-7">
+        <dropTable tableName="ride_request_post"/>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1751944711286-9">
+        <dropSequence sequenceName="ride_request_post_seq"/>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1751946123959-1">
+        <addColumn tableName="ride_post">
+            <column name="route" type="GEOMETRY(LineString, 4326)"/>
+        </addColumn>
+        <rollback>
+            <dropColumn tableName="ride_post" columnName="route"/>
+        </rollback>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1751946123959-2">
+        <addColumn tableName="ride_request">
+            <column name="route" type="GEOMETRY(LineString, 4326)"/>
+        </addColumn>
+        <rollback>
+            <dropColumn tableName="ride_request" columnName="route"/>
+        </rollback>
+    </changeSet>
+</databaseChangeLog>

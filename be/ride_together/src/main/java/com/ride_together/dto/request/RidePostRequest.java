@@ -5,6 +5,7 @@ import lombok.experimental.FieldDefaults;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.util.List;
 
 @Getter
 @Setter
@@ -32,6 +33,8 @@ public class RidePostRequest {
     Double endLocationLongitude;
 
     Double endLocationLatitude;
+
+    List<CoordinateRequest> routes;
 
     Long price;
 

@@ -4,6 +4,7 @@ import com.ride_together.enums.PriceType;
 import com.ride_together.enums.RidePostStatus;
 import jakarta.persistence.*;
 import lombok.*;
+import org.locationtech.jts.geom.LineString;
 import org.locationtech.jts.geom.Point;
 
 import java.time.LocalDate;
@@ -42,6 +43,9 @@ public class RidePost {
 
     @Column(columnDefinition = "geometry(Point, 4326)")
     private Point endLocationCoordinates;
+
+    @Column(columnDefinition = "geometry(LineString, 4326)")
+    private LineString route;
 
     private Long price;
 

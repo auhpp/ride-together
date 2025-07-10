@@ -4,6 +4,7 @@ import com.ride_together.dto.request.RidePostSearchRequest;
 import com.ride_together.dto.response.PageResponse;
 import com.ride_together.entity.RidePost;
 import com.ride_together.repository.custom.RidePostRepositoryCustom;
+import com.ride_together.util.StringUtil;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import jakarta.persistence.Query;
@@ -25,35 +26,53 @@ public class RidePostRepositoryImpl implements RidePostRepositoryCustom {
         if (req.getCustomerId() != null) {
             query.append(" INNER JOIN booking b on b.ride_post_id = rp.id ");
         }
+        if (StringUtil.validate(req.getFullName()) || StringUtil.validate(req.getUserEmail()) ||
+                StringUtil.validate(req.getUserPhoneNumber())
+        ) {
+            query.append(" INNER JOIN vehicle v on v.id = rp.vehicle_id " +
+                    " INNER JOIN users u on u.id = v.user_id ");
+        }
         if (req.getSeat() != null) {
             query.append(" LEFT JOIN booking b on b.ride_post_id = rp.id AND b.status IN ('WAIT', 'CONFIRM')");
         }
     }
 
     private void handleQuery(RidePostSearchRequest req, StringBuilder where, Map<String, Object> params) {
-        if (req.getStartLocationLatitude() != null && req.getStartLocationLongitude() != null) {
-            where.append(" AND ST_DWithin(" +
-                    "  ST_Transform(rp.start_location_coordinates, 3857)," +
-                    "  ST_Transform(ST_SetSRID(ST_MakePoint(:startLongitude, :startLatitude), 4326), 3857)," +
-                    "  :distanceInMeters" +
-                    ")");
+        if (req.getStartLocationLatitude() != null && req.getStartLocationLongitude() != null
+                && req.getEndLocationLatitude() != null && req.getEndLocationLongitude() != null
+        ) {
+            where.append(" " +
+                    " AND ST_DWithin(route, ST_MakePoint(:startLongitude, :startLatitude)::geography, :distanceInMeters) " +
+                    " AND ST_DWithin(route, ST_MakePoint(:endLongitude, :endLatitude)::geography, :distanceInMeters) " +
+                    " AND ST_LineLocatePoint(route::geometry, ST_SetSRID(ST_MakePoint(:startLongitude, :startLatitude), 4326)) " +
+                    "      < ST_LineLocatePoint(route::geometry, ST_SetSRID(ST_MakePoint(:endLongitude, :endLatitude), 4326)) ");
             params.put("startLongitude", req.getStartLocationLongitude());
             params.put("startLatitude", req.getStartLocationLatitude());
-            params.put("distanceInMeters", req.getDistanceInMeters());
-        }
-        if (req.getEndLocationLatitude() != null && req.getEndLocationLongitude() != null) {
-            where.append(" AND ST_DWithin(" +
-                    "  ST_Transform(rp.end_location_coordinates, 3857)," +
-                    "  ST_Transform(ST_SetSRID(ST_MakePoint(:endLongitude, :endLatitude), 4326), 3857)," +
-                    "  :distanceInMeters" +
-                    ") ");
             params.put("endLongitude", req.getEndLocationLongitude());
             params.put("endLatitude", req.getEndLocationLatitude());
             params.put("distanceInMeters", req.getDistanceInMeters());
         }
+        if (req.getStartLocationLatitude() != null && req.getStartLocationLongitude() != null
+                && req.getEndLocationLatitude() == null && req.getEndLocationLongitude() == null
+        ) {
+            where.append(" AND ST_DWithin(route, ST_MakePoint(:startLongitude, :startLatitude)::geography, :distanceInMeters) ");
+            params.put("startLongitude", req.getStartLocationLongitude());
+            params.put("startLatitude", req.getStartLocationLatitude());
+            params.put("distanceInMeters", req.getDistanceInMeters());
+        }
+
+        if (req.getStartLocationLatitude() == null && req.getStartLocationLongitude() == null
+                && req.getEndLocationLatitude() != null && req.getEndLocationLongitude() != null
+        ) {
+            where.append(" AND ST_DWithin(route, ST_MakePoint(:endLongitude, :endLatitude)::geography, :distanceInMeters) ");
+            params.put("endLongitude", req.getEndLocationLongitude());
+            params.put("endLatitude", req.getEndLocationLatitude());
+            params.put("distanceInMeters", req.getDistanceInMeters());
+        }
+
         if (req.getDepartureDate() != null) {
             where.append(" AND rp.departure_date >= :departureDate " +
-                    " AND rp.departure_date >= now() ");
+                    " AND rp.departure_date >= CURRENT_DATE ");
             params.put("departureDate", req.getDepartureDate());
         }
 
@@ -69,8 +88,21 @@ public class RidePostRepositoryImpl implements RidePostRepositoryCustom {
             where.append(" AND b.user_id = :customerId ");
             params.put("customerId", req.getCustomerId());
         }
-        if (req.getSeat() != null) {
-            where.append("  AND rp.status = 'OPEN' ");
+        if (StringUtil.validate(req.getStatus())) {
+            where.append("  AND rp.status = :status ");
+            params.put("status", req.getStatus());
+        }
+        if (StringUtil.validate(req.getFullName())) {
+            where.append(" AND unaccent(LOWER(u.full_name)) ILIKE unaccent(LOWER(:fullName)) ");
+            params.put("fullName", "%" + req.getFullName().toLowerCase() + "%");
+        }
+        if (StringUtil.validate(req.getUserEmail())) {
+            where.append(" AND u.email = :email ");
+            params.put("email", req.getUserEmail());
+        }
+        if (StringUtil.validate(req.getUserPhoneNumber())) {
+            where.append(" AND u.phone_number = :phoneNumber ");
+            params.put("phoneNumber", req.getUserPhoneNumber());
         }
     }
 

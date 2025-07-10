@@ -1,9 +1,7 @@
 package com.ride_together.web.rest;
 
-import com.ride_together.dto.request.AccountRequest;
-import com.ride_together.dto.request.EmailRequest;
-import com.ride_together.dto.request.PasswordRequest;
-import com.ride_together.dto.request.UserRequest;
+import com.ride_together.dto.request.*;
+import com.ride_together.dto.response.PageResponse;
 import com.ride_together.dto.response.UserResponse;
 import com.ride_together.service.UserService;
 import io.minio.errors.*;
@@ -19,7 +17,6 @@ import org.springframework.web.multipart.MultipartFile;
 import java.io.IOException;
 import java.security.InvalidKeyException;
 import java.security.NoSuchAlgorithmException;
-import java.util.List;
 import java.util.concurrent.ExecutionException;
 
 @RestController
@@ -49,8 +46,12 @@ public class UserResource {
     }
 
     @GetMapping
-    public ResponseEntity<List<UserResponse>> getAllUser() {
-        List<UserResponse> userResponses = userService.getAllUser();
+    public ResponseEntity<PageResponse<UserResponse>> getUsers(
+            UserSearchRequest userSearchRequest,
+            @RequestParam(value = "page", defaultValue = "1") int page,
+            @RequestParam(value = "size", defaultValue = "10") int size
+    ) {
+        PageResponse<UserResponse> userResponses = userService.getUsers(userSearchRequest, page, size);
         return ResponseEntity.status(HttpStatus.OK).body(userResponses);
     }
 

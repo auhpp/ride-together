@@ -6,6 +6,7 @@ import lombok.experimental.FieldDefaults;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.ZonedDateTime;
+import java.util.List;
 
 @Getter
 @Setter
@@ -52,4 +53,6 @@ public class RidePostResponse {
     UserResponse user;
 
     String status;
+
+    List<PointResponse> routes;
 }

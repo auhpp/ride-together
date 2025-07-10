@@ -3,6 +3,7 @@ package com.ride_together.service.impl;
 import com.ride_together.converter.UserConverter;
 import com.ride_together.dto.request.*;
 import com.ride_together.dto.response.ImageResponse;
+import com.ride_together.dto.response.PageResponse;
 import com.ride_together.dto.response.UserResponse;
 import com.ride_together.entity.Role;
 import com.ride_together.entity.Users;
@@ -14,6 +15,8 @@ import com.ride_together.exception.AppException;
 import com.ride_together.exception.ErrorCode;
 import com.ride_together.repository.RoleRepository;
 import com.ride_together.repository.UserRepository;
+import com.ride_together.repository.specification.BaseSpecification;
+import com.ride_together.repository.specification.SearchCriteria;
 import com.ride_together.service.EmailService;
 import com.ride_together.service.ImageService;
 import com.ride_together.service.OTPService;
@@ -24,6 +27,10 @@ import io.minio.errors.*;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -33,7 +40,6 @@ import java.io.IOException;
 import java.security.InvalidKeyException;
 import java.security.NoSuchAlgorithmException;
 import java.time.ZonedDateTime;
-import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.concurrent.ExecutionException;
@@ -88,13 +94,72 @@ public class UserServiceImp implements UserService {
     }
 
     @Override
-    public List<UserResponse> getAllUser() {
-        return userRepository.findAll().stream().map(
-                it -> UserResponse.builder()
-                        .id(it.getId())
-                        .email(it.getEmail())
-                        .build()
-        ).toList();
+    public PageResponse<UserResponse> getUsers(UserSearchRequest userSearchRequest, int page, int size) {
+        Specification<Users> spec = Specification.where((root, query, criteriaBuilder) ->
+                criteriaBuilder.conjunction());
+        if (!Objects.equals(userSearchRequest.getId(), null)
+        ) {
+            BaseSpecification<Users> specId = new BaseSpecification(
+                    SearchCriteria.builder()
+                            .key("id")
+                            .value(userSearchRequest.getId())
+                            .operation("=")
+                            .build()
+            );
+            spec = spec.and(specId);
+        }
+        if (StringUtil.validate(userSearchRequest.getFullName())
+        ) {
+            BaseSpecification<Users> specName = new BaseSpecification(
+                    SearchCriteria.builder()
+                            .key("fullName")
+                            .value(userSearchRequest.getFullName())
+                            .operation(":")
+                            .build()
+            );
+            spec = spec.and(specName);
+        }
+        if (StringUtil.validate(userSearchRequest.getEmail())) {
+            BaseSpecification<Users> specEmail = new BaseSpecification(
+                    SearchCriteria.builder()
+                            .key("email")
+                            .value(userSearchRequest.getEmail())
+                            .operation("=")
+                            .build()
+            );
+            spec = spec.and(specEmail);
+        }
+        if (StringUtil.validate(userSearchRequest.getPhoneNumber())) {
+            BaseSpecification<Users> specPhoneNumber = new BaseSpecification(
+                    SearchCriteria.builder()
+                            .key("phoneNumber")
+                            .value(userSearchRequest.getPhoneNumber())
+                            .operation("=")
+                            .build()
+            );
+            spec = spec.and(specPhoneNumber);
+        }
+        if (StringUtil.validate(userSearchRequest.getStatus())) {
+            BaseSpecification<Users> specStatus = new BaseSpecification(
+                    SearchCriteria.builder()
+                            .key("status")
+                            .value(userSearchRequest.getStatus())
+                            .operation("=")
+                            .build()
+            );
+            spec = spec.and(specStatus);
+        }
+        Pageable pageable = PageRequest.of(page - 1, size);
+        Page<Users> pageData = userRepository.findAll(spec, pageable);
+        return PageResponse.<UserResponse>builder()
+                .currentPage(page)
+                .totalElements(pageData.getTotalElements())
+                .totalPage(pageData.getTotalPages())
+                .pageSize(pageData.getSize())
+                .data(pageData.getContent().stream().map(
+                        userConverter::toResponse
+                ).toList())
+                .build();
     }
 
     @Override

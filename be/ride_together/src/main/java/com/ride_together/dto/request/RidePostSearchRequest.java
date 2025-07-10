@@ -30,5 +30,15 @@ public class RidePostSearchRequest {
 
     Long customerId;
 
+    String userEmail;
+
+    String userPhoneNumber;
+
+    String fullName;
+
     Long id;
+
+    String status;
+
+
 }

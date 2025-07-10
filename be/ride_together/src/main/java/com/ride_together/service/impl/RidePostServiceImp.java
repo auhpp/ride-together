@@ -22,10 +22,7 @@ import com.ride_together.util.ValidationUtils;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import org.locationtech.jts.geom.Coordinate;
-import org.locationtech.jts.geom.GeometryFactory;
-import org.locationtech.jts.geom.Point;
-import org.locationtech.jts.geom.PrecisionModel;
+import org.locationtech.jts.geom.*;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -41,7 +38,7 @@ public class RidePostServiceImp implements RidePostService {
     RidePostConverter ridePostConverter;
     NotificationService notificationService;
 
-    Double DISTANCE_IN_METERS = 10000.0;
+    Double DISTANCE_IN_METERS = 20000.0;
 
     @Override
     @Transactional
@@ -119,6 +116,17 @@ public class RidePostServiceImp implements RidePostService {
                 endLoacationPoint.setSRID(4326);
                 ridePost.setEndLocationCoordinates(endLoacationPoint);
             }
+            if (ridePostRequest.getRoutes() != null && !ridePostRequest.getRoutes().isEmpty()) {
+                //Create route
+                List<Coordinate> coordinates = ridePostRequest.getRoutes().stream().map(
+                        it -> new Coordinate(it.getLongitude(), it.getLatitude())
+                ).toList();
+                GeometryFactory geometryFactory = new GeometryFactory();
+                Coordinate[] coordinateArray = coordinates.toArray(new Coordinate[0]);
+                LineString route = geometryFactory.createLineString(coordinateArray);
+                ridePost.setRoute(route);
+            }
+
             ridePost.setUpdatedAt(ZonedDateTime.now());
             ridePostRepository.save(ridePost);
             //create notification
@@ -166,20 +174,27 @@ public class RidePostServiceImp implements RidePostService {
                         ridePostRequest.getVehicleId()
                 ).orElseThrow(() -> new AppException(ErrorCode.VEHICLE_NOT_EXISTED)));
 
+                GeometryFactory geometryFactory = new GeometryFactory();
                 //Create start coordinate
                 Coordinate startLocationCoordinate = new Coordinate(ridePostRequest.getStartLocationLongitude(),
                         ridePostRequest.getStartLocationLatitude());
-                GeometryFactory startLocationGeometryFactory = new GeometryFactory();
-                Point startLoacationPoint = startLocationGeometryFactory.createPoint(startLocationCoordinate);
+                Point startLoacationPoint = geometryFactory.createPoint(startLocationCoordinate);
                 ridePost.setStartLocationCoordinates(startLoacationPoint);
 
                 //Create end coordinate
                 Coordinate endLocationCoordinate = new Coordinate(ridePostRequest.getEndLocationLongitude(),
                         ridePostRequest.getEndLocationLatitude());
-                GeometryFactory endLocationGeometryFactory = new GeometryFactory();
-                Point endLoacationPoint = endLocationGeometryFactory
+                Point endLoacationPoint = geometryFactory
                         .createPoint(endLocationCoordinate);
                 ridePost.setEndLocationCoordinates(endLoacationPoint);
+
+                //Create route
+                List<Coordinate> coordinates = ridePostRequest.getRoutes().stream().map(
+                        it -> new Coordinate(it.getLongitude(), it.getLatitude())
+                ).toList();
+                Coordinate[] coordinateArray = coordinates.toArray(new Coordinate[0]);
+                LineString route = geometryFactory.createLineString(coordinateArray);
+                ridePost.setRoute(route);
 
                 ridePost.setStatus(RidePostStatus.OPEN);
                 ridePostRepository.save(ridePost);
