@@ -21,7 +21,7 @@ import java.time.LocalDateTime;
 @Service
 @RequiredArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class OnlineOfflineServiceImp implements OnlineOfflineService {
+public class OnlineOfflineServiceImpl implements OnlineOfflineService {
     UserRepository userRepository;
     SimpMessageSendingOperations simpMessageSendingOperations;
     UserConverter userConverter;

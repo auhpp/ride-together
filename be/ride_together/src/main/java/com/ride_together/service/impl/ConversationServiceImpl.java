@@ -42,7 +42,7 @@ import java.util.Optional;
 @Service
 @RequiredArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class ConversationServiceImp implements ConversationService {
+public class ConversationServiceImpl implements ConversationService {
     ConversationRepository conversationRepository;
     ConversationConverter conversationConverter;
     UserConversationRepository userConversationRepository;

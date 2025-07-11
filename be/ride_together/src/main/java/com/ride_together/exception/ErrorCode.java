@@ -32,7 +32,8 @@ public enum ErrorCode {
     CONVERSATION_NOT_EXISTED(1023, "Conversation not existed", HttpStatus.BAD_REQUEST),
     CREATE_USER_CONVERSATION_FAIL(1024, "Create user conversation fail",
             HttpStatus.INTERNAL_SERVER_ERROR),
-    NOTIFICATION_NOT_EXISTED(1025, "Notification not existed", HttpStatus.BAD_REQUEST);
+    NOTIFICATION_NOT_EXISTED(1025, "Notification not existed", HttpStatus.BAD_REQUEST),
+    RIDE_REQUEST_NOT_EXISTED(1026, "Ride request not existed", HttpStatus.BAD_REQUEST);
 
 
     private final int code;

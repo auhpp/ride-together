@@ -26,9 +26,6 @@ public class RideRequest {
     private LocalDate departureDate;
 
     @Column(nullable = false)
-    private String departureTime;
-
-    @Column(nullable = false)
     private Integer seat;
 
     @Column(nullable = false, columnDefinition = "TEXT")

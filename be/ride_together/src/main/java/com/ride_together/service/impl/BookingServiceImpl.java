@@ -42,7 +42,7 @@ import java.util.List;
 @Service
 @RequiredArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class BookingServiceImp implements BookingService {
+public class BookingServiceImpl implements BookingService {
     BookingRepository bookingRepository;
     RidePostRepository ridePostRepository;
     UserRepository userRepository;

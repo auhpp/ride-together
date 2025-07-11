@@ -28,7 +28,7 @@ import java.time.ZonedDateTime;
 @Service
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
-public class VehicleServiceImp implements VehicleService {
+public class VehicleServiceImpl implements VehicleService {
 
     VehicleRepository vehicleRepository;
     VehicleConverter vehicleConverter;

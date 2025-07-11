@@ -32,7 +32,7 @@ import java.util.List;
 @Service
 @RequiredArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class RidePostServiceImp implements RidePostService {
+public class RidePostServiceImpl implements RidePostService {
     RidePostRepository ridePostRepository;
     VehicleRepository vehicleRepository;
     RidePostConverter ridePostConverter;

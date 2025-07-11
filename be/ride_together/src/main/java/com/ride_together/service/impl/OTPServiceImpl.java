@@ -15,11 +15,11 @@ import java.util.concurrent.TimeUnit;
 
 @Service
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class OTPServiceImp implements OTPService {
+public class OTPServiceImpl implements OTPService {
     @NonFinal
     LoadingCache<String, Integer> otpCache;
 
-    public OTPServiceImp() {
+    public OTPServiceImpl() {
         super();
         int EXPIRE_MIN = 5;
         otpCache = CacheBuilder.newBuilder()

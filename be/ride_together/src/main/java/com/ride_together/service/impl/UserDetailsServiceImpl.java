@@ -20,7 +20,7 @@ import java.util.Collections;
 @Component("userDetailsService")
 @RequiredArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class UserDetailsServiceImp implements UserDetailsService {
+public class UserDetailsServiceImpl implements UserDetailsService {
     UserRepository userRepository;
 
     @Override

@@ -28,7 +28,7 @@ import java.util.Objects;
 @Service
 @RequiredArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class UserConversationServiceImp implements UserConversationService {
+public class UserConversationServiceImpl implements UserConversationService {
     UserConversationRepository userConversationRepository;
     ConversationRepository conversationRepository;
     UserRepository userRepository;

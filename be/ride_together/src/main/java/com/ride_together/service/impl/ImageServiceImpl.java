@@ -25,7 +25,7 @@ import java.util.Objects;
 @Service
 @RequiredArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class ImageServiceImp implements ImageService {
+public class ImageServiceImpl implements ImageService {
     MinioClient minioClient;
     MinioConfig minioConfig;
 

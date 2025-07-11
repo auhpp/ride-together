@@ -3,7 +3,7 @@ package com.ride_together.configuration.websocket;
 import com.nimbusds.jose.JOSEException;
 import com.nimbusds.jwt.SignedJWT;
 import com.ride_together.service.AuthenticationService;
-import com.ride_together.service.impl.UserDetailsServiceImp;
+import com.ride_together.service.impl.UserDetailsServiceImpl;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -35,7 +35,7 @@ import java.text.ParseException;
 public class WebsocketConfig implements WebSocketMessageBrokerConfigurer {
 
     AuthenticationService authenticationService;
-    UserDetailsServiceImp userDetailsService;
+    UserDetailsServiceImpl userDetailsService;
 
     @Override
     public void registerStompEndpoints(StompEndpointRegistry registry) {

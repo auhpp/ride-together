@@ -29,7 +29,7 @@ import java.util.Optional;
 @Service
 @RequiredArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class NotificationServiceImp implements NotificationService {
+public class NotificationServiceImpl implements NotificationService {
     NotificationSubjectRepository notificationSubjectRepository;
     NotificationRepository notificationRepository;
     DecoratorRepository decoratorRepository;

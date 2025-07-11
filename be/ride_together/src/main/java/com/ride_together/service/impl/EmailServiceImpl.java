@@ -23,7 +23,7 @@ import java.util.regex.Pattern;
 @RequiredArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @EnableAsync
-public class EmailServiceImp implements EmailService {
+public class EmailServiceImpl implements EmailService {
 
     JavaMailSender sender;
     OTPService otpService;

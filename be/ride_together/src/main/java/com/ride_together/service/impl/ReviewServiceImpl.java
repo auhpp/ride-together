@@ -36,7 +36,7 @@ import java.util.Objects;
 @Service
 @RequiredArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class ReviewServiceImp implements ReviewService {
+public class ReviewServiceImpl implements ReviewService {
     ReviewRepository reviewRepository;
     RidePostRepository ridePostRepository;
     UserRepository userRepository;
