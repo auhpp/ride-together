@@ -26,6 +26,8 @@ import NotificationsIcon from '@mui/icons-material/Notifications';
 import useStompClient from '../../../hooks/useStompClient';
 import { countUnSeenNotification } from '../../../services/notificationService';
 import { countUnSeenMessage } from '../../../services/messageService';
+import TravelExploreIcon from '@mui/icons-material/TravelExplore';
+
 const drawerWidth = 240;
 const cn = classNames.bind(style)
 
@@ -171,6 +173,12 @@ export default function SideBar() {
         },
         {
             id: 4,
+            name: "Bài đăng tìm chuyến",
+            icon: <TravelExploreIcon sx={{ width: "30px", height: "30px" }} />,
+            route: routes.rideRequestList
+        },
+        {
+            id: 5,
             name: "Tin nhắn",
             icon:
                 <Badge badgeContent={numberOfMessage} max={10} color="error">
@@ -179,7 +187,7 @@ export default function SideBar() {
             route: routes.chat
         },
         {
-            id: 5,
+            id: 6,
             name: "Thông báo",
             icon:
                 <Badge badgeContent={numberOfNoti} max={10} color="error">
@@ -188,7 +196,7 @@ export default function SideBar() {
             route: routes.notification
         },
         {
-            id: 6,
+            id: 7,
             name: "Tài khoản",
             icon: <Avatar
                 avatarSrc={avatarSrc}
@@ -197,7 +205,7 @@ export default function SideBar() {
             route: user && routes.profile.replace(":id", user.id)
         },
         {
-            id: 7,
+            id: 8,
             name: "Đăng xuất",
             icon: <LogoutIcon />,
             onClick: logoutAction

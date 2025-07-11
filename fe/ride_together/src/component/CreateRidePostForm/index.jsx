@@ -120,9 +120,10 @@ export default function CreateRidePostForm({
         }
     }
 
+    //Get tomtom route
     const fetchTomTomRoutes = async () => {
         if (!startLocation.latitude || !startLocation.longitude || !endLocation.latitude
-            || !startLocation.longitude
+            || !endLocation.longitude
         ) return;
         const url =
             `https://api.tomtom.com/routing/1/calculateRoute/${startLocation.latitude},${startLocation.longitude}:${endLocation.latitude},${endLocation.longitude}/json?key=${process.env.REACT_APP_TOM_TOM_KEY}`;
@@ -141,6 +142,7 @@ export default function CreateRidePostForm({
         }
     }
 
+    //Handle change route
     const handleChangeRoute = (index, summary, coordinates) => {
         var routes = coordinates.map(
             it => ({

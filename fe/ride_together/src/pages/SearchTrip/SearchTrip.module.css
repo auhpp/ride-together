@@ -5,7 +5,7 @@
   border-radius: 4px;
 }
 
-.notifi-not-found{
+.notifi-not-found {
   color: var(--grey-text);
   display: flex;
   align-items: center;
@@ -13,10 +13,17 @@
   gap: 5px;
 }
 
-.notifi-not-found svg{
+.notifi-not-found svg {
   font-size: 30px;
 }
 
-.notifi-not-found span{
+.notifi-not-found span {
   font-size: 20px;
+}
+
+.fab {
+  position: fixed;
+  right: auto;
+  left: auto;
+  z-index: 1000;
 }

@@ -8,11 +8,12 @@ import {
     ListItemText,
     Box,
     Divider,
-    Toolbar} from "@mui/material";
+    Toolbar
+} from "@mui/material";
 
 import logo from "../../../../assets/images/logo_grey.png";
 import { routes } from "../../../../config/routes";
-
+import TravelExploreIcon from '@mui/icons-material/TravelExplore';
 import AccountBoxIcon from '@mui/icons-material/AccountBox';
 import MapIcon from '@mui/icons-material/Map';
 
@@ -32,6 +33,11 @@ export default function Sidebar() {
             name: "Danh mục chuyến đi",
             link: routes.searchRidePost,
             icon: MapIcon
+        },
+        {
+            name: "Bài đăng tìm chuyến",
+            link: routes.searchRideRequestAdmin,
+            icon: TravelExploreIcon
         },
     ];
 

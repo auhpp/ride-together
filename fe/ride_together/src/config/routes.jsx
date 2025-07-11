@@ -7,7 +7,7 @@ export const routes = {
     driver: "/driver",
     createRidePost: "/ride_post",
     ridePostDetail: "/ride_post/:id",
-    searchTrip: "/search",
+    searchTrip: "/ride_post/search",
     resultBooking: "/booking/result/:result",
     trip: "/trip",
     bookingDetail: "/booking/:id",
@@ -16,5 +16,11 @@ export const routes = {
     homeAdmin: "/admin",
     userDetail: "/admin/user/:id",
     searchRidePost: "/admin/trip",
-    ridePostDetailAdmin: "/admin/ride_post/:id"
+    ridePostDetailAdmin: "/admin/ride_post/:id",
+    createRideRequest: "/ride_request",
+    rideRequestList: "/ride_requests",
+    rideRequestDetail: "/ride_request/:id",
+    searchRideRequest: "/ride_request/search",
+    searchRideRequestAdmin: "/admin/ride_request",
+    rideRequestDetailAdmin: "/admin/ride_request/:id",
 };

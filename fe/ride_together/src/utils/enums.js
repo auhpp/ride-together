@@ -44,3 +44,19 @@ export const UserStatus = {
     }
 }
 
+export const RIDE_REQUEST_STATUS = {
+    WAIT: {
+        name: "Đang tìm tài xế",
+        color: "info"
+    },
+    CANCEL: {
+        name: "Đã hủy bỏ",
+        color: "error"
+    },
+    FOUND: {
+        name: "Đã tìm được tài xế",
+        color: "success"
+    }
+}
+
+

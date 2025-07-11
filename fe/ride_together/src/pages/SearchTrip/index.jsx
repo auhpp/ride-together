@@ -1,4 +1,4 @@
-import { Button, Grid, Pagination, Typography } from "@mui/material";
+import { Button, Fab, Grid, Pagination, Typography } from "@mui/material";
 import LocationInput from "../../component/LocationInput";
 import style from "./SearchTrip.module.css";
 import classNames from "classnames/bind";
@@ -10,6 +10,8 @@ import RidePostItem from "../../component/RidePostItem";
 import SearchOffIcon from '@mui/icons-material/SearchOff';
 import dayjs from "dayjs";
 import { useLocation, useNavigate } from "react-router-dom";
+import TravelExploreIcon from '@mui/icons-material/TravelExplore';
+import { routes } from "../../config/routes";
 const cn = classNames.bind(style);
 
 export default function SearchTrip() {
@@ -32,8 +34,10 @@ export default function SearchTrip() {
     var [totalPageRidePost, setTotalPageRidePost] = useState(1);
     var [currentPageRidePost, setCurrentPageRidePost] = useState(1);
     var [pageSizeRidePost, setPageSizeRidePost] = useState(10);
+    const [showSearchMore, setShowSearchMore] = useState(false)
+
     const navigate = useNavigate()
-    
+
     useEffect(
         () => {
             navigate(
@@ -78,6 +82,7 @@ export default function SearchTrip() {
                     seat: seat,
                 });
                 if (data.code == 200) {
+                    setShowSearchMore(true)
                     setRidePosts(data.result.data)
                 }
             }
@@ -91,11 +96,30 @@ export default function SearchTrip() {
         setCurrentPageRidePost(p);
     }
 
+    const handleNavigateToCreateRideRequest = () => {
+        var rideRequest = {
+            startLocation: startLocation,
+            endLocation: endLocation,
+            seat: seat,
+            departureDate: departureDate
+        }
+        navigate(routes.createRideRequest, { state: { rideRequest: rideRequest } })
+    }
     return (
         <>
-            <Grid container 
-            padding={3}
-            justifyContent={"center"}>
+            <Grid container
+                padding={3}
+                justifyContent={"center"} className={cn("inner-wrap")}>
+                <Grid size={12} textAlign="center" marginBottom={2}>
+                    <Typography variant="h5" fontWeight="bold" display="flex" alignItems="center" justifyContent="center" gap={1}>
+                        <TravelExploreIcon color="primary" />
+                        Tìm chuyến đi
+                    </Typography>
+                    <Typography variant="body2" color="textSecondary">
+                        Nhập điểm đón, điểm đến và ngày khởi hành để tìm chuyến phù hợp
+                    </Typography>
+                </Grid>
+
                 <Grid className={cn("inner-content")}>
                     <Grid container maxWidth={"sm"}>
                         <Grid size={12} marginBottom={1}>
@@ -163,6 +187,21 @@ export default function SearchTrip() {
                                         Không tìm thấy kết quả
                                     </span>
                                 </Typography>
+                            </Grid>
+                        )
+                    }
+                    {
+                        showSearchMore && (
+                            <Grid container justifyContent={"end"} >
+                                <Fab
+                                    onClick={handleNavigateToCreateRideRequest}
+                                    title="Tìm chuyến"
+                                    color="primary"
+                                    aria-label="add"
+                                    className={cn("fab")}
+                                >
+                                    <TravelExploreIcon />
+                                </Fab>
                             </Grid>
                         )
                     }

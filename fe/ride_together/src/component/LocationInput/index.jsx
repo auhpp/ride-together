@@ -19,7 +19,7 @@ function cleanAddress(raw) {
 }
 
 export default function LocationInput({
-    label, location, setLocation
+    label, location, setLocation, require
 }) {
     const [addresses, setAddresses] = useState([])
     const [inputValue, setInputValue] = useState(location?.name ?? "");
@@ -30,10 +30,12 @@ export default function LocationInput({
     //Handling address suggestions when entering values
     const inputChange = (e) => {
         const { value } = e.target;
-        setInputValue(value)
-        setLocation("")
-        if (!value) setError("Nhập thông tin")
-        else setError("")
+        if (require) {
+            setInputValue(value)
+            setLocation("")
+            if (!value) setError("Nhập thông tin")
+            else setError("")
+        }
 
         // const apiUrl = process.env.REACT_APP_ORS_API;
         // const orsKey = process.env.REACT_APP_ORS_KEY;
@@ -121,6 +123,7 @@ export default function LocationInput({
                         placeholder="Nhập xã, huyện, tỉnh"
                         onChange={inputChange}
                         value={inputValue}
+                        readOnly={setLocation ? false : true}
                         startAdornment={
                             <InputAdornment position="start">
                                 <LocationOnIcon />

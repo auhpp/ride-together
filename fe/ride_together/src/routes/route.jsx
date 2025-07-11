@@ -19,6 +19,12 @@ import SearchTrip from "../pages/SearchTrip"
 import SearchRidePost from "../pages/admin/SearchRidePost"
 import RidePostDetailAdmin from "../pages/admin/RidePostDetailAdmin"
 import RidePostDetail from "../pages/RidePostDetail";
+import CreateRideRequest from "../pages/CreateRideRequest"
+import RideRequestList from "../pages/RideRequestList"
+import RideRequestDetail from "../pages/RideRequestDetail"
+import SearchRideRequest from "../pages/SearchRideRequest"
+import SearchRideRequestAdmin from "../pages/admin/SearchRideRequestAdmin"
+import RideRequestDetailAdmin from "../pages/admin/RideRequestDetailAdmin"
 
 
 export const publicRoutes = [
@@ -43,6 +49,13 @@ export const privateRoutes = [
     { path: routes.userDetail, page: UserDetail, layout: DefaultAdminLayout },
     { path: routes.searchRidePost, page: SearchRidePost, layout: DefaultAdminLayout },
     { path: routes.ridePostDetailAdmin, page: RidePostDetailAdmin, layout: DefaultAdminLayout },
+    { path: routes.createRideRequest, page: CreateRideRequest, layout: DefaultLayout },
+    { path: routes.rideRequestList, page: RideRequestList, layout: DefaultLayout },
+    { path: routes.rideRequestDetail, page: RideRequestDetail, layout: DefaultLayout },
+    { path: routes.searchRideRequest, page: SearchRideRequest, layout: DefaultLayout },
+    { path: routes.searchRideRequestAdmin, page: SearchRideRequestAdmin, layout: DefaultAdminLayout },
+    { path: routes.rideRequestDetailAdmin, page: RideRequestDetailAdmin, layout: DefaultAdminLayout },
+
 ]
 
 export const adminRoutes = [

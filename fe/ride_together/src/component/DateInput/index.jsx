@@ -15,6 +15,7 @@ export default function DateInput(
             <LocalizationProvider dateAdapter={AdapterDayjs}>
                 <DemoContainer components={['DatePicker']}>
                     <DatePicker label={label}
+                        readOnly={setDate ? false : true}
                         format="DD/MM/YYYY"
                         value={date ? dayjs(date) : null}
                         defaultValue={dayjs(new Date())}

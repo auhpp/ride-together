@@ -5,7 +5,7 @@ export default function SeatInput({
     seat, setSeat, disable
 }) {
     const [error, setError] = useState("")
-    
+
     const inputChange = (e) => {
         setSeat(e.target.value)
         if (!e.target.value) {
@@ -22,13 +22,14 @@ export default function SeatInput({
                     error={error != ""}
                     htmlFor="standard-adornment-amount">Chỗ ngồi</InputLabel>
                 <Input
+
                     value={seat}
                     type=""
                     id="standard-adornment-amount"
                     startAdornment={<InputAdornment position="start"><PeopleIcon /></InputAdornment>}
                     endAdornment={<InputAdornment position="start">Chỗ</InputAdornment>}
                     error={error != ""}
-                    disabled={disable}
+                    readOnly={disable}
                     onChange={inputChange}
                 />
                 {error && (
