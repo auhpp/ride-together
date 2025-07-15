@@ -57,6 +57,7 @@ export default function RidePostDetailAdmin() {
             });
             if (data.code == 201) {
                 setIsUpdate(!isUpdate)
+                setShowWarningDelete(false)
             }
 
         }
@@ -137,7 +138,7 @@ export default function RidePostDetailAdmin() {
                                     />
                                 </div>
                                 <ModalWarningDelete
-                                    onCLickAgree={() => handleConfirmRidePost("CANCEL")}
+                                    onCLickAgree={() => handleConfirmRidePost("CANCELLED")}
                                     setShow={setShowWarningDelete}
                                     show={showWaringDelete}
                                     message={"Bạn có chắc muốn hủy chuyến đi này?"}

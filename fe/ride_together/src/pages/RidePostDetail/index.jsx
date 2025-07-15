@@ -245,7 +245,7 @@ export default function RidePostDetail() {
                                                             color="inherit"
                                                             fullWidth
                                                             startIcon={<CancelIcon />}
-                                                            onClick={() => handleConfirmRidePost("CANCEL")}
+                                                            onClick={() => handleConfirmRidePost("CANCELLED")}
                                                         >
                                                             Hủy
                                                         </Button>
@@ -255,7 +255,7 @@ export default function RidePostDetail() {
                                                             variant="contained"
                                                             color="error"
                                                             fullWidth
-                                                            startIcon={<DeleteIcon />} 
+                                                            startIcon={<DeleteIcon />}
 
                                                             onClick={() => setShowWarningDelete(true)}
                                                         >

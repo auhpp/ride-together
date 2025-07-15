@@ -27,7 +27,7 @@ export const RIDE_POST_STATUS = {
         name: "Đã hoàn thành",
         color: "success"
     },
-    CANCEL: {
+    CANCELLED: {
         name: "Đã hủy",
         color: "error"
     }

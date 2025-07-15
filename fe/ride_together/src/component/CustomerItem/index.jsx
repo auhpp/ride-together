@@ -51,7 +51,7 @@ export default function CustomerItem({
                         <div>{customer.email}</div>
                     </Grid>
                     {
-                        user?.id == ridePost.user.id &&
+                        user?.id == ridePost.user.id && user?.role.name !== "ADMIN" &&
                         <Grid size="auto">
                             <Button
                                 onClick={() => navigate(routes.chat, { state: { user: customer } })}

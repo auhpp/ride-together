@@ -118,7 +118,7 @@ export default function BookingCustomer({ updateBooking, setUpdateBooking, rideP
                             <PeopleAltIcon />
                             <Typography fontWeight={"bold"} >Khách hàng</Typography>
                             {
-                                ridePost?.status == "IN_PROGRESS" && updateBooking &&
+                                ridePost?.status == "IN_PROGRESS" && updateBooking && user.role.name !== "ADMIN" &&
                                 <Button
                                     onClick={() => {
                                         handleCreateConversation()
@@ -145,7 +145,7 @@ export default function BookingCustomer({ updateBooking, setUpdateBooking, rideP
                                                 customer={booking.user}
                                             />
                                             {
-                                                updateBooking &&
+                                                updateBooking && user.role.name !== "ADMIN" &&
                                                 <Grid container
                                                     spacing={1}>
                                                     {

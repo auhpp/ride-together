@@ -61,7 +61,7 @@ export default function RideRequestItem({
             navigate(routes.profile.replace(":id", rideRequest.user.id))
     }
 
-    
+
     return (
         <>
             {
@@ -105,11 +105,9 @@ export default function RideRequestItem({
                                     <Typography>{rideRequest?.departureDate && formatDate(rideRequest?.departureDate)}</Typography>
                                 </Grid>
                             </Grid>
-                        </Grid>
-                        <Grid container marginTop={1}>
                             <Grid size={6} container>
                                 <Grid size={4}>
-                                    <Typography className={cn('info-label')}>Số ghế trống: </Typography>
+                                    <Typography className={cn('info-label')}>Số ghế: </Typography>
                                 </Grid>
                                 <Grid size={8}>
                                     <Typography>{rideRequest?.seat}</Typography>
@@ -125,6 +123,17 @@ export default function RideRequestItem({
                                     <Typography>{rideRequest?.createdAt && formatDateTime(rideRequest?.createdAt)}</Typography>
                                 </Grid>
                             </Grid>
+                            {
+                                rideRequest?.status == "CANCEL" &&
+                                <Grid size={6} container>
+                                    <Grid size={4}>
+                                        <Typography className={cn('info-label')}>Người hủy: </Typography>
+                                    </Grid>
+                                    <Grid size={8}>
+                                        <Typography>{rideRequest?.canceler == "ADMIN" ? "Người quản trị" : "Bạn"}</Typography>
+                                    </Grid>
+                                </Grid>
+                            }
                         </Grid>
                         {
                             rideRequest &&
@@ -154,7 +163,7 @@ export default function RideRequestItem({
                                         </Grid>
                                     </Grid>
                                     {
-                                        !isEdit &&
+                                        !isEdit && user.role.name !== "ADMIN" &&
                                         <Grid size="auto">
                                             <Button
                                                 onClick={(e) => {

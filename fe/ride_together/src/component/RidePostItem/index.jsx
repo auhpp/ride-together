@@ -172,6 +172,17 @@ export default function RidePostItem({
                                 <Typography>{ridePost?.createdAt && formatDateTime(ridePost?.createdAt)}</Typography>
                             </Grid>
                         </Grid>
+                        {
+                            ridePost.status == "CANCELLED" &&
+                            <Grid size={6} container>
+                                <Grid size={4}>
+                                    <Typography className={cn('info-label')}>Người hủy: </Typography>
+                                </Grid>
+                                <Grid size={8}>
+                                    <Typography>{ridePost.canceler == "ADMIN" ? "Người quản trị" : "Bạn"}</Typography>
+                                </Grid>
+                            </Grid>
+                        }
                     </Grid>
                     {
                         ridePost &&
@@ -201,7 +212,7 @@ export default function RidePostItem({
                                     </Grid>
                                 </Grid>
                                 {
-                                    !isEdit &&
+                                    !isEdit && user.role.name !== "ADMIN" &&
                                     <Grid size="auto">
                                         <Button
                                             onClick={(e) => {

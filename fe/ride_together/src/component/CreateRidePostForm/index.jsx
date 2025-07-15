@@ -111,7 +111,12 @@ export default function CreateRidePostForm({
                     routes: routeRidePosts
                 });
                 if (data.code == 201) {
-                    navigate(routes.ridePostDetail.replace(":id", ridePost.id), { replace: true })
+                    if (ridePost) {
+                        navigate(routes.ridePostDetail.replace(":id", ridePost.id), { replace: true })
+                    }
+                    else {
+                        navigate(routes.profile.replace(":id", data.result.user.id), { replace: true })
+                    }
                 }
             }
         }
@@ -205,6 +210,7 @@ export default function CreateRidePostForm({
                     </Grid>
                     <div>
                         <InputLabel
+                            style={{ "textAlign": "start" }}
                             error={priceError != ""}
                             htmlFor="standard-adornment-amount">Giá</InputLabel>
                         <Grid container alignItems={"center"} marginBottom={1}>
@@ -298,18 +304,20 @@ export default function CreateRidePostForm({
                             {
                                 vehicles.map(
                                     (it, index) => (
-                                        <Grid container className="vehicle-item">
-                                            <Radio
-                                                checked={vehicle?.id == it.id}
-                                                onChange={(e) => {
-                                                    setVehicle(it)
-                                                }}
-                                            />
-                                            <Vehicle
-                                                isEdit={false}
-                                                vehicle={it}
-                                            />
-                                        </Grid>
+                                        <>
+                                            <div className={cn("vehicle-item")}>
+                                                <Radio
+                                                    checked={vehicle?.id == it.id}
+                                                    onChange={(e) => {
+                                                        setVehicle(it)
+                                                    }}
+                                                />
+                                                <Vehicle
+                                                    isEdit={false}
+                                                    vehicle={it}
+                                                />
+                                            </div>
+                                        </>
                                     )
                                 )
                             }

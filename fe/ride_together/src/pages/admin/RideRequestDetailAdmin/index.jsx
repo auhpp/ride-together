@@ -47,11 +47,12 @@ export default function RideRequestDetailAdmin() {
         try {
 
             const data = await createRideRequest({
-                id: rideRequest,
+                id: rideRequest.id,
                 status: status
             });
             if (data.code == 201) {
                 setIsUpdate(!isUpdate)
+                setShowWarningDelete(false)
             }
         }
         catch (error) {

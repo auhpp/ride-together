@@ -9,4 +9,10 @@
 .vehicle {
   border: 1px solid var(--grey-border);
   border-radius: 4px;
+  padding-top: 6px;
+}
+
+.vehicle-item{
+  display: flex;
+  align-items: center;
 }
