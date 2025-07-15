@@ -5,4 +5,45 @@
     <changeSet author="auhpp (generated)" id="1752153245125-4">
         <dropColumn columnName="departure_time" tableName="ride_request"/>
     </changeSet>
+    <changeSet author="auhpp (generated)" id="1752197744589-1">
+        <createSequence incrementBy="50" sequenceName="route_subscription_seq" startValue="1"/>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1752199659587-1">
+        <createTable tableName="route_subscription">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="route_subscriptionPK"/>
+            </column>
+            <column name="created_at" type="TIMESTAMP(6) WITH TIME ZONE">
+                <constraints nullable="false"/>
+            </column>
+            <column name="end_location" type="TEXT"/>
+            <column name="end_location_coordinates" type="GEOMETRY(POINT, 4326)"/>
+            <column name="start_location" type="TEXT"/>
+            <column name="start_location_coordinates" type="GEOMETRY(POINT, 4326)"/>
+            <column name="updated_at" type="TIMESTAMP(6) WITH TIME ZONE">
+                <constraints nullable="false"/>
+            </column>
+            <column name="user_id" type="BIGINT"/>
+        </createTable>
+        <rollback>
+            <dropTable tableName="route_subscription"/>
+        </rollback>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1752199659587-2">
+        <addForeignKeyConstraint baseColumnNames="user_id" baseTableName="route_subscription"
+                                 constraintName="FKo3h4ls8ijn4tf2pb0apddp6fw" deferrable="false"
+                                 initiallyDeferred="false" referencedColumnNames="id" referencedTableName="users"
+                                 validate="true"/>
+        <rollback>
+            <dropForeignKeyConstraint baseTableName="route_subscription" constraintName="FKo3h4ls8ijn4tf2pb0apddp6fw"/>
+        </rollback>
+    </changeSet>
+    <changeSet id="1752234154378-1" author="auhpp">
+        <modifyDataType tableName="ride_request" columnName="end_location_coordinates"
+                        newDataType="GEOMETRY(POINT, 4326)"/>
+    </changeSet>
+    <changeSet id="1752234154378-2" author="auhpp">
+        <modifyDataType tableName="ride_request" columnName="start_location_coordinates"
+                        newDataType="GEOMETRY(POINT, 4326)"/>
+    </changeSet>
 </databaseChangeLog>

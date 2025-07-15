@@ -33,7 +33,9 @@ public enum ErrorCode {
     CREATE_USER_CONVERSATION_FAIL(1024, "Create user conversation fail",
             HttpStatus.INTERNAL_SERVER_ERROR),
     NOTIFICATION_NOT_EXISTED(1025, "Notification not existed", HttpStatus.BAD_REQUEST),
-    RIDE_REQUEST_NOT_EXISTED(1026, "Ride request not existed", HttpStatus.BAD_REQUEST);
+    RIDE_REQUEST_NOT_EXISTED(1026, "Ride request not existed", HttpStatus.BAD_REQUEST),
+    ROUTE_SUBSCRIPTION_NOT_EXISTED(1027, "Ride subscription not existed", HttpStatus.BAD_REQUEST),
+    WRONG_PASSWORD(1028, "Wrong password", HttpStatus.BAD_REQUEST);
 
 
     private final int code;

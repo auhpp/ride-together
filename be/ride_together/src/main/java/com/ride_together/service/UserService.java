@@ -20,11 +20,11 @@ public interface UserService {
 
     UserResponse getUserByRefreshTokenAndEmail(String refreshToken, String email);
 
-    UserResponse changeUserRole(Long id);
+    UserResponse changeUserRole(Long id, Long userId);
 
     boolean sendOtpByEmail(EmailRequest emailRequest);
 
-    UserResponse forgetPassword(PasswordRequest request);
+    UserResponse forgetPassword(PasswordRequest request) throws ExecutionException;
 
     UserResponse createUser(UserRequest userRequest);
 
@@ -34,5 +34,6 @@ public interface UserService {
 
     UserResponse findById(Long id);
 
+    UserResponse resetPassword(PasswordRequest request);
 
 }

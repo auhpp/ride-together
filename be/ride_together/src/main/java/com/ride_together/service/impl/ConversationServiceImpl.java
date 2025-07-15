@@ -31,6 +31,7 @@ import lombok.experimental.FieldDefaults;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -112,7 +113,7 @@ public class ConversationServiceImpl implements ConversationService {
     @Override
     public PageResponse<MessageResponse> getMessages(Long id, int page, int size) {
         if (id != null) {
-            Pageable pageable = PageRequest.of(page - 1, size);
+            Pageable pageable = PageRequest.of(page - 1, size, Sort.by("id").descending());
             Page<Message> messages = messageRepository.findMessagesByConversationId(id, pageable);
             return PageResponse.<MessageResponse>builder()
                     .pageSize(size)
@@ -132,14 +133,14 @@ public class ConversationServiceImpl implements ConversationService {
                 () -> new AppException(ErrorCode.USER_NOT_EXISTED)
         );
         Pageable pageable = PageRequest.of(page - 1, size);
-        Page<UserConversation> userConversations = userConversationRepository.findByUserId(user.getId(), pageable);
+        Page<Conversation> conversations = userConversationRepository.findByUserId(user.getId(), pageable);
         return PageResponse.<ConversationResponse>builder()
                 .pageSize(size)
-                .totalElements(userConversations.getTotalElements())
+                .totalElements(conversations.getTotalElements())
                 .currentPage(page)
-                .totalPage(userConversations.getTotalPages())
-                .data(userConversations.stream().map(
-                        it -> conversationConverter.toResponse(it.getConversation())
+                .totalPage(conversations.getTotalPages())
+                .data(conversations.stream().map(
+                        conversationConverter::toResponse
                 ).toList())
                 .build();
     }

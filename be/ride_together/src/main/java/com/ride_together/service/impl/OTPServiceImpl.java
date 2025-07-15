@@ -55,7 +55,7 @@ public class OTPServiceImpl implements OTPService {
         // get OTP from cache
         Integer cacheOTP = this.getOPTByKey(request.getKey());
         if (cacheOTP != null && cacheOTP.equals(request.getOtp())) {
-            this.clearOTPFromCache(request.getKey());
+//            this.clearOTPFromCache(request.getKey());
             return true;
         }
         return false;

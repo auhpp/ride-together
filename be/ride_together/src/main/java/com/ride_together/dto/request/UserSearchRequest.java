@@ -20,4 +20,6 @@ public class UserSearchRequest {
 
     String status;
 
+    Long roleId;
+
 }

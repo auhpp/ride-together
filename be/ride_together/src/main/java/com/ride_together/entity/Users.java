@@ -82,4 +82,7 @@ public class Users {
     @OneToMany(mappedBy = "user")
     private List<NotificationRecipient> notificationRecipients;
 
+    @OneToMany(mappedBy = "user")
+    private List<RouteSubscription> routeSubscriptions;
+
 }

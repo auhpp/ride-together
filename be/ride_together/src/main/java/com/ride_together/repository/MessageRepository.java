@@ -10,9 +10,9 @@ import org.springframework.stereotype.Repository;
 @Repository
 public interface MessageRepository extends JpaRepository<Message, Long> {
     @Query(
-            value = "SELECT m.* FROM message m INNER JOIN message_recipient mr ON m.id = mr.message_id " +
+            value = "SELECT DISTINCT m.* FROM message m INNER JOIN message_recipient mr ON m.id = mr.message_id " +
                     " INNER JOIN user_conversation uc ON uc.id = mr.user_conversation_id " +
-                    " WHERE uc.conversation_id = :conversationId GROUP BY m.id ORDER BY m.id asc",
+                    " WHERE uc.conversation_id = :conversationId ORDER BY m.id desc",
             nativeQuery = true
     )
     Page<Message> findMessagesByConversationId(Long conversationId, Pageable pageable);

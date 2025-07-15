@@ -11,6 +11,7 @@ import com.ride_together.dto.request.IntrospectRequest;
 import com.ride_together.dto.response.AuthenticationResponse;
 import com.ride_together.dto.response.IntrospectResponse;
 import com.ride_together.entity.Users;
+import com.ride_together.enums.Status;
 import com.ride_together.enums.TokenType;
 import com.ride_together.exception.AppException;
 import com.ride_together.exception.ErrorCode;
@@ -109,6 +110,9 @@ public class AuthenticationServiceImpl implements AuthenticationService {
         Users user = userRepository.findByEmail(email).orElseThrow(
                 () -> new AppException(ErrorCode.USER_NOT_EXISTED)
         );
+        if (user.getStatus().equals(Status.INACTIVE)) {
+            throw new AppException(ErrorCode.FORBIDDEN);
+        }
         if (Objects.equals(user.getRefreshToken(), null)) {
             throw new AppException(ErrorCode.UNAUTHENTICATED);
         }

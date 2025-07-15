@@ -13,7 +13,7 @@ import org.springframework.security.web.SecurityFilterChain;
 public class SecurityConfig {
     private final String[] PUBLIC_POST_ENDPOINTS = {
             "/auth/token", "/auth/refresh", "/users/register",
-            "/users/reset_password", "/otp/validate", "/users/otp"
+            "/users/forget_password", "/otp/validate", "/users/otp"
     };
     private final String[] PUBLIC_GET_ENDPOINTS = {
             "/ws"

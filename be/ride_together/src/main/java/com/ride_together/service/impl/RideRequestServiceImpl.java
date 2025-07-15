@@ -1,17 +1,23 @@
 package com.ride_together.service.impl;
 
 import com.ride_together.converter.RideRequestConverter;
+import com.ride_together.dto.request.NotificationRequest;
 import com.ride_together.dto.request.RideRequestDTO;
 import com.ride_together.dto.request.RideRequestSearchDTO;
+import com.ride_together.dto.request.RouteSubscriptionSearchRequest;
 import com.ride_together.dto.response.PageResponse;
 import com.ride_together.dto.response.RideRequestResponse;
 import com.ride_together.entity.RideRequest;
 import com.ride_together.entity.Users;
+import com.ride_together.enums.NotificationSubjectType;
+import com.ride_together.enums.NotificationType;
 import com.ride_together.enums.RideRequestStatus;
 import com.ride_together.exception.AppException;
 import com.ride_together.exception.ErrorCode;
 import com.ride_together.repository.RideRequestRepository;
+import com.ride_together.repository.RouteSubscriptionRepository;
 import com.ride_together.repository.UserRepository;
+import com.ride_together.service.NotificationService;
 import com.ride_together.service.RideRequestService;
 import com.ride_together.util.SecurityUtil;
 import com.ride_together.util.StringUtil;
@@ -20,6 +26,7 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.locationtech.jts.geom.*;
+import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -35,6 +42,8 @@ public class RideRequestServiceImpl implements RideRequestService {
     RideRequestConverter rideRequestConverter;
     UserRepository userRepository;
     Double DISTANCE_IN_METERS = 20000.0;
+    NotificationService notificationService;
+    RouteSubscriptionRepository routeSubscriptionRepository;
 
     @Override
     @Transactional
@@ -124,7 +133,7 @@ public class RideRequestServiceImpl implements RideRequestService {
                 rideRequest.setStartLocation(request.getStartLocation());
                 rideRequest.setEndLocation(request.getEndLocation());
 
-                GeometryFactory geometryFactory = new GeometryFactory();
+                GeometryFactory geometryFactory = new GeometryFactory(new PrecisionModel(), 4326);
                 //Create start coordinate
                 Coordinate startLocationCoordinate = new Coordinate(request.getStartLocationLongitude(),
                         request.getStartLocationLatitude());
@@ -148,6 +157,30 @@ public class RideRequestServiceImpl implements RideRequestService {
 
                 rideRequest.setStatus(RideRequestStatus.WAIT);
                 rideRequestRepository.save(rideRequest);
+                List<Long> userRouteSubscriptionIds = routeSubscriptionRepository.findAllByRoute(
+                        RouteSubscriptionSearchRequest.builder()
+                                .distance(DISTANCE_IN_METERS)
+                                .route(route)
+                                .build()
+                );
+                if (userRouteSubscriptionIds != null && !userRouteSubscriptionIds.isEmpty()) {
+
+                    try {
+                        notificationService.createNotification(
+                                NotificationRequest.builder()
+                                        .type(NotificationType.CREATE_RIDE_REQUEST)
+                                        .recipientIds(userRouteSubscriptionIds)
+                                        .subjectType(NotificationSubjectType.USER)
+                                        .targetType(NotificationSubjectType.RIDE_REQUEST)
+                                        .targetId(rideRequest.getId())
+                                        .subjectId(rideRequest.getUser().getId())
+                                        .build()
+                        );
+                    } catch (IllegalAccessException e) {
+                        throw new RuntimeException(e);
+                    }
+
+                }
                 return rideRequestConverter.toResponse(rideRequest);
             } else {
                 throw new AppException(ErrorCode.PARAMS_NOT_VALID);
@@ -173,5 +206,14 @@ public class RideRequestServiceImpl implements RideRequestService {
                         rideRequestConverter::toResponse
                 ).toList())
                 .build();
+    }
+
+    @Override
+    public void deleteRideRequest(Long id) {
+        try {
+            rideRequestRepository.deleteById(id);
+        } catch (EmptyResultDataAccessException e) {
+            throw new AppException(ErrorCode.DELETE_FAIL);
+        }
     }
 }

@@ -7,10 +7,7 @@ import com.ride_together.dto.response.PageResponse;
 import com.ride_together.dto.response.UserResponse;
 import com.ride_together.entity.Role;
 import com.ride_together.entity.Users;
-import com.ride_together.enums.EmailType;
-import com.ride_together.enums.Gender;
-import com.ride_together.enums.PredefinedRole;
-import com.ride_together.enums.Status;
+import com.ride_together.enums.*;
 import com.ride_together.exception.AppException;
 import com.ride_together.exception.ErrorCode;
 import com.ride_together.repository.RoleRepository;
@@ -81,13 +78,7 @@ public class UserServiceImpl implements UserService {
                     .status(Status.ACTIVE)
                     .build();
             userRepository.save(user);
-            return UserResponse.builder()
-                    .id(user.getId())
-                    .email(user.getEmail())
-                    .role(user.getRole().getName())
-                    .createdAt(user.getCreatedAt())
-                    .status(user.getStatus().name())
-                    .build();
+            return userConverter.toResponse(user);
         } else {
             throw new AppException(ErrorCode.OTP_INVALID);
         }
@@ -99,7 +90,7 @@ public class UserServiceImpl implements UserService {
                 criteriaBuilder.conjunction());
         if (!Objects.equals(userSearchRequest.getId(), null)
         ) {
-            BaseSpecification<Users> specId = new BaseSpecification(
+            BaseSpecification<Users> specId = new BaseSpecification<>(
                     SearchCriteria.builder()
                             .key("id")
                             .value(userSearchRequest.getId())
@@ -108,9 +99,21 @@ public class UserServiceImpl implements UserService {
             );
             spec = spec.and(specId);
         }
+        if (!Objects.equals(userSearchRequest.getRoleId(), null)
+        ) {
+            BaseSpecification<Users> specRoleId = new BaseSpecification<>(
+                    SearchCriteria.builder()
+                            .key("id")
+                            .value(userSearchRequest.getRoleId())
+                            .nameObject("role")
+                            .operation("=")
+                            .build()
+            );
+            spec = spec.and(specRoleId);
+        }
         if (StringUtil.validate(userSearchRequest.getFullName())
         ) {
-            BaseSpecification<Users> specName = new BaseSpecification(
+            BaseSpecification<Users> specName = new BaseSpecification<>(
                     SearchCriteria.builder()
                             .key("fullName")
                             .value(userSearchRequest.getFullName())
@@ -120,7 +123,7 @@ public class UserServiceImpl implements UserService {
             spec = spec.and(specName);
         }
         if (StringUtil.validate(userSearchRequest.getEmail())) {
-            BaseSpecification<Users> specEmail = new BaseSpecification(
+            BaseSpecification<Users> specEmail = new BaseSpecification<>(
                     SearchCriteria.builder()
                             .key("email")
                             .value(userSearchRequest.getEmail())
@@ -130,7 +133,7 @@ public class UserServiceImpl implements UserService {
             spec = spec.and(specEmail);
         }
         if (StringUtil.validate(userSearchRequest.getPhoneNumber())) {
-            BaseSpecification<Users> specPhoneNumber = new BaseSpecification(
+            BaseSpecification<Users> specPhoneNumber = new BaseSpecification<>(
                     SearchCriteria.builder()
                             .key("phoneNumber")
                             .value(userSearchRequest.getPhoneNumber())
@@ -140,7 +143,7 @@ public class UserServiceImpl implements UserService {
             spec = spec.and(specPhoneNumber);
         }
         if (StringUtil.validate(userSearchRequest.getStatus())) {
-            BaseSpecification<Users> specStatus = new BaseSpecification(
+            BaseSpecification<Users> specStatus = new BaseSpecification<>(
                     SearchCriteria.builder()
                             .key("status")
                             .value(userSearchRequest.getStatus())
@@ -177,28 +180,21 @@ public class UserServiceImpl implements UserService {
         Users user = userRepository.findByRefreshTokenAndEmail(refreshToken, email).orElseThrow(
                 () -> new AppException(ErrorCode.REFRESH_TOKEN_NOT_VALID)
         );
-        return UserResponse.builder()
-                .id(user.getId())
-                .email(user.getEmail())
-                .build();
+        return userConverter.toResponse(user);
     }
 
     @Override
     @Transactional
-    public UserResponse changeUserRole(Long id) {
+    public UserResponse changeUserRole(Long id, Long userId) {
         Role role = roleRepository.findById(id).orElseThrow(
                 () -> new AppException(ErrorCode.ROLE_NOT_EXISTED)
         );
-        String email = SecurityUtil.getCurrentUserLogin();
-        Users user = userRepository.findByEmail(email).orElseThrow(
+        Users user = userRepository.findById(userId).orElseThrow(
                 () -> new AppException(ErrorCode.USER_NOT_EXISTED)
         );
         user.setRole(role);
         userRepository.save(user);
-        return UserResponse.builder()
-                .id(user.getId())
-                .email(user.getEmail())
-                .build();
+        return userConverter.toResponse(user);
     }
 
     @Override
@@ -226,19 +222,28 @@ public class UserServiceImpl implements UserService {
 
     @Override
     @Transactional
-    public UserResponse forgetPassword(PasswordRequest request) {
-        Users user = userRepository.findByEmail(request.getEmail()).orElseThrow(
-                () -> new AppException(ErrorCode.USER_NOT_EXISTED)
-        );
-        user.setPassword(passwordEncoder.encode(request.getNewPassword()));
-        userRepository.save(user);
-        return UserResponse.builder()
-                .id(user.getId())
-                .email(user.getEmail())
-                .role(user.getRole().getName())
-                .createdAt(user.getCreatedAt())
-                .status(user.getStatus().name())
-                .build();
+    public UserResponse forgetPassword(PasswordRequest request)
+            throws ExecutionException {
+        if (StringUtil.validate(request.getOtpValidateRequest().getKey()) && request.getOtpValidateRequest().getOtp() != null
+                && StringUtil.validate(request.getNewPassword())) {
+            boolean valid = otpService.validateOTP(OTPValidateRequest.builder()
+                    .otp(request.getOtpValidateRequest().getOtp())
+                    .key(OTPType.FORGET_PASSWORD.name() + "_" + request.getOtpValidateRequest().getKey())
+                    .build());
+            if (!valid) {
+                throw new AppException(ErrorCode.OTP_INVALID);
+            } else {
+                otpService.clearOTPFromCache(OTPType.FORGET_PASSWORD.name() + "_" + request.getOtpValidateRequest().getKey());
+            }
+            Users user = userRepository.findByEmail(request.getOtpValidateRequest().getKey()).orElseThrow(
+                    () -> new AppException(ErrorCode.USER_NOT_EXISTED)
+            );
+            user.setPassword(passwordEncoder.encode(request.getNewPassword()));
+            userRepository.save(user);
+            return userConverter.toResponse(user);
+        } else {
+            throw new AppException(ErrorCode.PARAMS_NOT_VALID);
+        }
     }
 
     @Override
@@ -319,6 +324,28 @@ public class UserServiceImpl implements UserService {
             );
             return userConverter.toResponse(user);
         } else throw new AppException(ErrorCode.PARAMS_NOT_VALID);
+    }
+
+    @Override
+    @Transactional
+    public UserResponse resetPassword(PasswordRequest request) {
+        if (StringUtil.validate(request.getOldPassword())) {
+            String email = SecurityUtil.getCurrentUserLogin();
+            Users user = userRepository.findByEmail(email).orElseThrow(
+                    () -> new AppException(ErrorCode.USER_NOT_EXISTED)
+            );
+            boolean valid = passwordEncoder.matches(request.getOldPassword(), user.getPassword());
+            if (!valid) throw new AppException(ErrorCode.WRONG_PASSWORD);
+            if (StringUtil.validate(request.getNewPassword())) {
+                if (request.getOldPassword().equals(request.getNewPassword())) {
+                    throw new AppException(ErrorCode.WRONG_PASSWORD);
+                }
+                user.setPassword(passwordEncoder.encode(request.getNewPassword()));
+                userRepository.save(user);
+            }
+            return userConverter.toResponse(user);
+        }
+        throw new AppException(ErrorCode.PARAMS_NOT_VALID);
     }
 
 }

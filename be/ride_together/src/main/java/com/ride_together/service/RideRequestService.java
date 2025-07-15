@@ -9,4 +9,6 @@ public interface RideRequestService {
     RideRequestResponse createRideRequest(RideRequestDTO request) throws IllegalAccessException;
 
     PageResponse<RideRequestResponse> getRideRequests(RideRequestSearchDTO request, int page, int size);
+
+    void deleteRideRequest(Long id);
 }

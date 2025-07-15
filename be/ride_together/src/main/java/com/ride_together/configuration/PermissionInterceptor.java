@@ -16,7 +16,7 @@ import java.util.Objects;
 
 public class PermissionInterceptor implements HandlerInterceptor {
     private final String[] PRIVATE_POST_ENDPOINTS = {
-            "/users/role/{id}"
+            "/users/{userId}/role/{id}", "/role"
     };
     private final String[] PRIVATE_GET_ENDPOINTS = {
             "/users"

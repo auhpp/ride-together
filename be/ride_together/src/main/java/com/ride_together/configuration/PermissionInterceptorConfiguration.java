@@ -16,7 +16,7 @@ public class PermissionInterceptorConfiguration implements WebMvcConfigurer {
     public void addInterceptors(InterceptorRegistry registry) {
         String[] whiteList = {
                 "/auth/**", "/users/register",
-                "/users/otp", "/users/reset_password", "/otp/validate"
+                "/users/otp", "/users/forget_password", "/otp/validate"
         };
         registry.addInterceptor(getPermissionInterceptor())
                 .excludePathPatterns(whiteList);

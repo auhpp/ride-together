@@ -34,7 +34,7 @@ public class UserResponse {
 
     Integer drivingExperience;
 
-    String role;
+    RoleResponse role;
 
     ZonedDateTime createdAt;
 

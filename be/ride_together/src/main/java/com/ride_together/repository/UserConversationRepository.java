@@ -1,5 +1,6 @@
 package com.ride_together.repository;
 
+import com.ride_together.entity.Conversation;
 import com.ride_together.entity.UserConversation;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -27,12 +28,20 @@ public interface UserConversationRepository extends JpaRepository<UserConversati
     )
     Optional<List<UserConversation>> existedConversation(List<Long> userIds, Long size, String type);
 
-    //    @Query(
-//            value = "SELECT uc.* FROM user_conversation uc" +
-//                    " INNER JOIN message m ON m.user_id = uc.user_id " +
-//                    " LEFT JOIN message_recipient mr ON mr.user_conversation_id = uc.id " +
-//                    " WHERE uc.user_id = :userId GROUP BY uc.conversation_id, uc.id",
-//            nativeQuery = true
-//    )
-    Page<UserConversation> findByUserId(Long userId, Pageable pageable);
+    @Query(value = """
+            SELECT c.*
+            FROM conversation c
+            LEFT JOIN (
+                SELECT c.id, MAX(m.id) as latest_message_id
+                FROM message_recipient mr
+                JOIN message m ON m.id = mr.message_id 
+                INNER JOIN user_conversation uc on uc.id = mr.user_conversation_id 
+                INNER JOIN conversation c on c.id = uc.conversation_id                               
+                GROUP BY c.id
+            ) latest ON latest.id = c.id
+            INNER JOIN user_conversation uc on uc.conversation_id = c.id 
+            WHERE uc.user_id = :userId
+            ORDER BY latest.latest_message_id DESC NULLS LAST
+            """, nativeQuery = true)
+    Page<Conversation> findByUserId(Long userId, Pageable pageable);
 }

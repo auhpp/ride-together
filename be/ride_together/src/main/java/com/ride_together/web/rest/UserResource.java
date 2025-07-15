@@ -55,14 +55,15 @@ public class UserResource {
         return ResponseEntity.status(HttpStatus.OK).body(userResponses);
     }
 
-    @PostMapping("/role/{id}")
-    public ResponseEntity<UserResponse> changeUserRole(@PathVariable("id") Long id) {
-        UserResponse response = userService.changeUserRole(id);
+    @PostMapping("/{userId}/role/{id}")
+    public ResponseEntity<UserResponse> changeUserRole(@PathVariable("userId") Long userId, @PathVariable("id") Long id) {
+        UserResponse response = userService.changeUserRole(id, userId);
         return ResponseEntity.status(HttpStatus.OK).body(response);
     }
 
-    @PostMapping("/reset_password")
-    public ResponseEntity<UserResponse> resetPassword(@Valid @RequestBody PasswordRequest request) {
+    @PostMapping("/forget_password")
+    public ResponseEntity<UserResponse> forgetPassword(@RequestBody PasswordRequest request)
+            throws ExecutionException {
         UserResponse res = userService.forgetPassword(request);
         return ResponseEntity.status(HttpStatus.OK).body(res);
     }
@@ -86,5 +87,11 @@ public class UserResource {
     public ResponseEntity<UserResponse> findById(@PathVariable("id") Long id) {
         UserResponse response = userService.findById(id);
         return ResponseEntity.status(HttpStatus.OK).body(response);
+    }
+
+    @PostMapping("/reset_password")
+    public ResponseEntity<UserResponse> resetPassword(@RequestBody PasswordRequest request) {
+        UserResponse res = userService.resetPassword(request);
+        return ResponseEntity.status(HttpStatus.OK).body(res);
     }
 }
