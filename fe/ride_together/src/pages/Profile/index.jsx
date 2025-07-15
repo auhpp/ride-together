@@ -15,6 +15,7 @@ import ProfileTabRidePost from "../../component/ProfileTabRidePost";
 import ProfileTabVehicle from "../../component/ProfileTabVehicle";
 import { AuthContext } from "../../context/AuthContext";
 import { findUserById } from "../../services/userService";
+import ProfileTabRouteSubscription from "../../component/ProfileTabRouteSubscription";
 const cn = classNames.bind(style);
 
 export default function Profile() {
@@ -103,6 +104,7 @@ export default function Profile() {
                                                 }
                                                 <Tab label="Bài đăng" value={2} />
                                                 <Tab label="Đánh giá" value={3} />
+                                                <Tab label="Tuyến đăng ký" value={4} />
                                             </Tabs>
                                         </Box>
 
@@ -133,6 +135,9 @@ export default function Profile() {
                                             <ProfileTabReview
                                                 userId={id}
                                             />
+                                        </CustomTabPanel>
+                                        <CustomTabPanel value={value} index={4}>
+                                            <ProfileTabRouteSubscription />
                                         </CustomTabPanel>
                                     </Box>
                                 </Grid>

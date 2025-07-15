@@ -25,7 +25,10 @@ import RideRequestDetail from "../pages/RideRequestDetail"
 import SearchRideRequest from "../pages/SearchRideRequest"
 import SearchRideRequestAdmin from "../pages/admin/SearchRideRequestAdmin"
 import RideRequestDetailAdmin from "../pages/admin/RideRequestDetailAdmin"
-
+import CreateRouteSubscription from "../pages/CreateRouteSubscription"
+import ResetPassword from "../pages/ResetPassword"
+import ProfileAdmin from "../pages/admin/ProfileAdmin"
+import ResetPasswordAdmin from "../pages/admin/ResetPasswordAdmin"
 
 export const publicRoutes = [
     { path: routes.login, page: Login, layout: null },
@@ -45,20 +48,21 @@ export const privateRoutes = [
     { path: routes.bookingDetail, page: BookingDetail, layout: DefaultLayout },
     { path: routes.chat, page: Chat, layout: DefaultLayout },
     { path: routes.notification, page: Notification, layout: DefaultLayout },
-    { path: routes.homeAdmin, page: SearchUser, layout: DefaultAdminLayout },
-    { path: routes.userDetail, page: UserDetail, layout: DefaultAdminLayout },
-    { path: routes.searchRidePost, page: SearchRidePost, layout: DefaultAdminLayout },
-    { path: routes.ridePostDetailAdmin, page: RidePostDetailAdmin, layout: DefaultAdminLayout },
     { path: routes.createRideRequest, page: CreateRideRequest, layout: DefaultLayout },
     { path: routes.rideRequestList, page: RideRequestList, layout: DefaultLayout },
     { path: routes.rideRequestDetail, page: RideRequestDetail, layout: DefaultLayout },
     { path: routes.searchRideRequest, page: SearchRideRequest, layout: DefaultLayout },
-    { path: routes.searchRideRequestAdmin, page: SearchRideRequestAdmin, layout: DefaultAdminLayout },
-    { path: routes.rideRequestDetailAdmin, page: RideRequestDetailAdmin, layout: DefaultAdminLayout },
-
+    { path: routes.createRouteSubscription, page: CreateRouteSubscription, layout: DefaultLayout },
+    { path: routes.password, page: ResetPassword, layout: DefaultLayout },
 ]
 
 export const adminRoutes = [
-
-
+    { path: routes.homeAdmin, page: SearchUser, layout: DefaultAdminLayout },
+    { path: routes.userDetail, page: UserDetail, layout: DefaultAdminLayout },
+    { path: routes.searchRidePost, page: SearchRidePost, layout: DefaultAdminLayout },
+    { path: routes.ridePostDetailAdmin, page: RidePostDetailAdmin, layout: DefaultAdminLayout },
+    { path: routes.searchRideRequestAdmin, page: SearchRideRequestAdmin, layout: DefaultAdminLayout },
+    { path: routes.rideRequestDetailAdmin, page: RideRequestDetailAdmin, layout: DefaultAdminLayout },
+    { path: routes.profileAdmin, page: ProfileAdmin, layout: DefaultAdminLayout },
+    { path: routes.resetPasswordAdmin, page: ResetPasswordAdmin, layout: DefaultAdminLayout },
 ]

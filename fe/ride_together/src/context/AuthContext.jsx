@@ -1,4 +1,4 @@
-import React, { createContext, useState, useEffect, useRef } from 'react';
+import { createContext, useState, useEffect } from 'react';
 import { authenticate, logout } from '../services/authenticationService';
 import { useNavigate } from 'react-router-dom';
 import { routes } from '../config/routes';
@@ -10,6 +10,7 @@ export const AuthProvider = ({ children }) => {
     const [token, setToken] = useState(localStorage.getItem("access_token") || "");
     const navigate = useNavigate();
     const [user, setUser] = useState(null);
+    const [isLoading, setIsLoading] = useState(true);
 
     //Handling login
     const loginAction = async (email, password) => {
@@ -19,6 +20,12 @@ export const AuthProvider = ({ children }) => {
                 localStorage.setItem('access_token', data.result.accessToken);
                 setToken(data.result.accessToken);
                 return true;
+            }
+            else if (data.code == 1005) {
+                alert("Tài khoản đã bị khóa!")
+            }
+            else {
+                return false;
             }
         } catch (error) {
             console.log(error)
@@ -41,6 +48,7 @@ export const AuthProvider = ({ children }) => {
     useEffect(() => {
         if (!token) {
             setUser(null);
+            setIsLoading(false);
             return;
         }
 
@@ -55,12 +63,15 @@ export const AuthProvider = ({ children }) => {
                 }
             } catch (error) {
                 console.error("Error fetching user info:", error);
+            } finally {
+                setIsLoading(false);
             }
         })();
     }, [token]);
 
+
     return (
-        <AuthContext.Provider value={{ logoutAction, loginAction, user, token }}>
+        <AuthContext.Provider value={{ logoutAction, loginAction, user, token, isLoading }}>
             {children}
         </AuthContext.Provider>
     );

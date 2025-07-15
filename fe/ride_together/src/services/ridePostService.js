@@ -13,11 +13,21 @@ export async function createRidePost({ id, departureDate, departureTime, seat,
             status, routes
         }, {
             headers: { 'Content-Type': 'application/json' },
-            requiresAuth: true
+            requiresAuth: true,
+            validateStatus: () => true,
         });
+
         return response.data;
     } catch (err) {
-        throw err;
+        if (err.response && err.response.data) {
+            return err.response.data;
+        }
+
+        return {
+            code: 500,
+            message: 'Network error',
+            error: err.message,
+        };
     }
 }
 
@@ -43,11 +53,21 @@ export async function findRidePost({ id, startLocationLongitude, startLocationLa
                 userEmail, userPhoneNumber, fullName
             },
             headers: { 'Content-Type': 'application/json' },
-            requiresAuth: true
+            requiresAuth: true,
+            validateStatus: () => true,
         });
+
         return response.data;
     } catch (err) {
-        throw err;
+        if (err.response && err.response.data) {
+            return err.response.data;
+        }
+
+        return {
+            code: 500,
+            message: 'Network error',
+            error: err.message,
+        };
     }
 }
 
@@ -59,10 +79,19 @@ export async function deleteRidePost({
         const response = await API.delete("/ride_post/" + id, {
             requiresAuth: true,
             headers: { 'Content-Type': 'application/json' },
+            validateStatus: () => true,
         });
 
         return response.data;
     } catch (err) {
-        throw err;
+        if (err.response && err.response.data) {
+            return err.response.data;
+        }
+
+        return {
+            code: 500,
+            message: 'Network error',
+            error: err.message,
+        };
     }
 }

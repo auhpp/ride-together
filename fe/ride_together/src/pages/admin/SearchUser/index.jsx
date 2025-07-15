@@ -15,7 +15,9 @@ import {
     Paper,
     Chip,
     Pagination,
-    Typography
+    Typography,
+    FormControl,
+    InputLabel
 } from "@mui/material";
 import { isEmail, isPhoneNumber } from "../../../utils/validate";
 // import { searchCustomer } from "../../../services/customerService";
@@ -23,6 +25,7 @@ import { routes } from "../../../config/routes";
 import { getUsers } from '../../../services/userService';
 import { UserStatus } from "../../../utils/enums";
 import Avatar from '../../../component/Avatar';
+import { getRoles } from '../../../services/roleService';
 
 export default function SearchUser() {
     const navigate = useNavigate();
@@ -31,6 +34,9 @@ export default function SearchUser() {
     const searchParams = new URLSearchParams(location.search);
     const query = searchParams.get("query") ?? "";
     const status = searchParams.get("status") ?? "";
+    const role = searchParams.get("role") ?? "";
+
+    const [roles, setRoles] = useState([]);
 
     const [results, setResults] = useState([]);
     const [totalPage, setTotalPage] = useState(1);
@@ -53,6 +59,7 @@ export default function SearchUser() {
             fullName: request.fullName,
             email: request.email,
             phoneNumber: request.phoneNumber,
+            roleId: role,
             status: status, page: currentPage, size: pageSize
         })
 
@@ -66,11 +73,28 @@ export default function SearchUser() {
 
     useEffect(() => {
         handleGetUsers()
-    }, [query, status, currentPage]);
+    }, [query, status, currentPage, role]);
 
     const handleChangePagination = (e, page) => {
         setCurrentPage(page);
     };
+
+    const handleGetRoles = async () => {
+        try {
+            const data = await getRoles();
+            if (data.code == 200) {
+                setRoles(data.result)
+            }
+        } catch (error) {
+
+        }
+    }
+
+    useEffect(
+        () => {
+            handleGetRoles()
+        }, []
+    )
 
     return (
         <Box sx={{ padding: 2, backgroundColor: 'white', mt: 2, boxShadow: 1 }}>
@@ -84,7 +108,8 @@ export default function SearchUser() {
                             navigate(
                                 `?${new URLSearchParams({
                                     query: e.target.value,
-                                    status: status
+                                    status: status,
+                                    role: role
                                 })}`
                             );
                         }}
@@ -99,7 +124,8 @@ export default function SearchUser() {
                             navigate(
                                 `?${new URLSearchParams({
                                     query: query,
-                                    status: e.target.value
+                                    status: e.target.value,
+                                    role: role
                                 })}`
                             );
                         }}
@@ -108,6 +134,32 @@ export default function SearchUser() {
                         <MenuItem value="ACTIVE">Đang hoạt động</MenuItem>
                         <MenuItem value="INACTIVE">Ngừng hoạt động</MenuItem>
                     </Select>
+                </Grid>
+                <Grid item xs={12} md={6}>
+                    <Select
+                        value={role}
+                        displayEmpty
+                        onChange={(e) => {
+                            navigate(
+                                `?${new URLSearchParams({
+                                    query: query,
+                                    status: status,
+                                    role: e.target.value
+                                })}`
+                            );
+                        }}
+                    >
+                        <MenuItem value={""}>--Role--</MenuItem>
+
+                        {
+                            roles && roles.map(
+                                it => (
+                                    <MenuItem value={it.id}>{it.name}</MenuItem>
+                                )
+                            )
+                        }
+                    </Select>
+
                 </Grid>
             </Grid>
 
@@ -120,6 +172,7 @@ export default function SearchUser() {
                             <TableCell><b>Tên</b></TableCell>
                             <TableCell><b>SĐT</b></TableCell>
                             <TableCell><b>Email</b></TableCell>
+                            <TableCell><b>Role</b></TableCell>
                             <TableCell><b>Trạng thái</b></TableCell>
                         </TableRow>
                     </TableHead>
@@ -136,6 +189,7 @@ export default function SearchUser() {
                                 <TableCell>{item.fullName}</TableCell>
                                 <TableCell>{item.phoneNumber}</TableCell>
                                 <TableCell>{item.email}</TableCell>
+                                <TableCell>{item.role.name}</TableCell>
                                 <TableCell>
                                     <Chip
                                         variant="outlined"

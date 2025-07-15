@@ -11,6 +11,12 @@
   border-bottom: 1px solid var(--white-bg);
 }
 
-.introduce{
-    padding: 10px 0;
+.introduce {
+  padding: 10px 0;
+}
+
+.content-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }

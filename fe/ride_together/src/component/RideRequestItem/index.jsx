@@ -1,5 +1,4 @@
 import Card from '@mui/material/Card';
-import CardActions from '@mui/material/CardActions';
 import CardContent from '@mui/material/CardContent';
 import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
@@ -61,6 +60,8 @@ export default function RideRequestItem({
         if (rideRequest)
             navigate(routes.profile.replace(":id", rideRequest.user.id))
     }
+
+    
     return (
         <>
             {
@@ -173,9 +174,6 @@ export default function RideRequestItem({
                             </Grid>
                         }
                     </CardContent>
-                    <CardActions>
-
-                    </CardActions>
                 </Card>
             }
         </>

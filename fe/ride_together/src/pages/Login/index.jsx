@@ -19,19 +19,24 @@ export default function Login() {
     const navigate = useNavigate()
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState(false)
-    const { loginAction, token } = useContext(AuthContext);
+    const { loginAction, token, user, isLoading } = useContext(AuthContext);
     //handle authentication
     async function handleSubmit() {
         const ok = await loginAction(email, password);
-        if (!ok) {
+        if (ok == false) {
             setError(true);
             refreshFormLogin();
             return;
         }
     }
     useEffect(() => {
-        if (token) navigate(routes.searchTrip, { replace: true });
-    }, [token, navigate]);
+        if (token && user && !isLoading) {
+            user.role.name !== "ADMIN" ?
+                navigate(routes.searchTrip, { replace: true })
+                :
+                navigate(routes.homeAdmin, { replace: true })
+        };
+    }, [token, user, isLoading]);
 
     //Refresh login form
     const refreshFormLogin = () => {

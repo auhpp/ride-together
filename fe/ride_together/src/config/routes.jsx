@@ -23,4 +23,8 @@ export const routes = {
     searchRideRequest: "/ride_request/search",
     searchRideRequestAdmin: "/admin/ride_request",
     rideRequestDetailAdmin: "/admin/ride_request/:id",
+    createRouteSubscription: "/route_subscription",
+    password: "/password",
+    profileAdmin: "/admin/profile/:id",
+    resetPasswordAdmin: "/admin/password"
 };

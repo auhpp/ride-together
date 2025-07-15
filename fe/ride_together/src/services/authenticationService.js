@@ -3,13 +3,14 @@ export async function authenticate({ username, password }) {
   try {
     const response = await API.post("/auth/token", { username, password }, {
       headers: { 'Content-Type': 'application/json' },
-      requiresAuth: false
+      requiresAuth: false,
+      validateStatus: () => true,
     });
 
-    return response.data; 
+    return response.data;
   } catch (err) {
     if (err.response && err.response.data) {
-      return err.response.data; 
+      return err.response.data;
     }
 
     return {
@@ -25,11 +26,20 @@ export async function logout() {
   try {
     const response = await API.post("/auth/logout", {
       headers: { 'Content-Type': 'application/json' },
-      requiresAuth: true
+      requiresAuth: true,
+      validateStatus: () => true,
     });
 
     return response.data;
   } catch (err) {
-    throw err;
+    if (err.response && err.response.data) {
+      return err.response.data;
+    }
+
+    return {
+      code: 500,
+      message: 'Network error',
+      error: err.message,
+    };
   }
 }

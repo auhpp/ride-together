@@ -1,0 +1,60 @@
+.vehicle-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #fff;
+  border: 1px solid var(--grey-border);
+  padding: 16px 20px;
+  border-radius: 10px;
+  margin-bottom: 16px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  transition: box-shadow 0.2s ease;
+  gap: 20px;
+}
+
+.vehicle-container:hover {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.vehicle-info {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.icon {
+  font-size: 32px;
+  margin-right: 16px;
+  color: var(--primary-color);
+  flex-shrink: 0;
+}
+
+.vehicle-details {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 15px;
+  color: #333;
+  overflow: hidden;
+  word-break: break-word;
+}
+
+.vehicle-actions {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  margin-left: 16px;
+}
+
+.vehicle-actions svg {
+  cursor: pointer;
+  color: #555;
+  transition: color 0.2s ease;
+  font-size: 20px;
+}
+
+.vehicle-actions svg:hover {
+  color: var(--primary-color);
+}

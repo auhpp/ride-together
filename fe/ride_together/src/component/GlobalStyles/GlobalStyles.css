@@ -1,71 +1,71 @@
-@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap");
 
 :root {
-    --light-green: #009B49;
-    --black-title: #333333;
-    --grey-text: #757575;
-    --red-sale: #C92127;
-    --grey-bg: #F0F0F0;
-    --font: "Roboto", sans-serif;
-    --white-bg: #ffffff;
-    --grey-light: #CDCFD0;
-    --white-bg: #F0F0F0;
-    --red-price: #FF4C58;
-    --yellow-star: #FFC70D;
-    --grey-text-2: #666;
-    --yellow-dark: #F6A500;
-    --dark-green: #008000;
-    --grey-border: #C5C5C5;
-    --dark-blue: #00008A;
-    --light-blue: #08f;
+  --light-green: #009b49;
+  --black-title: #333333;
+  --grey-text: #757575;
+  --red-sale: #c92127;
+  --grey-bg: #f0f0f0;
+  --font: "Roboto", sans-serif;
+  --white-bg: #ffffff;
+  --grey-light: #cdcfd0;
+  --white-bg: #f0f0f0;
+  --red-price: #ff4c58;
+  --yellow-star: #ffc70d;
+  --grey-text-2: #666;
+  --yellow-dark: #f6a500;
+  --dark-green: #008000;
+  --grey-border: #c5c5c5;
+  --dark-blue: #00008a;
+  --light-blue: #08f;
 }
 
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
 body {
-    font-family: var(--font);
-    font-size: 16px;
-    line-height: 1.6;
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.6;
 }
 
 html {
-    font-size: 16px;
+  font-size: 16px;
 }
 
 a {
-    text-decoration: none;
-    color: var(--black-title);
+  text-decoration: none;
+  color: var(--black-title);
 }
 
 a:hover {
-    text-decoration: none;
+  text-decoration: none;
 }
 
 span {
-    display: inline-block;
+  display: inline-block;
 }
 
 ul {
-    list-style-type: none;
-    margin: 0;
-    padding: 0;
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
 }
 
 img {
-    width: 100%;
-    display: block;
+  width: 100%;
+  display: block;
 }
 
 a {
-    display: inline-block;
+  display: inline-block;
 }
 
 i {
-    display: inline-block;
+  display: inline-block;
 }
 
 h1,
@@ -75,19 +75,23 @@ h4,
 h5,
 h6,
 ol {
-    margin: 0;
+  margin: 0;
 }
 
 p {
-    margin: 0;
+  margin: 0;
 }
 
-.back-previous-page{
-    cursor: pointer;
+.back-previous-page {
+  cursor: pointer;
 }
 
 .pagination {
-    display: flex;
-    justify-content: center;
-    margin-top: 10px;
+  display: flex;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+.pointer {
+  cursor: pointer;
 }

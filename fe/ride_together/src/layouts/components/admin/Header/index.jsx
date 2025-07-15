@@ -91,7 +91,7 @@ export default function Header() {
                         }}
                     >
                         <MenuItem onClick={() => {
-                            navigate(routes.profile.replace(":id", user.id));
+                            navigate(routes.profileAdmin.replace(":id", user.id));
                             handleMenuClose();
                         }}>
                             <PersonIcon fontSize="small" sx={{ mr: 1 }} />

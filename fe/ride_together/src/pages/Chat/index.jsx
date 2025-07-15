@@ -35,12 +35,10 @@ export default function Chat() {
                     </div>
                     <ChatUserRecipientList
                         setUserReceive={setUserRecieve}
-                    // setIsUpdate={setIsUpdate}
-                    // isUpdate={isUpdate}
                     />
                 </Grid>
 
-                <Grid size={9} container className={cn("content-right")}>
+                <Grid item size={9} alignItems={"stretch"} container className={cn("content-right")}>
                     <ChatContent
                         userEmails={userEmails}
                         setUserReceive={setUserRecieve}

@@ -1,6 +1,5 @@
 import classNames from "classnames/bind";
 import style from "./Vehicle.module.css";
-import { Grid } from "@mui/material";
 import TwoWheelerIcon from '@mui/icons-material/TwoWheeler';
 import BorderColorIcon from '@mui/icons-material/BorderColor';
 import VehicleForm from "../VehicleForm";
@@ -39,32 +38,36 @@ export default function Vehicle({
 
     return (
         <>
-            <Grid container size={9}>
-                <Grid
-                    container
-                    justifyContent={"center"}
-                    size={2}
-                    alignItems={"center"}
-                    className={cn("icon")}
-                >
-                    {
-                        vehicle?.type == "CAR" ? <DirectionsCarIcon /> :
-                            <TwoWheelerIcon />
-                    }
-                </Grid>
-                <Grid size={9}>
-                    <div>{vehicle?.brand + " " + vehicle?.model}  ({vehicle?.manufactureYear})</div>
-                    <div>{vehicle?.color}, {vehicle?.seat} chỗ</div>
-                </Grid>
-            </Grid>
-            {
-                isEdit && (
-                    <Grid container alignItems={"center"} spacing={2}>
-                        <BorderColorIcon onClick={() => setVehicleOpen(true)} style={{ "cursor": "pointer" }} />
-                        <DeleteIcon onClick={() => setShowModalDelete(true)} />
-                    </Grid>
-                )
-            }
+            <div className={cn("vehicle-container")}>
+                <div className={cn("vehicle-info")}>
+                    <div className={cn("icon")}>
+                        {vehicle?.type === "CAR" ? (
+                            <DirectionsCarIcon fontSize="large" />
+                        ) : (
+                            <TwoWheelerIcon fontSize="large" />
+                        )}
+                    </div>
+                    <div className={cn("vehicle-details")}>
+                        <div><strong>{vehicle?.brand} {vehicle?.model}</strong> ({vehicle?.manufactureYear})</div>
+                        <div>{vehicle?.color}, {vehicle?.seat} chỗ</div>
+                    </div>
+                </div>
+
+                {isEdit && (
+                    <div className={cn("vehicle-actions")}>
+                        <BorderColorIcon
+                            onClick={() => setVehicleOpen(true)}
+                            titleAccess="Chỉnh sửa"
+                        />
+                        <DeleteIcon
+                            onClick={() => setShowModalDelete(true)}
+                            titleAccess="Xóa phương tiện"
+                        />
+                    </div>
+                )}
+            </div>
+
+
             <VehicleForm
                 open={vehicleOpen}
                 setOpen={setVehicleOpen}

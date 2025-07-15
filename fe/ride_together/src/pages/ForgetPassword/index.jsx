@@ -14,7 +14,7 @@ import NumberInput from "../../component/NumberInput";
 import PasswordInput from "../../component/PasswordInput";
 import { Alert, CircularProgress, Container, Grid } from "@mui/material";
 import OTPForm from "../../component/OTPForm";
-import { resetPassword, sendOTPByEmail } from "../../services/userService";
+import { forgetPassword, resetPassword, sendOTPByEmail } from "../../services/userService";
 import { validateOTP } from "../../services/OTPService";
 import { routes } from "./../../config/routes";
 const cn = classNames.bind(style);
@@ -35,6 +35,7 @@ export default function ForgetPassword() {
     const [loading, setLoading] = useState(false);
     const [otpError, setOtpError] = useState(false)
     const [emailShowError, setEmailShowError] = useState(false);
+    const [otp, setOtp] = useState();
 
     //Check if password matches 
     const checkPasswordMatch = () => {
@@ -95,6 +96,7 @@ export default function ForgetPassword() {
                         otp: false,
                         inputPassword: true
                     }))
+                    setOtp(otp)
                 }
                 else {
                     setOtpError(true)
@@ -120,7 +122,10 @@ export default function ForgetPassword() {
         if (ok) {
             try {
                 setLoading(true)
-                const data = await resetPassword({ email: email, newPassword: confirmPassword })
+                const data = await forgetPassword({
+                    key: email, newPassword: confirmPassword,
+                    otp: otp
+                })
                 console.log(data.result)
                 if (data.code == 200) {
                     navigate(routes.login)
@@ -129,7 +134,7 @@ export default function ForgetPassword() {
             catch (error) {
                 console.error("Error fetching data:", error);
             }
-        
+
         }
     }
     return (

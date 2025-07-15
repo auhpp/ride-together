@@ -1,6 +1,5 @@
 import style from "./Driver.module.css";
 import classNames from "classnames/bind";
-import * as React from 'react';
 import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
@@ -11,7 +10,7 @@ import { Stack } from "@mui/material";
 import DriveEtaIcon from '@mui/icons-material/DriveEta';
 import PeopleAltIcon from '@mui/icons-material/PeopleAlt';
 import { routes } from "../../config/routes";
-
+import MinorCrashIcon from '@mui/icons-material/MinorCrash';
 const cn = classNames.bind(style);
 
 const cards = [
@@ -29,10 +28,16 @@ const cards = [
         description: 'Tìm hành khách đi chung',
         route: routes.searchRideRequest
     },
+    {
+        id: 3,
+        icon: <MinorCrashIcon sx={{ fontSize: 32, color: "primary.main" }} />,
+        title: 'Đăng ký tuyến',
+        description: 'Đăng ký để nhận thông báo khi có khách tìm chuyến',
+        route: routes.createRouteSubscription
+    },
 ];
 
 export default function Driver() {
-    const [selectedCard, setSelectedCard] = React.useState(0);
     const navigate = useNavigate();
 
     return (
@@ -60,10 +65,8 @@ export default function Driver() {
                 >
                     <CardActionArea
                         onClick={() => {
-                            setSelectedCard(index);
                             navigate(card.route);
                         }}
-                        data-active={selectedCard === index ? '' : undefined}
                         sx={{
                             paddingY: 1.5,
                             '&[data-active]': {
@@ -71,7 +74,7 @@ export default function Driver() {
                                 '&:hover': {
                                     backgroundColor: 'action.hover'
                                 },
-                            }
+                            }, height: "100%"
                         }}
                     >
                         <CardContent sx={{ paddingX: 2 }}>

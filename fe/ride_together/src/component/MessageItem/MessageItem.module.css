@@ -1,15 +1,31 @@
 .message,
 .message-send {
   font-size: 15px;
-  padding: 7px 12px;
-  background-color: var(--grey-bg);
-  border-radius: 16px;
+  background-color: #f2f2f2;
   width: fit-content;
+  border-radius: 12px;
+  padding: 8px 16px;
+  box-shadow: rgba(0, 0, 0, 0.05) 0px 0px 0px 1px;
 }
 
 .message-send {
-  background-color: var(--light-blue);
-  color: white;
+  background: #0084ff;
+  color: #fff;
+  border-radius: 12px;
+  padding: 8px 16px;
+  max-width: 100%;
+  box-shadow: rgba(0, 0, 0, 0.05) 0px 0px 0px 1px;
+}
+
+.message .time {
+  font-size: 12px;
+}
+.message-send .time {
+  color: #e3f2fd; 
+  font-size: 12px;
+  font-weight: 400;
+  margin-top: 4px;
+  display: block;
 }
 
 .reply-icon {
@@ -24,9 +40,9 @@
 }
 
 .reply-message {
-  background-color: var(--grey-bg);
-  border-radius: 8px;
-  padding: 6px 6px 0 6px;
+  background-color: #bfd7ed;
+  border-radius: 10px;
+  padding: 8px 16px;
   display: flex;
   font-size: 14px;
   justify-content: space-between;
@@ -61,4 +77,22 @@
 .time {
   font-size: 14px;
   color: var(--grey-text);
+}
+.message-item.highlight {
+  animation: highlight-fade 1.5s;
+  background: #fffbe6 !important;
+  box-shadow: 0 0 0 2px #ffe066;
+  border-radius: 10px;
+}
+
+@keyframes highlight-fade {
+  0% {
+    background: #fffbe6;
+  }
+  80% {
+    background: #fffbe6;
+  }
+  100% {
+    background: transparent;
+  }
 }

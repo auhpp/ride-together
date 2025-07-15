@@ -14,7 +14,7 @@ import useStompClient from "../../hooks/useStompClient";
 const cn = classNames.bind(style);
 
 export default function MessageRecipient({
-    conversation
+    conversation, setIsUpdate, refetchConversation
 }) {
     const [avatarSrc, setAvatarSrc] = useState("")
     const navigate = useNavigate()
@@ -51,6 +51,7 @@ export default function MessageRecipient({
         })();
     }, [conversation, user]
     )
+    
     // Subscribe seen message
     useEffect(() => {
         if (client && connected) {
@@ -65,6 +66,7 @@ export default function MessageRecipient({
 
         }
     }, [connected]);
+
     //Handle fetch messages
     async function handleGetMessages() {
         try {
@@ -72,11 +74,11 @@ export default function MessageRecipient({
                 const data = await getMessages({
                     id: conversation.id,
                     page: 1,
-                    size: 100
+                    size: 1
                 });
                 if (data.code == 200) {
                     console.log(data)
-                    var messageRecev = data.result.data[data.result.data.length - 1];
+                    var messageRecev = data.result.data[0];
                     setMessage(messageRecev);
                     messageRecev.messageRecipients.forEach(element => {
                         if (element.user.id == user.id) {
@@ -103,6 +105,7 @@ export default function MessageRecipient({
             const sub = client.subscribe('/topic/conversation/' + conversation.id, (greeting) => {
                 setMessage(JSON.parse(greeting.body));
                 console.log("res = ", greeting)
+                refetchConversation()
             });
 
         }

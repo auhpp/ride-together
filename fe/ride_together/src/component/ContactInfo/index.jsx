@@ -128,25 +128,24 @@ export default function ContactInfo({
             {
                 user && (
                     <>
-                        <Grid container justifyContent={"space-between"}>
-                            <h3>Thông tin liên hệ</h3>
-                            {
-                                currentUser.id == userId &&
-                                <BorderColorIcon onClick={handleClickOpen} style={{ "cursor": "pointer" }} />
-                            }
+                        <Grid container marginTop={1} className={cn("title-row")}>
+                            <h3 >Thông tin liên hệ</h3>
+                            {currentUser.id == userId && (
+                                <BorderColorIcon onClick={handleClickOpen} style={{ cursor: "pointer" }} />
+                            )}
                         </Grid>
+
                         <div className={cn("info-item")}>
-                            <Grid container>
-                                <Grid container size={12} paddingBlock={0.5}>
-                                    <Grid size={4}>Email: </Grid>
-                                    <Grid>{user.email}</Grid>
-                                </Grid>
-                                <Grid container size={12} paddingBlock={0.5}>
-                                    <Grid size={4}>Số điện thoại:</Grid>
-                                    <Grid>{user?.phoneNumber}</Grid>
-                                </Grid>
-                            </Grid>
+                            <div className={cn("info-row")}>
+                                <div className={cn("info-label")}>Email:</div>
+                                <div className={cn("info-value")}>{user.email}</div>
+                            </div>
+                            <div className={cn("info-row")}>
+                                <div className={cn("info-label")}>Số điện thoại:</div>
+                                <div className={cn("info-value")}>{user?.phoneNumber}</div>
+                            </div>
                         </div>
+
                         {
                             currentUser.id == userId &&
                             <React.Fragment>
@@ -158,26 +157,25 @@ export default function ContactInfo({
                                 >
                                     <DialogTitle>Cập nhật thông tin liên hệ</DialogTitle>
                                     <DialogContent>
-                                        <Grid container size={12} marginBottom={1} alignItems={"center"}>
+                                        <div className={cn("dialog-field")}>
                                             <TextField
                                                 required
                                                 margin="dense"
-                                                id="name"
                                                 name="email"
-                                                type="Text"
+                                                type="email"
                                                 label="Email"
                                                 fullWidth
                                                 disabled
                                                 value={user?.email}
                                                 variant="outlined"
+                                                size="small"
                                             />
-                                        </Grid>
-                                        <Grid container size={12} marginBottom={1} alignItems={"center"}>
+                                        </div>
+                                        <div className={cn("dialog-field")}>
                                             <TextField
                                                 autoFocus
                                                 required
                                                 margin="dense"
-                                                id="name"
                                                 name="phoneNumber"
                                                 type="tel"
                                                 label="Số điện thoại"
@@ -185,11 +183,13 @@ export default function ContactInfo({
                                                 onChange={onInputChange}
                                                 value={userRequest?.phoneNumber}
                                                 variant="outlined"
+                                                size="small"
                                                 error={error.phoneNumber !== ""}
                                                 helperText={error.phoneNumber}
                                             />
-                                        </Grid>
+                                        </div>
                                     </DialogContent>
+
                                     <DialogActions>
                                         <Button onClick={handleClose} color='inherit'>Hủy</Button>
                                         <Button onClick={handleSubmit} color='error' variant='contained'>Cập nhật</Button>

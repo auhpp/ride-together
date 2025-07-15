@@ -7,11 +7,21 @@ export async function createConversation({ id, name, type, userConversations
             id, name, type, userConversations
         }, {
             headers: { 'Content-Type': 'application/json' },
-            requiresAuth: true
+            requiresAuth: true,
+            validateStatus: () => true,
         });
+
         return response.data;
     } catch (err) {
-        throw err;
+        if (err.response && err.response.data) {
+            return err.response.data;
+        }
+
+        return {
+            code: 500,
+            message: 'Network error',
+            error: err.message,
+        };
     }
 }
 
@@ -22,11 +32,21 @@ export async function updateConversation({ id, name, type, userConversations, st
             id, name, type, userConversations, status
         }, {
             headers: { 'Content-Type': 'application/json' },
-            requiresAuth: true
+            requiresAuth: true,
+            validateStatus: () => true,
         });
+
         return response.data;
     } catch (err) {
-        throw err;
+        if (err.response && err.response.data) {
+            return err.response.data;
+        }
+
+        return {
+            code: 500,
+            message: 'Network error',
+            error: err.message,
+        };
     }
 }
 
@@ -39,11 +59,21 @@ export async function getMessages({ id, page, size
             }
         }, {
             headers: { 'Content-Type': 'application/json' },
-            requiresAuth: true
+            requiresAuth: true,
+            validateStatus: () => true,
         });
+
         return response.data;
     } catch (err) {
-        throw err;
+        if (err.response && err.response.data) {
+            return err.response.data;
+        }
+
+        return {
+            code: 500,
+            message: 'Network error',
+            error: err.message,
+        };
     }
 }
 
@@ -56,11 +86,21 @@ export async function getConversations({ page, size
             }
         }, {
             headers: { 'Content-Type': 'application/json' },
-            requiresAuth: true
+            requiresAuth: true,
+            validateStatus: () => true,
         });
+
         return response.data;
     } catch (err) {
-        throw err;
+        if (err.response && err.response.data) {
+            return err.response.data;
+        }
+
+        return {
+            code: 500,
+            message: 'Network error',
+            error: err.message,
+        };
     }
 }
 
@@ -73,10 +113,20 @@ export async function findConversationId({ id
             }
         }, {
             headers: { 'Content-Type': 'application/json' },
-            requiresAuth: true
+            requiresAuth: true,
+            validateStatus: () => true,
         });
+
         return response.data;
     } catch (err) {
-        throw err;
+        if (err.response && err.response.data) {
+            return err.response.data;
+        }
+
+        return {
+            code: 500,
+            message: 'Network error',
+            error: err.message,
+        };
     }
 }

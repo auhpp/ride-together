@@ -18,3 +18,16 @@
   color: var(--grey-text);
   font-size: 22px;
 }
+
+.options{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: end;
+  margin-bottom: 4px;
+}
+
+.options .select {
+  width: 120px;
+  padding: 0;
+}

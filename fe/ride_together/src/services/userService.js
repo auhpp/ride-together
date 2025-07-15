@@ -26,11 +26,18 @@ export async function createUser({ username, password, otp }) {
   }
 }
 
-export async function resetPassword({ email, newPassword }) {
+export async function forgetPassword({ key, otp, newPassword, oldPassword }) {
   try {
-    const response = await API.post("/users/reset_password", { email, newPassword }, {
+    const response = await API.post("/users/forget_password", {
+      newPassword, oldPassword,
+      otpValidateRequest: {
+        key,
+        otp
+      }
+    }, {
       requiresAuth: false,
       headers: { 'Content-Type': 'application/json' },
+      validateStatus: () => true,
     });
 
     return response.data;
@@ -39,6 +46,30 @@ export async function resetPassword({ email, newPassword }) {
   }
 }
 
+export async function resetPassword({ newPassword, oldPassword }) {
+  try {
+    const response = await API.post("/users/reset_password", {
+      newPassword, oldPassword
+    }, {
+      headers: { 'Content-Type': 'application/json' },
+      validateStatus: () => true,
+    });
+
+    return response.data;
+  } catch (err) {
+    if (err.response && err.response.data) {
+      return err.response.data;
+    }
+
+    return {
+      code: 500,
+      message: 'Network error',
+      error: err.message,
+    };
+  }
+}
+
+
 
 export async function uploadAvatar(file) {
   try {
@@ -46,12 +77,21 @@ export async function uploadAvatar(file) {
     formData.append('file', file);
     const response = await API.post("/users/avatar", formData, {
       requiresAuth: true,
-      headers: { 'Content-Type': 'multipart/form-data' }
+      headers: { 'Content-Type': 'multipart/form-data' },
+      validateStatus: () => true,
     });
 
     return response.data;
   } catch (err) {
-    throw err;
+    if (err.response && err.response.data) {
+      return err.response.data;
+    }
+
+    return {
+      code: 500,
+      message: 'Network error',
+      error: err.message,
+    };
   }
 }
 
@@ -97,17 +137,31 @@ export async function findUserById({ id }) {
 }
 
 
-export async function getUsers({ id, email, fullName, phoneNumber, status, page, size }) {
+export async function getUsers({ id, email, fullName, phoneNumber, status, page, size, roleId }) {
   try {
     const response = await API.get("/users", {
       params: {
         id, email, fullName, phoneNumber, status,
         page,
+        roleId,
         size,
       },
       headers: { 'Content-Type': 'application/json' },
       requiresAuth: true
     });
+    return response.data;
+  } catch (err) {
+    throw err;
+  }
+}
+
+export async function changeRole({ userId, id }) {
+  try {
+    const response = await API.post("/users/" + userId + "/role/" + id, {
+      requiresAuth: true,
+      headers: { 'Content-Type': 'application/json' },
+    });
+
     return response.data;
   } catch (err) {
     throw err;

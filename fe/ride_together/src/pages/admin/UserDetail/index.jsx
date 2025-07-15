@@ -11,13 +11,17 @@ import {
     Tab,
     Paper,
     Alert,
-    Rating
+    Rating,
+    FormControl,
+    InputLabel,
+    Select,
+    MenuItem
 } from "@mui/material";
 import { GENDER, UserStatus } from "../../../utils/enums";
 import ArrowBackIosIcon from '@mui/icons-material/ArrowBackIos';
 import StopIcon from '@mui/icons-material/Stop';
 import PlayCircleOutlineIcon from '@mui/icons-material/PlayCircleOutline';
-import { findUserById, updateUser } from "../../../services/userService";
+import { changeRole, findUserById, updateUser } from "../../../services/userService";
 import ModalWarningDelete from "../../../component/ModalWarningDelete";
 import CustomTabPanel from "../../../component/CustomTabPanel";
 import { getImage } from "../../../services/imageService";
@@ -25,6 +29,7 @@ import style from "./UserDetail.module.css"
 import classNames from "classnames/bind";
 import ProfileTabReview from "../../../component/ProfileTabReview";
 import ProfileTabRidePost from "../../../component/ProfileTabRidePost";
+import { getRoles } from "../../../services/roleService";
 
 const cn = classNames.bind(style)
 
@@ -38,6 +43,8 @@ export default function UserDetail() {
     const [showWaringDelete, setShowWarningDelete] = useState(false);
     const [showDeleteError, setShowDeleteError] = useState(false);
     const [avatarSrc, setAvatarSrc] = useState(undefined)
+    const [roles, setRoles] = useState([]);
+    const [role, setRole] = useState()
     // get image
     useEffect(() => {
         (async () => {
@@ -60,12 +67,30 @@ export default function UserDetail() {
     }, [user]
     )
 
+    const handleGetRoles = async () => {
+        try {
+            const data = await getRoles();
+            if (data.code == 200) {
+                setRoles(data.result)
+            }
+        } catch (error) {
+
+        }
+    }
+
+    useEffect(
+        () => {
+            handleGetRoles()
+        }, []
+    )
+
     //Handle get a user by id
     const handleFindUserById = async () => {
         if (userId) {
             const data = await findUserById({ id: userId });
             if (data.code == 200) {
                 setUser(data.result);
+                setRole(data.result.role)
             }
         }
     }
@@ -86,6 +111,13 @@ export default function UserDetail() {
         setShowWarningDelete(false);
     };
 
+    const handleChangeRole = async (id) => {
+        setRole(prev => ({ ...prev, id: id }))
+        const data = await changeRole({ id: id, userId: user.id })
+        if (data.code == 200) {
+            setIsUpdate(!isUpdate)
+        }
+    }
     return (
         <>
             {
@@ -105,6 +137,31 @@ export default function UserDetail() {
                                     <Typography fontWeight="medium">QUAY LẠI</Typography>
                                 </Box>
                             </Grid>
+                        </Grid>
+                        <div className={cn("options")}>
+                            <FormControl className={cn("select")} size="small">
+                                <InputLabel id="demo-simple-select-label">Role</InputLabel>
+                                <Select
+                                    sx={{
+                                        padding: '4px 8px', // Giảm padding
+                                        height: '36px', // Optionally set fixed height
+                                        fontSize: '14px' // Nhỏ lại chữ nếu muốn
+                                    }}
+                                    labelId="demo-simple-select-label"
+                                    id="demo-simple-select"
+                                    value={role.id}
+                                    label="Age"
+                                    onChange={(e) => handleChangeRole(e.target.value)}
+                                >
+                                    {
+                                        roles && roles.map(
+                                            it => (
+                                                <MenuItem value={it.id}>{it.name}</MenuItem>
+                                            )
+                                        )
+                                    }
+                                </Select>
+                            </FormControl>
                             <Grid item>
                                 <Button
                                     variant="contained"
@@ -116,7 +173,7 @@ export default function UserDetail() {
                                     {user?.status === "ACTIVE" ? "Ngừng hoạt động" : "Bật hoạt động"}
                                 </Button>
                             </Grid>
-                        </Grid>
+                        </div>
                         <Grid container spacing={1}>
                             <Grid size={6}>
                                 <Paper sx={{ p: 2, boxShadow: 2 }}>
@@ -159,6 +216,10 @@ export default function UserDetail() {
                                             <Grid item size={12} container>
                                                 <Typography fontWeight={600}>Giới tính</Typography>
                                                 <Typography>{GENDER[user?.gender]}</Typography>
+                                            </Grid>
+                                            <Grid item size={12} container>
+                                                <Typography fontWeight={600}>Role</Typography>
+                                                <Typography>{user?.role.name}</Typography>
                                             </Grid>
                                         </Grid>
                                     </Box>

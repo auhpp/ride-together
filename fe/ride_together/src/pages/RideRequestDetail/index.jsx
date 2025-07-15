@@ -8,7 +8,7 @@ import ModalWarningDelete from "../../component/ModalWarningDelete";
 import SeatInput from "../../component/SeatInput";
 import ChairAltIcon from '@mui/icons-material/ChairAlt';
 import { AuthContext } from "../../context/AuthContext";
-import { createRideRequest, getRideRequests } from "../../services/rideRequestService";
+import { createRideRequest, deleteRideRequest, getRideRequests } from "../../services/rideRequestService";
 import RideRequestItem from "../../component/RideRequestItem";
 const cn = classNames.bind(style);
 
@@ -71,6 +71,12 @@ export default function RideRequestDetail() {
             console.error("Error fetching data:", error);
         }
     }
+    const handleDeleteRideRequest = async () => {
+        const data = await deleteRideRequest({ id: rideRequest.id })
+        if (data.code == 200) {
+            navigate(-1)
+        }
+    }
     return (
         <>
             {
@@ -127,6 +133,19 @@ export default function RideRequestDetail() {
                                                                 <Button variant="contained" color="success"
                                                                     onClick={() => handleConfirmRideRequest("FOUND")}
                                                                     style={{ "width": "100%" }}>Đã tìm thấy tài xế</Button>
+                                                            </Grid>
+                                                        </>
+                                                    )
+                                                }
+                                                {
+                                                    rideRequest && rideRequest.status == "CANCEL" && (
+                                                        <>
+                                                            <Grid size={2}>
+                                                                <Button variant="contained"
+                                                                    color="error" style={{ "width": "100%" }}
+                                                                    onClick={() => handleDeleteRideRequest()}
+
+                                                                >Xóa</Button>
                                                             </Grid>
                                                         </>
                                                     )

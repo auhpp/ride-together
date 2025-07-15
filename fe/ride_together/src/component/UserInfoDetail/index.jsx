@@ -17,7 +17,7 @@ import { AuthContext } from '../../context/AuthContext';
 const cn = classNames.bind(style);
 
 export default function UserInfoDetail({
-    setRefresh, refresh, userId
+    setRefresh, refresh, userId, isAdmin
 }) {
     const [open, setOpen] = React.useState(false);
     const [isRefresh, setIsRefresh] = React.useState();
@@ -33,7 +33,7 @@ export default function UserInfoDetail({
     });
     const auth = useContext(AuthContext);
     const currentUser = auth.user
-    
+
     //Set value for user request
     useEffect(() => {
         if (user) {
@@ -115,32 +115,35 @@ export default function UserInfoDetail({
             {
                 user && (
                     <>
-                        <Grid container justifyContent={"space-between"}>
+                        <Grid container className={cn("title-row")}>
                             <h3>Thông tin cá nhân</h3>
-                            {
-                                currentUser.id == userId &&
-                                <BorderColorIcon onClick={handleClickOpen} style={{ "cursor": "pointer" }} />
-                            }
+                            {currentUser.id == userId && (
+                                <BorderColorIcon onClick={handleClickOpen} style={{ cursor: "pointer" }} />
+                            )}
                         </Grid>
+
                         <div className={cn("info-item")}>
-                            <Grid container>
-                                <Grid container size={6} paddingBlock={0.5}>
-                                    <Grid size={5}>Địa chỉ: </Grid>
-                                    <Grid>{user?.address}</Grid>
-                                </Grid>
-                                <Grid container size={6} paddingBlock={0.5}>
-                                    <Grid size={5}>Năm sinh:</Grid>
-                                    <Grid>{user?.dateOfBirth && formatDate(user?.dateOfBirth)}</Grid>
-                                </Grid>
-                                <Grid container size={6} paddingBlock={0.5}>
-                                    <Grid size={5}>Giới tính: </Grid>
-                                    <Grid>{user?.gender && GENDER[user?.gender]}</Grid>
-                                </Grid>
-                                <Grid container size={6} paddingBlock={0.5}>
-                                    <Grid size={5}>Kinh nghiệm lái xe: </Grid>
-                                    <Grid>{user?.drivingExperience ? user?.drivingExperience + " năm" : ""}</Grid>
-                                </Grid>
-                            </Grid>
+                            <div className={cn("info-row")}>
+                                <div className={cn("info-label")}>Địa chỉ:</div>
+                                <div className={cn("info-value")}>{user?.address}</div>
+                            </div>
+                            <div className={cn("info-row")}>
+                                <div className={cn("info-label")}>Năm sinh:</div>
+                                <div className={cn("info-value")}>{user?.dateOfBirth && formatDate(user.dateOfBirth)}</div>
+                            </div>
+                            <div className={cn("info-row")}>
+                                <div className={cn("info-label")}>Giới tính:</div>
+                                <div className={cn("info-value")}>{GENDER[user?.gender]}</div>
+                            </div>
+                            {
+                                !isAdmin &&
+                                <div className={cn("info-row")}>
+                                    <div className={cn("info-label")}>Kinh nghiệm lái xe:</div>
+                                    <div className={cn("info-value")}>
+                                        {user?.drivingExperience ? `${user.drivingExperience} năm` : ""}
+                                    </div>
+                                </div>
+                            }
                         </div>
                         {
                             currentUser.id == userId &&
@@ -151,84 +154,75 @@ export default function UserInfoDetail({
                                     maxWidth="sm"
                                     fullWidth
                                 >
-                                    <DialogTitle>Cập nhật lời giới thiệu</DialogTitle>
-                                    <DialogContent>
-                                        <Grid container size={12} marginBottom={1} alignItems={"center"}>
-                                            <Typography>Họ tên</Typography>
+                                    <DialogTitle className={cn("dialog-title")}>Cập nhật thông tin</DialogTitle>
+                                    <DialogContent className={cn("dialog-content")}>
+                                        <div className={cn("dialog-field")}>
+                                            <Typography variant="subtitle2">Họ tên</Typography>
                                             <TextField
                                                 onChange={onInputChange}
-                                                required
-                                                margin="dense"
-                                                id="name"
                                                 name="fullName"
-                                                type="Text"
                                                 fullWidth
                                                 value={userRequest?.fullName}
                                                 variant="outlined"
+                                                size="small"
                                             />
-                                        </Grid>
-                                        <Grid container size={12} marginBottom={1} alignItems={"center"}>
-                                            <Typography>Địa chỉ</Typography>
+                                        </div>
+                                        <div className={cn("dialog-field")}>
+                                            <Typography variant="subtitle2">Địa chỉ</Typography>
                                             <TextField
                                                 onChange={onInputChange}
-                                                required
-                                                margin="dense"
-                                                id="name"
                                                 name="address"
-                                                type="Text"
                                                 fullWidth
-                                                variant="outlined"
                                                 value={userRequest?.address}
+                                                variant="outlined"
+                                                size="small"
                                             />
-                                        </Grid>
-                                        <Grid container size={12} marginBottom={1} alignItems={"center"}>
-
-                                            <Typography>Năm sinh</Typography>
-
+                                        </div>
+                                        <div className={cn("dialog-field")}>
+                                            <Typography variant="subtitle2">Năm sinh</Typography>
                                             <TextField
                                                 onChange={onInputChange}
-                                                required
-                                                margin="dense"
-                                                id="name"
                                                 name="dateOfBirth"
-                                                type="Date"
+                                                type="date"
                                                 fullWidth
-                                                variant="outlined"
                                                 value={userRequest?.dateOfBirth}
-                                            />
-                                        </Grid>
-
-                                        <Grid container size={12} marginBottom={1} alignItems={"center"}>
-                                            <Typography>Giới tính</Typography>
-                                            <Grid size={12}>
-                                                <RadioGroup
-                                                    aria-labelledby="demo-radio-buttons-group-label"
-                                                    name="gender"
-                                                    onChange={onInputChange}
-                                                    value={userRequest?.gender}
-                                                >
-                                                    <FormControlLabel value="FEMALE" control={<Radio />} label="Nữ" />
-                                                    <FormControlLabel value="MALE" control={<Radio />} label="Nam" />
-                                                </RadioGroup>
-                                            </Grid>
-                                        </Grid>
-                                        <Grid container size={12} marginBottom={1} alignItems={"center"}>
-                                            <Typography>Kinh nghiệm lái xe</Typography>
-                                            <TextField
-                                                onChange={onInputChange}
-                                                onWheel={(e) => e.target.blur()}
-                                                required
-                                                margin="dense"
-                                                id="name"
-                                                name="drivingExperience"
-                                                type="number"
-                                                placeholder='Năm'
-                                                fullWidth
                                                 variant="outlined"
-                                                value={userRequest?.drivingExperience}
+                                                size="small"
+                                                InputLabelProps={{ shrink: true }}
                                             />
-                                        </Grid>
+                                        </div>
+                                        <div className={cn("dialog-field")}>
+                                            <Typography variant="subtitle2">Giới tính</Typography>
+                                            <RadioGroup
+                                                name="gender"
+                                                onChange={onInputChange}
+                                                value={userRequest?.gender}
+                                                row
+                                            >
+                                                <FormControlLabel value="FEMALE" control={<Radio />} label="Nữ" />
+                                                <FormControlLabel value="MALE" control={<Radio />} label="Nam" />
+                                            </RadioGroup>
+                                        </div>
+                                        {
+                                            !isAdmin &&
+                                            <div className={cn("dialog-field")}>
+                                                <Typography variant="subtitle2">Kinh nghiệm lái xe</Typography>
+                                                <TextField
+                                                    onChange={onInputChange}
+                                                    onWheel={(e) => e.target.blur()}
+                                                    name="drivingExperience"
+                                                    type="number"
+                                                    placeholder="Số năm"
+                                                    fullWidth
+                                                    variant="outlined"
+                                                    size="small"
+                                                    value={userRequest?.drivingExperience}
+                                                    inputProps={{ min: 0 }}
+                                                />
+                                            </div>
+                                        }
                                     </DialogContent>
+
                                     <DialogActions>
                                         <Button onClick={handleClose} color='inherit'>Hủy</Button>
                                         <Button color='error' variant='contained'

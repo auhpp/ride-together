@@ -4,11 +4,20 @@ export async function validateOTP({ key, otp }) {
   try {
     const response = await API.post("/otp/validate", { key, otp }, {
       headers: { 'Content-Type': 'application/json' },
-      requiresAuth: false
+      requiresAuth: false,
+      validateStatus: () => true,
     });
 
     return response.data;
   } catch (err) {
-    throw err;
+    if (err.response && err.response.data) {
+      return err.response.data;
+    }
+
+    return {
+      code: 500,
+      message: 'Network error',
+      error: err.message,
+    };
   }
 }

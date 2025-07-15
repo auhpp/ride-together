@@ -8,11 +8,21 @@ export async function createBooking({ bookingId, ridePostId, memberId, seat, sta
             ridePostId, memberId, seat, status
         }, {
             headers: { 'Content-Type': 'application/json' },
-            requiresAuth: true
+            requiresAuth: true,
+            validateStatus: () => true,
         });
+
         return response.data;
     } catch (err) {
-        throw err;
+        if (err.response && err.response.data) {
+            return err.response.data;
+        }
+
+        return {
+            code: 500,
+            message: 'Network error',
+            error: err.message,
+        };
     }
 }
 
@@ -29,10 +39,20 @@ export async function findBooking({ id, customerId, ridePostId, status, page, si
                 size,
             },
             headers: { 'Content-Type': 'application/json' },
-            requiresAuth: true
+            requiresAuth: true,
+            validateStatus: () => true,
         });
+
         return response.data;
     } catch (err) {
-        throw err;
+        if (err.response && err.response.data) {
+            return err.response.data;
+        }
+
+        return {
+            code: 500,
+            message: 'Network error',
+            error: err.message,
+        };
     }
 }

@@ -2,24 +2,31 @@ import { Grid, Typography } from "@mui/material";
 import Avatar from "../Avatar";
 import style from "./MessageItem.module.css"
 import classNames from "classnames/bind";
-import { useContext, useEffect, useState } from "react";
+import { forwardRef, useContext, useEffect, useState } from "react";
 import { getImage } from "../../services/imageService";
 import ReplyIcon from '@mui/icons-material/Reply';
 import { getLastWord } from "../../utils/stringUtils";
-import { formatDateTime } from "../../utils/formatDate";
+import { formatDateTime, formatTime } from "../../utils/formatDate";
 import { AuthContext } from "../../context/AuthContext";
 import useStompClient from "../../hooks/useStompClient";
 const cn = classNames.bind(style)
-export default function MessageItem({
-    message, isSend, userSender, size, index, setReplyMessage
-}) {
+const MessageItem = forwardRef(function MessageItem({
+    message, isSend, userSender, setReplyMessage, showSeenDefault, scrollToMessage, highlight, highlightKey
+}, ref) {
     const [showReplyIcon, setShowReplyIcon] = useState(false)
     const [avatarSrc, setAvatarSrc] = useState("")
-    const [showSeen, setShowSeen] = useState(false)
+    const [showSeen, setShowSeen] = useState(showSeenDefault)
     const { token } = useContext(AuthContext)
     const { client, connected } = useStompClient(token);
     const [isOnline, setIsOnline] = useState(userSender?.online)
-
+    const [isHighlight, setIsHighlight] = useState(false);
+    useEffect(() => {
+        if (highlight) {
+            setIsHighlight(true);
+            const timeout = setTimeout(() => setIsHighlight(false), 1500); // 1.5s
+            return () => clearTimeout(timeout);
+        }
+    }, [highlight, highlightKey]);
     //get image
     useEffect(() => {
         (async () => {
@@ -46,20 +53,16 @@ export default function MessageItem({
         if (client && connected && userSender) {
             const sub = client.subscribe(`/topic/userOnline/${userSender.email}`, (msg) => {
                 const newMessage = JSON.parse(msg.body);
-                console.log("online = ", newMessage)
                 setIsOnline(newMessage.online)
             });
 
         }
     }, [connected]);
 
-    useEffect(
-        () => {
-            if (index == size - 1) {
-                setShowSeen(true)
-            }
-        }, [message]
-    )
+    // Update showSeen when change showSeenDefault
+    useEffect(() => {
+        setShowSeen(showSeenDefault);
+    }, [showSeenDefault]);
 
     return (
         <>
@@ -75,24 +78,34 @@ export default function MessageItem({
                     />
                 </Grid>
             }
-            <Grid size="auto"
+            <Grid ref={ref} size="auto"
                 onClick={() => setShowSeen(!showSeen)}
                 direction={"column"} container
                 onMouseLeave={() => setShowReplyIcon(false)}
                 onMouseEnter={() => setShowReplyIcon(true)}
                 marginRight={1}
+                className={cn("message-item", { highlight: isHighlight })}
             >
                 {
                     message?.replyMessage &&
                     <>
-                        <Typography className={cn("reply")}
-                            fontSize={"12px"} marginRight={1}
+                        <div onClick={e => {
+                            e.stopPropagation();
+                            if (message.replyMessage) {
+                                scrollToMessage && scrollToMessage(message.replyMessage.id);
+                            }
+                        }} style={{ cursor: "pointer" }}
                         >
-                            <ReplyIcon style={{ cursor: "pointer" }} />
-                            Trả lời {getLastWord(message.replyMessage.senderUser.fullName)}
-                        </Typography>
-                        <div className={cn("reply-message")}>
-                            <div className={cn("content")}>{message.replyMessage.content}</div>
+                            <Typography className={cn("reply")}
+                                fontSize={"12px"} marginRight={1}
+
+                            >
+                                <ReplyIcon style={{ cursor: "pointer" }} />
+                                Trả lời {getLastWord(message.replyMessage.senderUser.fullName)}
+                            </Typography>
+                            <div className={cn("reply-message")}>
+                                <div className={cn("content")}>{message.replyMessage.content}</div>
+                            </div>
                         </div>
                     </>
                 }
@@ -100,9 +113,10 @@ export default function MessageItem({
                     !isSend ?
                         <>
                             <Grid className={cn("reply-icon-message")}>
-                                <Grid size="auto">
-                                    <div className={cn("message")}
+                                <Grid size="auto" className={cn("message")}>
+                                    <div
                                     >{message.content}</div>
+                                    <div className={cn("time")}>{formatTime(message.createdAt)}</div>
                                 </Grid>
                                 <Grid size="auto" onClick={() => setReplyMessage(message)}>
                                     {
@@ -115,13 +129,13 @@ export default function MessageItem({
                                     }
                                 </Grid>
                             </Grid>
-                            <div className={cn("time")}>{formatDateTime(message.createdAt)}</div>
+
                         </>
                         :
-                        <Grid marginRight={1} display={"block"}>
-                            <div className={cn("message-send")}
+                        <Grid display={"block"} className={cn("message-send")}>
+                            <div
                             >{message.content}</div>
-                            <div className={cn("time")}>{formatDateTime(message.createdAt)}</div>
+                            <div className={cn("time")}>{formatTime(message.createdAt)}</div>
                         </Grid>
                 }
 
@@ -139,4 +153,6 @@ export default function MessageItem({
 
         </>
     )
-}
+})
+
+export default MessageItem;

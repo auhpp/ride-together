@@ -28,6 +28,7 @@ export default function ProfileTabVehicle({
     const handleChangePage = (_, newPage) => {
         navigate(`?type=${value}&currentPage=${newPage}`, { replace: true });
     };
+    
     //handle get vehicles
     useEffect(() => {
         (async () => {
@@ -60,29 +61,20 @@ export default function ProfileTabVehicle({
                     onClick={() => setVehicleOpen(true)}
                     style={{ "cursor": "pointer" }} />
             </Grid>
-            <Grid container>
-                {
-                    vehicles.map(
-                        (vehicle, index) => (
-                            <Grid container size={12}
-                                key={vehicle.id}
-                                className={cn("car-item")}
-                                paddingBlock={0.5}
-                                alignItems={"center"}
-                                justifyContent={"space-between"}
-                            >
-                                <Vehicle
-                                    vehicle={vehicle}
-                                    isUpdate={isUpdate}
-                                    setIsUpdate={setIsUpdate}
-                                    isEdit={true}
-                                    setError={setVehicleError}
-                                />
-                            </Grid>
-                        )
-                    )
-                }
+            <Grid container spacing={2}>
+                {vehicles.map((vehicle) => (
+                    <Grid item xs={12} sm={6} md={6} key={vehicle.id}>
+                        <Vehicle
+                            vehicle={vehicle}
+                            isUpdate={isUpdate}
+                            setIsUpdate={setIsUpdate}
+                            isEdit={true}
+                            setError={setVehicleError}
+                        />
+                    </Grid>
+                ))}
             </Grid>
+
             {/* <!-- pagination --> */}
             {
                 vehicles.length != 0 &&

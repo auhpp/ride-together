@@ -30,8 +30,8 @@ export default function LocationInput({
     //Handling address suggestions when entering values
     const inputChange = (e) => {
         const { value } = e.target;
+        setInputValue(value)
         if (require) {
-            setInputValue(value)
             setLocation("")
             if (!value) setError("Nhập thông tin")
             else setError("")

@@ -14,10 +14,12 @@ import { AuthContext } from "../../context/AuthContext";
 import SmsIcon from '@mui/icons-material/Sms';
 import { useNavigate } from "react-router-dom";
 import { routes } from "../../config/routes";
+import LongMenu from "../LongMenu";
 const cn = classNames.bind(style);
 
 export default function UserInfo({
-     userId
+    isAdmin,
+    userId
 }) {
     const [open, setOpen] = React.useState(false);
     const [user, setUser] = React.useState();
@@ -26,6 +28,18 @@ export default function UserInfo({
     const auth = useContext(AuthContext);
     const currentUser = auth.user
     const navigate = useNavigate();
+
+    const handleChangePassword = async () => {
+        navigate(routes.resetPasswordAdmin)
+    }
+    //Options will display on header of group chat
+    const options = [
+        {
+            label: "Đổi mật khẩu",
+            onClick: handleChangePassword
+        }
+
+    ];
     //open update form
     const handleClickOpen = () => {
         setOpen(true);
@@ -74,17 +88,35 @@ export default function UserInfo({
             console.error("Error updating user info:", error);
         }
     };
+
+
     return (
         <>
             {
                 user &&
                 <div className={cn("inner-content")}>
-                    <h3>{user?.fullName}</h3>
+                    <div className={cn("content-top")}>
+                        <h3>{user?.fullName}</h3>
+                        {
+                            currentUser.id == userId &&
+                            <Grid container justifyContent={"end"}>
+                                <LongMenu
+                                    options={options}
+                                />
+                            </Grid>
+                        }
+                    </div>
                     <Grid container direction="row"
                         spacing={1}
                         justifyContent="start" alignItems="center">
-                        <Rating name="read-only" value={user && user.rating} readOnly />
-                        <span className={cn("rating")}>{user.rating.toFixed(1)}</span>
+                        {
+                            !isAdmin && (
+                                <>
+                                    <Rating name="read-only" value={user && user.rating} readOnly />
+                                    <span className={cn("rating")}>{user.rating.toFixed(1)}</span>
+                                </>
+                            )
+                        }
                         {
                             currentUser.id != userId &&
                             <Button
@@ -97,8 +129,9 @@ export default function UserInfo({
                             </Button>
                         }
                     </Grid>
+
                     {
-                        currentUser.id == userId && (
+                        currentUser.id == userId && !isAdmin && (
                             <Grid onClick={handleClickOpen}
                                 style={{ "cursor": "pointer" }}
                                 container spacing={1} justifyContent={"end"}>
@@ -110,7 +143,7 @@ export default function UserInfo({
                         )
                     }
                     <p className={cn("introduce")}>{user?.biography}</p>
-                </div>
+                </div >
             }
             {
                 currentUser.id == userId &&

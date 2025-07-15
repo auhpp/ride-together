@@ -14,6 +14,8 @@ import SeatInput from "../../component/SeatInput";
 import ChairAltIcon from '@mui/icons-material/ChairAlt';
 import { createBooking, findBooking } from "../../services/bookingService";
 import ReviewForm from "../../component/ReviewForm";
+import CancelIcon from '@mui/icons-material/Cancel';
+import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 
 const cn = classNames.bind(style);
 
@@ -145,40 +147,42 @@ export default function BookingDetail() {
                                         <DirectionsCarIcon />
                                         <Typography fontWeight={"bold"}>Thông tin xe</Typography>
                                     </Grid>
-                                    <Grid container size={12}
-                                        className={cn("car-item")}
-                                        paddingBlock={0.5}
-                                        alignItems={"center"}
-                                        justifyContent={"space-between"}
-                                    >
-                                        <Vehicle
-                                            vehicle={ridePost?.vehicle}
-                                            isEdit={false}
-                                        />
-                                    </Grid>
+                                    <Vehicle
+                                        vehicle={ridePost?.vehicle}
+                                        isEdit={false}
+                                    />
                                 </Grid>
-                                {
-
-                                    <Grid size={12} container spacing={1} justifyContent={"end"}>
-                                        {
-                                            booking && booking.status == "WAIT" &&
-                                            <Grid size={2}>
-                                                <Button variant="contained" color="error"
+                                {booking && (
+                                    <Grid container spacing={1} justifyContent="flex-end" className={cn("booking-actions")}>
+                                        {booking.status === "WAIT" && (
+                                            <Grid item xs={12} sm={6} md={2}>
+                                                <Button
+                                                    variant="outlined"
+                                                    color="error"
+                                                    fullWidth
                                                     onClick={() => setShowWarningCancel(true)}
-                                                    style={{ "width": "100%" }}>Hủy</Button>
+                                                    startIcon={<CancelIcon />}
+                                                >
+                                                    Hủy
+                                                </Button>
                                             </Grid>
-                                        }
-                                        {
-                                            booking && ridePost && ridePost.status == "COMPLETED" && booking.status == "CONFIRM" &&
-                                            <Grid size={3}>
-                                                <Button variant="contained" color="error"
+                                        )}
+                                        {ridePost?.status === "COMPLETED" && booking.status === "CONFIRM" && (
+                                            <Grid item xs={12} sm={6} md={4}>
+                                                <Button
+                                                    variant="contained"
+                                                    color="success"
+                                                    fullWidth
                                                     onClick={() => handleBookingTrip("COMPLETE")}
-                                                    style={{ "width": "100%" }}>Xác nhận hoàn thành chuyến đi</Button>
+                                                    startIcon={<CheckCircleIcon />}
+                                                >
+                                                    Xác nhận hoàn thành chuyến đi
+                                                </Button>
                                             </Grid>
-                                        }
+                                        )}
                                     </Grid>
+                                )}
 
-                                }
                             </div>
                             <ModalWarningDelete
                                 message={"Bạn có chắc chắn hủy ?"}
