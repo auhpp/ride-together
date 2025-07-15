@@ -9,9 +9,7 @@ import com.ride_together.dto.response.PageResponse;
 import com.ride_together.dto.response.RideRequestResponse;
 import com.ride_together.entity.RideRequest;
 import com.ride_together.entity.Users;
-import com.ride_together.enums.NotificationSubjectType;
-import com.ride_together.enums.NotificationType;
-import com.ride_together.enums.RideRequestStatus;
+import com.ride_together.enums.*;
 import com.ride_together.exception.AppException;
 import com.ride_together.exception.ErrorCode;
 import com.ride_together.repository.RideRequestRepository;
@@ -71,6 +69,15 @@ public class RideRequestServiceImpl implements RideRequestService {
                 } else if (request.getStatus().equals(RideRequestStatus.WAIT.name())) {
                     rideRequest.setStatus(RideRequestStatus.WAIT);
                 } else if (request.getStatus().equals(RideRequestStatus.CANCEL.name())) {
+                    String email = SecurityUtil.getCurrentUserLogin();
+                    Users user = userRepository.findByEmail(email).orElseThrow(
+                            () -> new AppException(ErrorCode.USER_NOT_EXISTED)
+                    );
+                    if (user.getRole().getName().equals(PredefinedRole.ADMIN_ROLE.getName())) {
+                        rideRequest.setCanceler(Canceler.ADMIN);
+                    } else {
+                        rideRequest.setCanceler(Canceler.OWNER);
+                    }
                     rideRequest.setStatus(RideRequestStatus.CANCEL);
                 }
             }

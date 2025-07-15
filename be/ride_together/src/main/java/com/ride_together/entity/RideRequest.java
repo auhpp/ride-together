@@ -1,5 +1,6 @@
 package com.ride_together.entity;
 
+import com.ride_together.enums.Canceler;
 import com.ride_together.enums.RideRequestStatus;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
@@ -45,6 +46,9 @@ public class RideRequest {
 
     @Column(columnDefinition = "TEXT")
     private String note;
+
+    @Enumerated(EnumType.STRING)
+    private Canceler canceler;
 
     @Column(nullable = false)
     private ZonedDateTime createdAt;

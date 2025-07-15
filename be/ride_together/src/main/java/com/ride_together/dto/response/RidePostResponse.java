@@ -55,4 +55,6 @@ public class RidePostResponse {
     String status;
 
     List<PointResponse> routes;
+
+    String canceler;
 }

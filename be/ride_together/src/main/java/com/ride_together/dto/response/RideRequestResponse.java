@@ -39,4 +39,6 @@ public class RideRequestResponse {
     String status;
 
     List<PointResponse> routes;
+
+    String canceler;
 }

@@ -1,5 +1,6 @@
 package com.ride_together.entity;
 
+import com.ride_together.enums.Canceler;
 import com.ride_together.enums.PriceType;
 import com.ride_together.enums.RidePostStatus;
 import jakarta.persistence.*;
@@ -57,6 +58,9 @@ public class RidePost {
 
     @Enumerated(EnumType.STRING)
     private RidePostStatus status;
+
+    @Enumerated(EnumType.STRING)
+    private Canceler canceler;
 
     @Column(nullable = false)
     private ZonedDateTime createdAt;

@@ -7,16 +7,16 @@ import com.ride_together.dto.request.RidePostSearchRequest;
 import com.ride_together.dto.response.PageResponse;
 import com.ride_together.dto.response.RidePostResponse;
 import com.ride_together.entity.RidePost;
-import com.ride_together.enums.NotificationSubjectType;
-import com.ride_together.enums.NotificationType;
-import com.ride_together.enums.PriceType;
-import com.ride_together.enums.RidePostStatus;
+import com.ride_together.entity.Users;
+import com.ride_together.enums.*;
 import com.ride_together.exception.AppException;
 import com.ride_together.exception.ErrorCode;
 import com.ride_together.repository.RidePostRepository;
+import com.ride_together.repository.UserRepository;
 import com.ride_together.repository.VehicleRepository;
 import com.ride_together.service.NotificationService;
 import com.ride_together.service.RidePostService;
+import com.ride_together.util.SecurityUtil;
 import com.ride_together.util.StringUtil;
 import com.ride_together.util.ValidationUtils;
 import lombok.AccessLevel;
@@ -37,7 +37,7 @@ public class RidePostServiceImpl implements RidePostService {
     VehicleRepository vehicleRepository;
     RidePostConverter ridePostConverter;
     NotificationService notificationService;
-
+    UserRepository userRepository;
     Double DISTANCE_IN_METERS = 20000.0;
 
     @Override
@@ -85,6 +85,15 @@ public class RidePostServiceImpl implements RidePostService {
                 if (ridePostRequest.getStatus().equals(RidePostStatus.COMPLETED.name())) {
                     ridePost.setStatus(RidePostStatus.COMPLETED);
                 } else if (ridePostRequest.getStatus().equals(RidePostStatus.CANCELLED.name())) {
+                    String email = SecurityUtil.getCurrentUserLogin();
+                    Users user = userRepository.findByEmail(email).orElseThrow(
+                            () -> new AppException(ErrorCode.USER_NOT_EXISTED)
+                    );
+                    if (user.getRole().getName().equals(PredefinedRole.ADMIN_ROLE.getName())) {
+                        ridePost.setCanceler(Canceler.ADMIN);
+                    } else {
+                        ridePost.setCanceler(Canceler.OWNER);
+                    }
                     ridePost.setStatus(RidePostStatus.CANCELLED);
                 } else if (ridePostRequest.getStatus().equals(RidePostStatus.IN_PROGRESS.name())) {
                     ridePost.setStatus(RidePostStatus.IN_PROGRESS);
