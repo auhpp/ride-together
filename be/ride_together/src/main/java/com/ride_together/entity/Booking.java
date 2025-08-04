@@ -35,4 +35,7 @@ public class Booking {
 
     @ManyToOne
     private RidePost ridePost;
+
+    @OneToOne(mappedBy = "booking")
+    private Review review;
 }

@@ -74,6 +74,4 @@ public class RidePost {
     @OneToMany(mappedBy = "ridePost")
     private List<Booking> bookings;
 
-    @OneToMany(mappedBy = "ridePost")
-    private List<Review> reviews;
 }

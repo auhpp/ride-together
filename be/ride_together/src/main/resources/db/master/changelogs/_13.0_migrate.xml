@@ -1,0 +1,35 @@
+<?xml version="1.1" encoding="UTF-8" standalone="no"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+    <changeSet author="auhpp (generated)" id="1753880575833-8">
+        <dropForeignKeyConstraint baseTableName="review" constraintName="FK500cg4jlgopd97rb5d64xslgm"/>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1753880575833-9">
+        <dropForeignKeyConstraint baseTableName="review" constraintName="FK6cpw2nlklblpvc7hyt7ko6v3e"/>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1753880575833-2">
+        <renameTable oldTableName="ride_request" newTableName="ride_driver_post"/>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1753880575833-3">
+        <addColumn tableName="review">
+            <column name="booking_id" type="BIGINT"/>
+        </addColumn>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1753880575833-4">
+        <addUniqueConstraint columnNames="booking_id" constraintName="UC_REVIEWBOOKING_ID_COL" tableName="review"/>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1753880575833-5">
+        <addForeignKeyConstraint baseColumnNames="booking_id" baseTableName="review"
+                                 constraintName="FKk4xawqohtguy5yx5nnpba6yf3" deferrable="false"
+                                 initiallyDeferred="false" referencedColumnNames="id" referencedTableName="booking"
+                                 validate="true"/>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1753880575833-14">
+        <dropColumn columnName="ride_post_id" tableName="review"/>
+    </changeSet>
+    <changeSet author="auhpp (generated)" id="1753880575833-15">
+        <dropColumn columnName="user_id" tableName="review"/>
+    </changeSet>
+
+</databaseChangeLog>

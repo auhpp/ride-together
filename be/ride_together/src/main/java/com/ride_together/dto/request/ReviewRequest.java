@@ -13,5 +13,5 @@ public class ReviewRequest {
     Long id;
     String comment;
     Integer rating;
-    Long ridePostId;
+    Long bookingId;
 }

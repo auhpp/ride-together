@@ -5,15 +5,15 @@ import com.ride_together.dto.request.NotificationRequest;
 import com.ride_together.dto.request.ReviewRequest;
 import com.ride_together.dto.response.PageResponse;
 import com.ride_together.dto.response.ReviewResponse;
+import com.ride_together.entity.Booking;
 import com.ride_together.entity.Review;
-import com.ride_together.entity.RidePost;
 import com.ride_together.entity.Users;
 import com.ride_together.enums.NotificationSubjectType;
 import com.ride_together.enums.NotificationType;
 import com.ride_together.exception.AppException;
 import com.ride_together.exception.ErrorCode;
+import com.ride_together.repository.BookingRepository;
 import com.ride_together.repository.ReviewRepository;
-import com.ride_together.repository.RidePostRepository;
 import com.ride_together.repository.UserRepository;
 import com.ride_together.service.NotificationService;
 import com.ride_together.service.ReviewService;
@@ -38,10 +38,10 @@ import java.util.Objects;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class ReviewServiceImpl implements ReviewService {
     ReviewRepository reviewRepository;
-    RidePostRepository ridePostRepository;
     UserRepository userRepository;
     ReviewConverter reviewConverter;
     NotificationService notificationService;
+    BookingRepository bookingRepository;
 
     @Override
     @Transactional
@@ -49,8 +49,8 @@ public class ReviewServiceImpl implements ReviewService {
         if (reviewRequest.getId() == null) {
             if (ValidationUtils.params(reviewRequest, List.of("id", "comment"))) {
                 Review review = new Review();
-                RidePost ridePost = ridePostRepository.findById(reviewRequest.getRidePostId()).orElseThrow(
-                        () -> new AppException(ErrorCode.RIDE_POST_NOT_EXISTED)
+                Booking booking = bookingRepository.findById(reviewRequest.getBookingId()).orElseThrow(
+                        () -> new AppException(ErrorCode.BOOKING_NOT_EXISTED)
                 );
                 String email = SecurityUtil.getCurrentUserLogin();
                 Users user = userRepository.findByEmail(email).orElseThrow(
@@ -58,30 +58,24 @@ public class ReviewServiceImpl implements ReviewService {
                 );
 
                 //Check if the customer has a reservation
-                if (ridePost.getBookings() != null && !ridePost.getBookings().isEmpty()
-                ) {
-                    boolean valid = ridePost.getBookings().stream().anyMatch(
-                            it -> Objects.equals(it.getUser().getId(), user.getId())
-                    );
-                    if (!valid) {
-                        throw new AppException(ErrorCode.USER_NOT_BOOKING);
-                    }
+                boolean valid = Objects.equals(booking.getUser().getId(), user.getId());
+                if (!valid) {
+                    throw new AppException(ErrorCode.USER_NOT_BOOKING);
                 }
-
+                review.setBooking(booking);
                 if (StringUtil.validate(reviewRequest.getComment()))
                     review.setComment(reviewRequest.getComment());
                 review.setRating(reviewRequest.getRating());
-                review.setUser(user);
-                review.setRidePost(ridePost);
                 review.setCreatedAt(ZonedDateTime.now());
                 reviewRepository.save(review);
                 //Create notification
+                Users ownerRidePost = booking.getRidePost().getVehicle().getUser();
                 notificationService.createNotification(NotificationRequest.builder()
                         .type(NotificationType.REVIEW)
-                        .recipientIds(List.of(ridePost.getVehicle().getUser().getId()))
+                        .recipientIds(List.of(ownerRidePost.getId()))
                         .subjectId(user.getId())
                         .subjectType(NotificationSubjectType.USER)
-                        .targetId(ridePost.getVehicle().getUser().getId())
+                        .targetId(ownerRidePost.getId())
                         .targetType(NotificationSubjectType.USER)
                         .build());
                 return reviewConverter.toResponse(review);

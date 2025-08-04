@@ -12,7 +12,7 @@ import java.util.List;
 @Builder
 @AllArgsConstructor
 @NoArgsConstructor
-public class RideRequestDTO {
+public class RideDriverPostRequest {
     Long id;
 
     LocalDate departureDate;

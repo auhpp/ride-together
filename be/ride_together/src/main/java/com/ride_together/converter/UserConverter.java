@@ -2,10 +2,7 @@ package com.ride_together.converter;
 
 import com.ride_together.dto.response.RoleResponse;
 import com.ride_together.dto.response.UserResponse;
-import com.ride_together.entity.Review;
-import com.ride_together.entity.RidePost;
-import com.ride_together.entity.Users;
-import com.ride_together.entity.Vehicle;
+import com.ride_together.entity.*;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -36,14 +33,18 @@ public class UserConverter {
             ).toList();
             if (!vehicles.isEmpty()) {
                 List<RidePost> ridePosts = vehicles.stream().flatMap(
-                        it -> it.getRidePosts().stream()
+                        it -> it.getRidePosts().stream().filter(
+                                rp -> rp.getBookings() != null && !rp.getBookings().isEmpty()
+                        )
                 ).toList();
-                List<RidePost> ridePostsReview = ridePosts.stream().filter(
-                        it -> it.getReviews() != null && !it.getReviews().isEmpty()
+                List<Booking> bookings = ridePosts.stream().flatMap(
+                        it -> it.getBookings().stream().filter(
+                                b -> b.getReview() != null
+                        )
                 ).toList();
-                if (!ridePostsReview.isEmpty()) {
-                    List<Review> reviews = ridePostsReview.stream().flatMap(
-                            it -> it.getReviews().stream()
+                if (!bookings.isEmpty()) {
+                    List<Review> reviews = bookings.stream().map(
+                            Booking::getReview
                     ).toList();
                     rating = (float) reviews.stream().reduce(
                             0, (acc, res) -> acc + res.getRating(), Integer::sum

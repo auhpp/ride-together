@@ -13,20 +13,16 @@ import java.util.List;
 @Builder
 @AllArgsConstructor
 @NoArgsConstructor
-public class RideRequestResponse {
+public class RideDriverPostResponse {
     Long id;
 
     LocalDate departureDate;
 
     Integer seat;
 
-    String startLocation;
+    LocationResponse startLocation;
 
-    PointResponse startLocationCoordinates;
-
-    String endLocation;
-
-    PointResponse endLocationCoordinates;
+    LocationResponse endLocation;
 
     String note;
 

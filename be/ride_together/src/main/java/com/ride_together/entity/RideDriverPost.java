@@ -18,7 +18,7 @@ import java.time.ZonedDateTime;
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
-public class RideRequest {
+public class RideDriverPost {
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE)
     private Long id;

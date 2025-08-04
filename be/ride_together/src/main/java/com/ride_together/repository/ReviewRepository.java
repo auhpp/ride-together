@@ -9,7 +9,8 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface ReviewRepository extends JpaRepository<Review, Long> {
-    @Query(value = "select r.* from review r inner join ride_post rp on rp.id = r.ride_post_id " +
+    @Query(value = "select r.* from review r inner join booking b on r.booking_id = b.id " +
+            " inner join ride_post rp on rp.id = b.ride_post_id " +
             " inner join vehicle v on v.id = rp.vehicle_id " +
             " where v.user_id = :userId ", nativeQuery = true)
     Page<Review> findByRidePostUserId(Long userId, Pageable pageable);

@@ -25,9 +25,6 @@ public class Review {
     @Column(nullable = false)
     private ZonedDateTime createdAt;
 
-    @ManyToOne
-    private Users user;
-
-    @ManyToOne
-    private RidePost ridePost;
+    @OneToOne
+    private Booking booking;
 }

@@ -88,6 +88,15 @@ public class UserServiceImpl implements UserService {
     public PageResponse<UserResponse> getUsers(UserSearchRequest userSearchRequest, int page, int size) {
         Specification<Users> spec = Specification.where((root, query, criteriaBuilder) ->
                 criteriaBuilder.conjunction());
+        String email = SecurityUtil.getCurrentUserLogin();
+        BaseSpecification<Users> specCurrentUser = new BaseSpecification<>(
+                SearchCriteria.builder()
+                        .key("email")
+                        .value(email)
+                        .operation("!=")
+                        .build()
+        );
+        spec = spec.and(specCurrentUser);
         if (!Objects.equals(userSearchRequest.getId(), null)
         ) {
             BaseSpecification<Users> specId = new BaseSpecification<>(
@@ -256,7 +265,7 @@ public class UserServiceImpl implements UserService {
             if (StringUtil.validate(userRequest.getFullName())) {
                 user.setFullName(userRequest.getFullName());
             }
-            if (StringUtil.validate(userRequest.getPhoneNumber())) {
+            if (userRequest.getPhoneNumber() != null) {
                 user.setPhoneNumber(userRequest.getPhoneNumber());
             }
             if (StringUtil.validate(userRequest.getAddress())) {

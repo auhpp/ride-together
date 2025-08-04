@@ -62,7 +62,7 @@ public class Users {
     private Role role;
 
     @OneToMany(mappedBy = "user")
-    private List<RideRequest> rideRequestPosts;
+    private List<RideDriverPost> rideDriverPostPosts;
 
     @OneToMany(mappedBy = "user")
     private List<UserConversation> userConversations;
@@ -72,9 +72,6 @@ public class Users {
 
     @OneToMany(mappedBy = "user")
     private List<Vehicle> vehicles;
-
-    @OneToMany(mappedBy = "user")
-    private List<Review> reviews;
 
     @OneToMany(mappedBy = "user")
     private List<Booking> bookings;

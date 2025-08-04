@@ -18,8 +18,8 @@ public class ReviewConverter {
 
     public ReviewResponse toResponse(Review review) {
         ReviewResponse response = modelMapper.map(review, ReviewResponse.class);
-        response.setRidePost(ridePostConverter.toResponse(review.getRidePost()));
-        response.setUser(userConverter.toResponse(review.getUser()));
+        response.setRidePost(ridePostConverter.toResponse(review.getBooking().getRidePost()));
+        response.setUser(userConverter.toResponse(review.getBooking().getUser()));
         return response;
     }
 }

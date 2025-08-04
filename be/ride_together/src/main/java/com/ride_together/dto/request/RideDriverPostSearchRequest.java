@@ -11,7 +11,7 @@ import java.time.LocalDate;
 @Builder
 @AllArgsConstructor
 @NoArgsConstructor
-public class RideRequestSearchDTO {
+public class RideDriverPostSearchRequest {
     Double startLocationLongitude;
 
     Double startLocationLatitude;

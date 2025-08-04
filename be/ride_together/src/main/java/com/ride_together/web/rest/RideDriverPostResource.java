@@ -1,10 +1,10 @@
 package com.ride_together.web.rest;
 
-import com.ride_together.dto.request.RideRequestDTO;
-import com.ride_together.dto.request.RideRequestSearchDTO;
+import com.ride_together.dto.request.RideDriverPostRequest;
+import com.ride_together.dto.request.RideDriverPostSearchRequest;
 import com.ride_together.dto.response.PageResponse;
-import com.ride_together.dto.response.RideRequestResponse;
-import com.ride_together.service.RideRequestService;
+import com.ride_together.dto.response.RideDriverPostResponse;
+import com.ride_together.service.RideDriverPostService;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -16,30 +16,30 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/ride_request")
 @RequiredArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class RideRequestResource {
-    RideRequestService rideRequestService;
+public class RideDriverPostResource {
+    RideDriverPostService rideDriverPostService;
 
     @PostMapping
-    public ResponseEntity<RideRequestResponse> createRideRequest(@RequestBody RideRequestDTO request)
+    public ResponseEntity<RideDriverPostResponse> createRideRequest(@RequestBody RideDriverPostRequest request)
             throws IllegalAccessException {
-        RideRequestResponse response = rideRequestService.createRideRequest(request);
+        RideDriverPostResponse response = rideDriverPostService.createRideRequest(request);
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 
     @GetMapping
-    public ResponseEntity<PageResponse<RideRequestResponse>>
-    findRidePost(RideRequestSearchDTO request,
+    public ResponseEntity<PageResponse<RideDriverPostResponse>>
+    findRidePost(RideDriverPostSearchRequest request,
                  @RequestParam(value = "page", required = false, defaultValue = "1") int page,
                  @RequestParam(value = "size", required = false, defaultValue = "10") int size
     ) {
-        PageResponse<RideRequestResponse> response = rideRequestService.getRideRequests(request,
+        PageResponse<RideDriverPostResponse> response = rideDriverPostService.getRideRequests(request,
                 page, size);
         return ResponseEntity.status(HttpStatus.OK).body(response);
     }
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteRideRequest(@PathVariable("id") Long id) {
-        rideRequestService.deleteRideRequest(id);
+        rideDriverPostService.deleteRideRequest(id);
         return ResponseEntity.status(HttpStatus.OK).build();
     }
 }

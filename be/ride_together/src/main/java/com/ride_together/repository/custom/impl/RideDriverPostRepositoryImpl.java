@@ -1,9 +1,9 @@
 package com.ride_together.repository.custom.impl;
 
-import com.ride_together.dto.request.RideRequestSearchDTO;
+import com.ride_together.dto.request.RideDriverPostSearchRequest;
 import com.ride_together.dto.response.PageResponse;
-import com.ride_together.entity.RideRequest;
-import com.ride_together.repository.custom.RideRequestRepositoryCustom;
+import com.ride_together.entity.RideDriverPost;
+import com.ride_together.repository.custom.RideDriverPostRepositoryCustom;
 import com.ride_together.util.StringUtil;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
@@ -16,18 +16,18 @@ import java.util.List;
 import java.util.Map;
 
 @Repository
-public class RideRequestRepositoryImpl implements RideRequestRepositoryCustom {
+public class RideDriverPostRepositoryImpl implements RideDriverPostRepositoryCustom {
     @PersistenceContext
     private EntityManager entityManager;
 
-    private void joinTable(RideRequestSearchDTO req, StringBuilder query) {
+    private void joinTable(RideDriverPostSearchRequest req, StringBuilder query) {
         if (req.getUserId() != null || StringUtil.validate(req.getFullName()) || StringUtil.validate(req.getUserEmail()) ||
                 StringUtil.validate(req.getUserPhoneNumber())) {
             query.append(" INNER JOIN users u on u.id = rr.user_id ");
         }
     }
 
-    private void handleQuery(RideRequestSearchDTO req, StringBuilder where, Map<String, Object> params) {
+    private void handleQuery(RideDriverPostSearchRequest req, StringBuilder where, Map<String, Object> params) {
         if (req.getStartLocationLatitude() != null && req.getStartLocationLongitude() != null
                 && req.getEndLocationLatitude() != null && req.getEndLocationLongitude() != null
         ) {
@@ -93,8 +93,8 @@ public class RideRequestRepositoryImpl implements RideRequestRepositoryCustom {
     }
 
     @Override
-    public PageResponse<RideRequest> findWithinDistance(RideRequestSearchDTO request, int page, int size) {
-        StringBuilder query = new StringBuilder(" SELECT rr.* FROM ride_request rr ");
+    public PageResponse<RideDriverPost> findWithinDistance(RideDriverPostSearchRequest request, int page, int size) {
+        StringBuilder query = new StringBuilder(" SELECT rr.* FROM ride_driver_post rr ");
         joinTable(request, query);
         StringBuilder where = new StringBuilder(" WHERE 1 = 1 ");
         Map<String, Object> params = new HashMap<>();
@@ -103,7 +103,7 @@ public class RideRequestRepositoryImpl implements RideRequestRepositoryCustom {
         query.append(" GROUP BY rr.id ");
         query.append(" ORDER BY rr.created_at DESC");
         Query countQuery = entityManager.createNativeQuery(query.toString());
-        Query dataQuery = entityManager.createNativeQuery(query.toString(), RideRequest.class)
+        Query dataQuery = entityManager.createNativeQuery(query.toString(), RideDriverPost.class)
                 .setFirstResult((page - 1) * size)
                 .setMaxResults(size);
         // Set all parameters
@@ -113,10 +113,10 @@ public class RideRequestRepositoryImpl implements RideRequestRepositoryCustom {
         }
         //Get result and total elements
         long totalElement = countQuery.getResultList().size();
-        List<RideRequest> result = new ArrayList<>();
+        List<RideDriverPost> result = new ArrayList<>();
         if (totalElement != 0)
             result = dataQuery.getResultList();
-        return PageResponse.<RideRequest>builder()
+        return PageResponse.<RideDriverPost>builder()
                 .totalPage((int) Math.ceil((double) totalElement / size))
                 .currentPage(page)
                 .pageSize(size)
