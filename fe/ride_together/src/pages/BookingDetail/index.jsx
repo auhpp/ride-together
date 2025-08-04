@@ -196,6 +196,7 @@ export default function BookingDetail() {
                                     open={openFormReview}
                                     setOpen={openFormReview}
                                     ridePost={ridePost}
+                                    booking={booking}
                                 // onConfirm={}
                                 />
                             }

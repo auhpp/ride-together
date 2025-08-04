@@ -30,16 +30,22 @@ export default function Sidebar() {
             icon: AccountBoxIcon,
         },
         {
-            name: "Danh mục chuyến đi",
+            name: "Bài đăng chuyến đi",
             link: routes.searchRidePost,
             icon: MapIcon
         },
         {
-            name: "Bài đăng tìm chuyến",
+            name: "Bài đăng tìm tài xế",
             link: routes.searchRideRequestAdmin,
             icon: TravelExploreIcon
         },
-    ];
+    ].map((nav) => {
+        const isActive = location.pathname.startsWith(nav.link);
+        return {
+            ...nav,
+            active: isActive,
+        };
+    });
 
     return (
         <Drawer
@@ -59,14 +65,17 @@ export default function Sidebar() {
                     <img src={logo} alt="Logo" style={{ width: 100, cursor: 'pointer' }} onClick={() => navigate('/')} />
                 </Box>
             </Toolbar>
-            <List>
+            <List style={{ marginInline: 2 }}>
                 {listNav.map((nav, index) => {
                     // const isActive = location.pathname.includes(nav.link);
                     const Icon = nav.icon;
 
                     return (
                         <Box key={nav.name}>
-                            <ListItem disablePadding>
+                            <ListItem disablePadding style={nav.active ? {
+                                backgroundColor: "var(--primary-color)",
+                                borderRadius: 8,
+                            } : {}}>
                                 <ListItemButton
                                     onClick={() => navigate(nav.link)}
                                 // sx={{
@@ -80,9 +89,9 @@ export default function Sidebar() {
                                     <ListItemIcon
                                     //  sx={{ color: isActive ? 'white' : 'text.secondary' }}
                                     >
-                                        <Icon />
+                                        <Icon style={nav.active ? { color: "white" } : {}} />
                                     </ListItemIcon>
-                                    <ListItemText primary={nav.name} />
+                                    <ListItemText primary={nav.name} style={nav.active ? { color: "white" } : {}} />
                                 </ListItemButton>
                             </ListItem>
                             {nav.divider && <Divider sx={{ my: 1 }} />}

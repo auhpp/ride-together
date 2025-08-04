@@ -124,21 +124,21 @@ export default function UserInfoDetail({
 
                         <div className={cn("info-item")}>
                             <div className={cn("info-row")}>
-                                <div className={cn("info-label")}>Địa chỉ:</div>
+                                <div className={cn("info-label")}>Địa chỉ</div>
                                 <div className={cn("info-value")}>{user?.address}</div>
                             </div>
                             <div className={cn("info-row")}>
-                                <div className={cn("info-label")}>Năm sinh:</div>
+                                <div className={cn("info-label")}>Năm sinh</div>
                                 <div className={cn("info-value")}>{user?.dateOfBirth && formatDate(user.dateOfBirth)}</div>
                             </div>
                             <div className={cn("info-row")}>
-                                <div className={cn("info-label")}>Giới tính:</div>
+                                <div className={cn("info-label")}>Giới tính</div>
                                 <div className={cn("info-value")}>{GENDER[user?.gender]}</div>
                             </div>
                             {
                                 !isAdmin &&
                                 <div className={cn("info-row")}>
-                                    <div className={cn("info-label")}>Kinh nghiệm lái xe:</div>
+                                    <div className={cn("info-label")}>Kinh nghiệm lái xe</div>
                                     <div className={cn("info-value")}>
                                         {user?.drivingExperience ? `${user.drivingExperience} năm` : ""}
                                     </div>

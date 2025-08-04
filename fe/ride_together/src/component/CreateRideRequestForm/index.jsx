@@ -7,10 +7,13 @@ import classNames from "classnames/bind";
 import LocationInput from "../LocationInput";
 import DateInput from "../DateInput";
 import SeatInput from "../SeatInput";
-import { useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { routes } from "../../config/routes";
 import { createRideRequest } from "../../services/rideRequestService";
+import { AuthContext } from "../../context/AuthContext";
+import ContactInfoForm from "../ContactInfoForm";
+import dayjs from "dayjs";
 
 const cn = classNames.bind(style);
 export default function CreateRideRequestForm({
@@ -19,8 +22,20 @@ export default function CreateRideRequestForm({
     const [seat, setSeat] = useState(rideRequest?.seat ?? "")
     const [note, setNote] = useState(rideRequest?.note ?? "")
     const navigate = useNavigate()
+    const [open, setOPen] = useState(false)
+    const { user } = useContext(AuthContext);
+    const [newUser, setUser] = useState()
     // const [isUpdate, setIsUpdate] = useState(false);
     const [routeRideRequest, setRouteRideRequest] = useState([]);
+    const [startLocation, setStartLocation] = useState(rideRequest.startLocation);
+    const [endLocation, setEndLocation] = useState(rideRequest.endLocation);
+    const [departureDate, setDepartureDate] = useState(rideRequest.departureDate ?? dayjs(new Date()).format('YYYY-MM-DD'))
+    useEffect(
+        () => {
+            if (user)
+                setUser({ phoneNumber: user.phoneNumber })
+        }, [user]
+    )
 
     //handle submit to create a ride request
     async function handleSubmit() {
@@ -31,23 +46,31 @@ export default function CreateRideRequestForm({
             ) {
                 valid = false;
             }
+            if (newUser.phoneNumber == null || newUser.phoneNumber == "") {
+                valid = false;
+                setOPen(true)
+            }
             if (valid) {
                 console.log(valid)
                 const data = await createRideRequest({
                     id: rideRequest?.id ? rideRequest.id : "",
-                    departureDate: rideRequest.departureDate,
-                    endLocation: rideRequest.endLocation.name,
-                    startLocation: rideRequest.startLocation.name,
-                    endLocationLatitude: rideRequest.endLocation.latitude,
-                    endLocationLongitude: rideRequest.endLocation.longitude,
-                    startLocationLatitude: rideRequest.startLocation.latitude,
-                    startLocationLongitude: rideRequest.startLocation.longitude,
+                    departureDate: departureDate,
+                    endLocation: endLocation.name,
+                    startLocation: startLocation.name,
+                    endLocationLatitude: endLocation.latitude,
+                    endLocationLongitude: endLocation.longitude,
+                    startLocationLatitude: startLocation.latitude,
+                    startLocationLongitude: startLocation.longitude,
                     note: note,
                     seat: seat,
                     routes: routeRideRequest
                 });
                 if (data.code == 201) {
-                    navigate(routes.rideRequestList, { replace: true })
+                    if (rideRequest.id) {
+                        navigate(routes.rideRequestDetail.replace(":id", rideRequest.id))
+                    }
+                    else
+                        navigate(routes.rideRequestList, { replace: true })
                 }
             }
         }
@@ -91,20 +114,22 @@ export default function CreateRideRequestForm({
                     <Grid size={12} marginBottom={1}>
                         <LocationInput
                             label={"Điểm đón"}
-                            location={rideRequest.startLocation}
+                            location={startLocation}
+                            setLocation={setStartLocation}
                         />
                     </Grid>
                     <Grid size={12} marginBottom={1}>
                         <LocationInput
-                            location={rideRequest.endLocation}
+                            location={endLocation}
+                            setLocation={setEndLocation}
                             label={"Điểm đến"}
                         />
                     </Grid>
                     <Grid container marginBottom={1} size={12} spacing={1}>
                         <DateInput
                             label={"Ngày khởi hành"}
-                            date={rideRequest.departureDate}
-
+                            date={departureDate}
+                            setDate={setDepartureDate}
                         />
                         <Grid size={4}>
                             <SeatInput
@@ -130,11 +155,16 @@ export default function CreateRideRequestForm({
                         <Button style={{ "width": "100%" }}
                             onClick={handleSubmit}
                             variant="contained" color="primary">{
-                                rideRequest?.id ? "Cập nhật" : "Đăng tìm chuyến"
+                                rideRequest?.id ? "Cập nhật" : "Đăng"
                             }</Button>
                     </Grid>
                 </Grid>
             </div>
+            <ContactInfoForm
+                open={open}
+                setOpen={setOPen}
+                setUser={setUser}
+            />
         </>
     )
 }

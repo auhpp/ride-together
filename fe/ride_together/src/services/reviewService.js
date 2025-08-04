@@ -1,9 +1,9 @@
 import API from "../config/api";
 
-export async function createReview({ id, comment, rating, ridePostId }) {
+export async function createReview({ id, comment, rating, bookingId }) {
     try {
         const response = await API.post("/review", {
-            id, comment, rating, ridePostId
+            id, comment, rating, bookingId
         }, {
             headers: { 'Content-Type': 'application/json' },
             requiresAuth: true,

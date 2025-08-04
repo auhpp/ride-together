@@ -66,7 +66,7 @@ export default function RideRequestItem({
         <>
             {
                 rideRequest &&
-                <Card
+                <div
                     onClick={() => {
                         if (isNavigate) {
                             onNavigate ? onNavigate() :
@@ -87,19 +87,19 @@ export default function RideRequestItem({
                         </Grid>
                         <Grid container>
                             <Grid size={4}>
-                                <Typography fontWeight={"bold"}>{rideRequest?.startLocation}</Typography>
+                                <Typography fontWeight={"bold"}>{rideRequest?.startLocation.name}</Typography>
                             </Grid>
                             <Grid size={4} justifyContent={"center"} textAlign={"center"}>
                                 <DoubleArrowIcon />
                             </Grid>
                             <Grid size={4}>
-                                <Typography fontWeight={"bold"}>{rideRequest?.endLocation}</Typography>
+                                <Typography fontWeight={"bold"}>{rideRequest?.endLocation.name}</Typography>
                             </Grid>
                         </Grid>
                         <Grid container marginTop={1}>
                             <Grid size={6} container>
                                 <Grid size={4}>
-                                    <Typography className={cn('info-label')}>Ngày khởi hành: </Typography>
+                                    <Typography className={cn('info-label')}>Ngày khởi hành </Typography>
                                 </Grid>
                                 <Grid size={8}>
                                     <Typography>{rideRequest?.departureDate && formatDate(rideRequest?.departureDate)}</Typography>
@@ -107,7 +107,7 @@ export default function RideRequestItem({
                             </Grid>
                             <Grid size={6} container>
                                 <Grid size={4}>
-                                    <Typography className={cn('info-label')}>Số ghế: </Typography>
+                                    <Typography className={cn('info-label')}>Số ghế </Typography>
                                 </Grid>
                                 <Grid size={8}>
                                     <Typography>{rideRequest?.seat}</Typography>
@@ -117,7 +117,7 @@ export default function RideRequestItem({
                         <Grid container marginTop={1}>
                             <Grid size={6} container>
                                 <Grid size={4}>
-                                    <Typography className={cn('info-label')}>Ngày đăng: </Typography>
+                                    <Typography className={cn('info-label')}>Ngày đăng </Typography>
                                 </Grid>
                                 <Grid size={8}>
                                     <Typography>{rideRequest?.createdAt && formatDateTime(rideRequest?.createdAt)}</Typography>
@@ -127,7 +127,7 @@ export default function RideRequestItem({
                                 rideRequest?.status == "CANCEL" &&
                                 <Grid size={6} container>
                                     <Grid size={4}>
-                                        <Typography className={cn('info-label')}>Người hủy: </Typography>
+                                        <Typography className={cn('info-label')}>Người hủy </Typography>
                                     </Grid>
                                     <Grid size={8}>
                                         <Typography>{rideRequest?.canceler == "ADMIN" ? "Người quản trị" : "Bạn"}</Typography>
@@ -183,7 +183,7 @@ export default function RideRequestItem({
                             </Grid>
                         }
                     </CardContent>
-                </Card>
+                </div>
             }
         </>
     )

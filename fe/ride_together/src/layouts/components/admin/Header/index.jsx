@@ -27,8 +27,8 @@ export default function Header() {
     // get image
     useEffect(() => {
         (async () => {
-            if (user) {
-                const avatarUrl = user.avatar;
+            if (user && user?.avatar) {
+                const avatarUrl = user?.avatar;
                 const firstSlashIndex = avatarUrl.indexOf("/");
                 const lastSlashIndex = avatarUrl.lastIndexOf("/");
                 const fileName = avatarUrl.substring(lastSlashIndex + 1);

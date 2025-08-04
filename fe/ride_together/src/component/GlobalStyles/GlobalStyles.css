@@ -18,7 +18,8 @@
   --grey-border: #c5c5c5;
   --dark-blue: #00008a;
   --light-blue: #08f;
-}
+  --primary-color: #1976d2
+;}
 
 * {
   margin: 0;

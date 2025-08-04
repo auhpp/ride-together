@@ -30,7 +30,9 @@ export default function UserInfo({
     const navigate = useNavigate();
 
     const handleChangePassword = async () => {
-        navigate(routes.resetPasswordAdmin)
+        if (isAdmin) navigate(routes.resetPasswordAdmin)
+        else
+            navigate(routes.password.replace(":id", currentUser.id))
     }
     //Options will display on header of group chat
     const options = [

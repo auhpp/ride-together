@@ -139,136 +139,138 @@ export default function ForgetPassword() {
     }
     return (
         <>
-            <Container maxWidth="sm">
-                <div className={cn("main-content")}>
-                    {
-                        loading ? (
-                            <Grid justifyContent={"center"} alignItems={"center"} >
-                                <CircularProgress color="success" size="3rem" />
-                            </Grid>
-                        ) : (
-                            <div className={cn("inner-content")}>
-                                {
-                                    display.email &&
-                                    <Card sx={{ minWidth: 460, padding: 2 }} className="p-2" >
-                                        <CardContent>
-                                            <Grid marginBottom={1} container alignItems={"center"} spacing={1}>
-                                                <Grid size={1}>
-                                                    <div onClick={() => navigate(-1)} className={cn("back-previous-page")}>
-                                                        <ArrowBackIcon style={{ fontSize: "26px" }} />
-                                                    </div>
-                                                </Grid>
-                                                <Grid size={11}>
-                                                    <Typography textAlign={"center"}
-                                                        style={{ fontSize: "22px" }}
-                                                    >
-                                                        Đặt lại mật khẩu
-                                                    </Typography>
-                                                </Grid>
-                                                {
+            <div className={cn("contain")}>
+                <Container maxWidth="sm">
+                    <div className={cn("main-content")}>
+                        {
+                            loading ? (
+                                <Grid justifyContent={"center"} alignItems={"center"} >
+                                    <CircularProgress color="success" size="3rem" />
+                                </Grid>
+                            ) : (
+                                <div className={cn("inner-content")}>
+                                    {
+                                        display.email &&
+                                        <Card sx={{ minWidth: 460, padding: 2 }} className="p-2" >
+                                            <CardContent>
+                                                <Grid marginBottom={1} container alignItems={"center"} spacing={1}>
+                                                    <Grid size={1}>
+                                                        <div onClick={() => navigate(-1)} className={cn("back-previous-page")}>
+                                                            <ArrowBackIcon style={{ fontSize: "26px" }} />
+                                                        </div>
+                                                    </Grid>
+                                                    <Grid size={11}>
+                                                        <Typography textAlign={"center"}
+                                                            style={{ fontSize: "22px" }}
+                                                        >
+                                                            Đặt lại mật khẩu
+                                                        </Typography>
+                                                    </Grid>
+                                                    {
 
-                                                    emailShowError && (
+                                                        emailShowError && (
+                                                            <Grid size={12}>
+                                                                <Alert severity="error"
+                                                                    style={{ fontSize: "14px" }}
+                                                                >Email không tồn tại trong hệ thống</Alert>
+                                                            </Grid>
+                                                        )
+                                                    }
+                                                </Grid>
+                                                <div className="input mt-4">
+                                                    <EmailInput
+                                                        email={email}
+                                                        setEmail={setEmail}
+                                                        error={emailError}
+                                                        setError={setEmailError}
+                                                    />
+                                                </div>
+                                            </CardContent>
+                                            <CardActions style={{ paddingInline: 16 }}>
+                                                <Button
+                                                    disabled={email ? false : true}
+                                                    onClick={() => handleSubmitSendEmail()}
+                                                    className="col text-center"
+                                                    variant="contained"
+                                                    color="primary" size="large"
+                                                    style={{ width: "100%" }}
+                                                >
+                                                    Tiếp theo
+                                                </Button>
+                                            </CardActions>
+                                        </Card>
+                                    }
+                                    {
+                                        display.otp &&
+                                        <OTPForm
+                                            resend={handleSubmitSendEmail}
+                                            submit={handleSubmitOtp}
+                                            error={otpError}
+                                        />
+                                    }
+                                    {
+                                        display.inputPassword &&
+                                        <Card sx={{ width: 460, padding: 2 }} className="p-2" >
+                                            <CardContent>
+                                                <Grid marginBottom={1} container alignItems={"center"} spacing={1}>
+                                                    <Grid size={1}>
+                                                        <div onClick={() => navigate(-1)} className={cn("back-previous-page")}>
+                                                            <ArrowBackIcon style={{ fontSize: "26px" }} />
+                                                        </div>
+                                                    </Grid>
+                                                    <Grid size={11}>
+                                                        <Typography textAlign={"center"}
+                                                            style={{ fontSize: "22px" }}
+                                                        >
+                                                            Nhập mật khẩu mới
+                                                        </Typography>
+                                                    </Grid>
+                                                </Grid>
+                                                <div className="input mt-4">
+                                                    <Grid container spacing={2}>
                                                         <Grid size={12}>
-                                                            <Alert severity="error"
-                                                                style={{ fontSize: "14px" }}
-                                                            >Email không tồn tại trong hệ thống</Alert>
+                                                            <PasswordInput
+                                                                label={"Mật khẩu"}
+                                                                password={password}
+                                                                setPassword={setPassword}
+                                                                error={passwordError}
+                                                                setError={setPasswordError}
+                                                                isValidateStrength={true}
+                                                            />
                                                         </Grid>
-                                                    )
-                                                }
-                                            </Grid>
-                                            <div className="input mt-4">
-                                                <EmailInput
-                                                    email={email}
-                                                    setEmail={setEmail}
-                                                    error={emailError}
-                                                    setError={setEmailError}
-                                                />
-                                            </div>
-                                        </CardContent>
-                                        <CardActions style={{ paddingInline: 16 }}>
-                                            <Button
-                                                disabled={email ? false : true}
-                                                onClick={() => handleSubmitSendEmail()}
-                                                className="col text-center"
-                                                variant="contained"
-                                                color="primary" size="large"
-                                                style={{ width: "100%" }}
-                                            >
-                                                Tiếp theo
-                                            </Button>
-                                        </CardActions>
-                                    </Card>
-                                }
-                                {
-                                    display.otp &&
-                                    <OTPForm
-                                        resend={handleSubmitSendEmail}
-                                        submit={handleSubmitOtp}
-                                        error={otpError}
-                                    />
-                                }
-                                {
-                                    display.inputPassword &&
-                                    <Card sx={{ width: 460, padding: 2 }} className="p-2" >
-                                        <CardContent>
-                                            <Grid marginBottom={1} container alignItems={"center"} spacing={1}>
-                                                <Grid size={1}>
-                                                    <div onClick={() => navigate(-1)} className={cn("back-previous-page")}>
-                                                        <ArrowBackIcon style={{ fontSize: "26px" }} />
-                                                    </div>
-                                                </Grid>
-                                                <Grid size={11}>
-                                                    <Typography textAlign={"center"}
-                                                        style={{ fontSize: "22px" }}
-                                                    >
-                                                        Nhập mật khẩu mới
-                                                    </Typography>
-                                                </Grid>
-                                            </Grid>
-                                            <div className="input mt-4">
-                                                <Grid container spacing={2}>
-                                                    <Grid size={12}>
-                                                        <PasswordInput
-                                                            label={"Mật khẩu"}
-                                                            password={password}
-                                                            setPassword={setPassword}
-                                                            error={passwordError}
-                                                            setError={setPasswordError}
-                                                            isValidateStrength={true}
-                                                        />
+                                                        <Grid size={12}>
+                                                            <PasswordInput
+                                                                label={"Xác nhận mật khẩu"}
+                                                                password={confirmPassword}
+                                                                setPassword={setConfirmPassword}
+                                                                error={confirmPasswordError}
+                                                                setError={setConfirmPasswordError}
+                                                                isValidateStrength={false}
+                                                            />
+                                                        </Grid>
                                                     </Grid>
-                                                    <Grid size={12}>
-                                                        <PasswordInput
-                                                            label={"Xác nhận mật khẩu"}
-                                                            password={confirmPassword}
-                                                            setPassword={setConfirmPassword}
-                                                            error={confirmPasswordError}
-                                                            setError={setConfirmPasswordError}
-                                                            isValidateStrength={false}
-                                                        />
-                                                    </Grid>
-                                                </Grid>
-                                            </div>
-                                        </CardContent>
-                                        <CardActions className="ms-2 me-2 d-flex justify-content-center">
-                                            <Button
+                                                </div>
+                                            </CardContent>
+                                            <CardActions className="ms-2 me-2 d-flex justify-content-center">
+                                                <Button
 
-                                                onClick={handleSubmitResetPassword}
-                                                className="col text-center"
-                                                variant="contained"
-                                                color="primary" size="large"
-                                                style={{ width: "100%" }}
-                                            >
-                                                Xác nhận
-                                            </Button>
-                                        </CardActions>
-                                    </Card>
-                                }
-                            </div>
-                        )
-                    }
-                </div>
-            </Container >
+                                                    onClick={handleSubmitResetPassword}
+                                                    className="col text-center"
+                                                    variant="contained"
+                                                    color="primary" size="large"
+                                                    style={{ width: "100%" }}
+                                                >
+                                                    Xác nhận
+                                                </Button>
+                                            </CardActions>
+                                        </Card>
+                                    }
+                                </div>
+                            )
+                        }
+                    </div>
+                </Container >
+            </div>
         </>
     );
 }

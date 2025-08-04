@@ -190,21 +190,7 @@ export default function SearchTrip() {
                             </Grid>
                         )
                     }
-                    {
-                        showSearchMore && (
-                            <Grid container justifyContent={"end"} >
-                                <Fab
-                                    onClick={handleNavigateToCreateRideRequest}
-                                    title="Tìm chuyến"
-                                    color="primary"
-                                    aria-label="add"
-                                    className={cn("fab")}
-                                >
-                                    <TravelExploreIcon />
-                                </Fab>
-                            </Grid>
-                        )
-                    }
+
                     {
                         ridePosts.length != 0 &&
                         <Grid size={12}>
@@ -221,6 +207,19 @@ export default function SearchTrip() {
                     }
                 </Grid>
             </Grid>
+            {
+                showSearchMore && (
+                    <Fab
+                        onClick={handleNavigateToCreateRideRequest}
+                        title="Đăng bài tìm tài xế"
+                        color="primary"
+                        aria-label="add"
+                        className={cn("fab")}
+                    >
+                        <TravelExploreIcon />
+                    </Fab>
+                )
+            }
         </>
     )
 }

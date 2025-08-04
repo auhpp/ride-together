@@ -1,14 +1,14 @@
-# Niên luận Cơ sở/Chuyên ngành
+# Niên luận Chuyên ngành
 
-**Học kỳ**: X, **Năm học**: 20XX-20XX
+**Học kỳ**: 3, **Năm học**: 2024-2025
 
-**Mã học phần**: X
+**Mã học phần**: CT466
 
-**MSSV**: X
+**MSSV**: B2205926
 
-**Họ tên**: X
+**Họ tên**: Hồ Phan Phi Âu
 
-**Tên đề tài**: X
+**Tên đề tài**: Xây dựng website điều phối nhóm đi xe chung
 
 ---
 

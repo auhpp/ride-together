@@ -27,7 +27,7 @@
 .icon {
   font-size: 32px;
   margin-right: 16px;
-  color: var(--primary-color);
+  /* color: var(--primary-color); */
   flex-shrink: 0;
 }
 
@@ -56,5 +56,5 @@
 }
 
 .vehicle-actions svg:hover {
-  color: var(--primary-color);
+  /* color: var(--primary-color); */
 }

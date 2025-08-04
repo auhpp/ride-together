@@ -2,11 +2,13 @@ import { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import ChatBubbleOutlineIcon from '@mui/icons-material/ChatBubbleOutline';
 import ModalWarningDelete from "../../../component/ModalWarningDelete";
-import { Button, CircularProgress, Grid, Typography } from "@mui/material";
+import { Box, Button, CircularProgress, Grid, Typography } from "@mui/material";
 import style from "./RideRequestDetailAdmin.module.css"
 import classNames from "classnames/bind";
 import { createRideRequest, getRideRequests } from "../../../services/rideRequestService";
 import RideRequestItem from "../../../component/RideRequestItem";
+import ArrowBackIosIcon from '@mui/icons-material/ArrowBackIos';
+
 const cn = classNames.bind(style)
 
 export default function RideRequestDetailAdmin() {
@@ -72,6 +74,14 @@ export default function RideRequestDetailAdmin() {
                         {
                             rideRequest &&
                             <Grid padding={3}>
+                                <Grid container justifyContent="space-between" alignItems="center" mb={2}>
+                                    <Grid item sx={{ cursor: 'pointer' }} onClick={() => navigate(-1)}>
+                                        <Box display="flex" alignItems="center">
+                                            <ArrowBackIosIcon fontSize="small" />
+                                            <Typography fontWeight="medium">QUAY LẠI</Typography>
+                                        </Box>
+                                    </Grid>
+                                </Grid>
                                 <div className={cn("inner-content")}>
                                     {
                                         rideRequest && rideRequest.status == "WAIT" && (

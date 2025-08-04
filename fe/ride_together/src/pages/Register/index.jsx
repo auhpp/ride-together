@@ -87,6 +87,7 @@ export default function Register() {
     }
     return (
         <>
+        <div className={cn('contain')}>
             <Container maxWidth="sm">
                 <div className={cn("main-content")}>
                     {
@@ -169,6 +170,7 @@ export default function Register() {
                     }
                 </div>
             </Container>
+        </div>
         </>
     )
 }

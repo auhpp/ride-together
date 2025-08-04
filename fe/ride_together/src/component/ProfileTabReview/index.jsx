@@ -60,11 +60,17 @@ export default function ProfileTabReview({
             }
             {
                 reviews.map(
-                    it => (
-                        < ReviewItem
-                            review={it}
-                            key={it.id}
-                        />
+                    (it, index) => (
+                        <>
+                            < ReviewItem
+                                review={it}
+                                key={it.id}
+                            />
+                            {
+                                index != (reviews.length - 1) &&
+                                <div className={cn("hr-item")}></div>
+                            }
+                        </>
                     )
                 )
             }

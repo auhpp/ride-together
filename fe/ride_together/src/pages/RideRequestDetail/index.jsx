@@ -10,6 +10,9 @@ import ChairAltIcon from '@mui/icons-material/ChairAlt';
 import { AuthContext } from "../../context/AuthContext";
 import { createRideRequest, deleteRideRequest, getRideRequests } from "../../services/rideRequestService";
 import RideRequestItem from "../../component/RideRequestItem";
+import EditIcon from '@mui/icons-material/Edit';
+import { routes } from "../../config/routes";
+
 const cn = classNames.bind(style);
 
 export default function RideRequestDetail() {
@@ -91,6 +94,24 @@ export default function RideRequestDetail() {
                             <Grid padding={3}>
 
                                 <div className={cn("inner-content")}>
+                                    {
+                                        isEdit && (
+                                            <Grid container justifyContent={"end"} marginBottom={1} spacing={1}>
+
+                                                {
+                                                    rideRequest && rideRequest.status == "WAIT" && (
+                                                        <Button
+                                                            onClick={() => navigate(routes.createRideRequest,
+                                                                { state: { rideRequest: rideRequest } })}
+                                                            variant="contained" color="success">
+                                                            <EditIcon />
+                                                            Chỉnh sửa
+                                                        </Button>
+                                                    )
+                                                }
+                                            </Grid>
+                                        )
+                                    }
                                     <RideRequestItem
                                         rideRequest={rideRequest}
                                         isNavigate={false}

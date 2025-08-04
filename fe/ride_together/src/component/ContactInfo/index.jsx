@@ -47,7 +47,7 @@ export default function ContactInfo({
 
             switch (name) {
                 case 'phoneNumber':
-                    if (!isPhoneNumber(value)) {
+                    if (value && !isPhoneNumber(value)) {
                         stateObj[name] = 'Vui lòng đúng định dạng số điện thoại.';
                     }
                     break;
@@ -137,11 +137,11 @@ export default function ContactInfo({
 
                         <div className={cn("info-item")}>
                             <div className={cn("info-row")}>
-                                <div className={cn("info-label")}>Email:</div>
+                                <div className={cn("info-label")}>Email</div>
                                 <div className={cn("info-value")}>{user.email}</div>
                             </div>
                             <div className={cn("info-row")}>
-                                <div className={cn("info-label")}>Số điện thoại:</div>
+                                <div className={cn("info-label")}>Số điện thoại</div>
                                 <div className={cn("info-value")}>{user?.phoneNumber}</div>
                             </div>
                         </div>

@@ -61,7 +61,7 @@ export default function RidePostItem({
     }
     return (
         <>
-            <Card
+            <div
                 onClick={() => {
                     if (isNavigate) {
                         onNavigate ? onNavigate() :
@@ -115,7 +115,7 @@ export default function RidePostItem({
                     <Grid container marginTop={1}>
                         <Grid size={6} container>
                             <Grid size={4}>
-                                <Typography className={cn('info-label')}>Ngày khởi hành: </Typography>
+                                <Typography className={cn('info-label')}>Ngày khởi hành </Typography>
                             </Grid>
                             <Grid size={8}>
                                 <Typography>{ridePost?.departureDate && formatDate(ridePost?.departureDate)}</Typography>
@@ -123,7 +123,7 @@ export default function RidePostItem({
                         </Grid>
                         <Grid size={6} container>
                             <Grid size={4}>
-                                <Typography className={cn('info-label')}>Giờ khởi hành: </Typography>
+                                <Typography className={cn('info-label')}>Giờ khởi hành </Typography>
                             </Grid>
                             <Grid size={8}>
                                 <Typography>{ridePost?.departureTime}</Typography>
@@ -133,7 +133,7 @@ export default function RidePostItem({
                     <Grid container marginTop={1}>
                         <Grid size={6} container>
                             <Grid size={4}>
-                                <Typography className={cn('info-label')}>Số ghế trống: </Typography>
+                                <Typography className={cn('info-label')}>Số ghế trống </Typography>
                             </Grid>
                             <Grid size={8}>
                                 <Typography>{ridePost?.seatAvailable + "/" + ridePost?.seat}</Typography>
@@ -141,7 +141,7 @@ export default function RidePostItem({
                         </Grid>
                         <Grid size={6} container>
                             <Grid size={4}>
-                                <Typography className={cn('info-label')}>Giá: </Typography>
+                                <Typography className={cn('info-label')}>Giá </Typography>
                             </Grid>
                             <Grid size={8}>
                                 <Typography className={cn('price')}>
@@ -166,7 +166,7 @@ export default function RidePostItem({
                     <Grid container marginTop={1}>
                         <Grid size={6} container>
                             <Grid size={4}>
-                                <Typography className={cn('info-label')}>Ngày đăng: </Typography>
+                                <Typography className={cn('info-label')}>Ngày đăng </Typography>
                             </Grid>
                             <Grid size={8}>
                                 <Typography>{ridePost?.createdAt && formatDateTime(ridePost?.createdAt)}</Typography>
@@ -176,7 +176,7 @@ export default function RidePostItem({
                             ridePost.status == "CANCELLED" &&
                             <Grid size={6} container>
                                 <Grid size={4}>
-                                    <Typography className={cn('info-label')}>Người hủy: </Typography>
+                                    <Typography className={cn('info-label')}>Người hủy </Typography>
                                 </Grid>
                                 <Grid size={8}>
                                     <Typography>{ridePost.canceler == "ADMIN" ? "Người quản trị" : "Bạn"}</Typography>
@@ -235,7 +235,7 @@ export default function RidePostItem({
                 <CardActions>
 
                 </CardActions>
-            </Card>
+            </div>
         </>
     )
 }

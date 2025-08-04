@@ -7,11 +7,13 @@ import ChatBubbleOutlineIcon from '@mui/icons-material/ChatBubbleOutline';
 import Vehicle from "../../../component/Vehicle";
 import DirectionsCarIcon from '@mui/icons-material/DirectionsCar';
 import ModalWarningDelete from "../../../component/ModalWarningDelete";
-import { Button, CircularProgress, Grid, Typography } from "@mui/material";
+import { Box, Button, CircularProgress, Grid, Typography } from "@mui/material";
 import style from "./RidePostDetail.module.css"
 import classNames from "classnames/bind";
 import ProfileTabReview from "../../../component/ProfileTabReview";
 import ReviewsIcon from '@mui/icons-material/Reviews';
+import ArrowBackIosIcon from '@mui/icons-material/ArrowBackIos';
+
 const cn = classNames.bind(style)
 
 export default function RidePostDetailAdmin() {
@@ -78,6 +80,14 @@ export default function RidePostDetailAdmin() {
                         {
                             ridePost &&
                             <Grid padding={3}>
+                                <Grid container justifyContent="space-between" alignItems="center" mb={2}>
+                                    <Grid item sx={{ cursor: 'pointer' }} onClick={() => navigate(-1)}>
+                                        <Box display="flex" alignItems="center">
+                                            <ArrowBackIosIcon fontSize="small" />
+                                            <Typography fontWeight="medium">QUAY LẠI</Typography>
+                                        </Box>
+                                    </Grid>
+                                </Grid>
                                 <div className={cn("inner-content")}>
                                     {
                                         ridePost && ridePost.status == "OPEN" && (

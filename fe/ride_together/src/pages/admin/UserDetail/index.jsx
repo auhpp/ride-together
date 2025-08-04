@@ -143,9 +143,9 @@ export default function UserDetail() {
                                 <InputLabel id="demo-simple-select-label">Role</InputLabel>
                                 <Select
                                     sx={{
-                                        padding: '4px 8px', // Giảm padding
-                                        height: '36px', // Optionally set fixed height
-                                        fontSize: '14px' // Nhỏ lại chữ nếu muốn
+                                        padding: '4px 8px', 
+                                        height: '36px', 
+                                        fontSize: '14px' 
                                     }}
                                     labelId="demo-simple-select-label"
                                     id="demo-simple-select"
@@ -174,9 +174,10 @@ export default function UserDetail() {
                                 </Button>
                             </Grid>
                         </div>
-                        <Grid container spacing={1}>
+                   
+                        <Grid container spacing={1}  alignItems="stretch">
                             <Grid size={6}>
-                                <Paper sx={{ p: 2, boxShadow: 2 }}>
+                                <Paper sx={{ p: 2, boxShadow: 2, height: '100%' }}>
                                     <Grid container spacing={2} alignItems="center">
                                         <Grid item>
                                             <Avatar src={avatarSrc} sx={{ width: 50, height: 50 }} />
@@ -226,7 +227,7 @@ export default function UserDetail() {
                                 </Paper>
                             </Grid>
                             <Grid size={6}>
-                                <Paper sx={{ p: 2, boxShadow: 2 }}>
+                                <Paper sx={{ p: 2, boxShadow: 2, height: '100%' }}>
                                     <Tabs value={0} aria-label="tabs">
                                         <Tab label="Danh sách đánh giá" sx={{ fontSize: 12 }} />
                                     </Tabs>

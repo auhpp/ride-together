@@ -116,7 +116,7 @@ export default function BookingCustomer({ updateBooking, setUpdateBooking, rideP
                     <Grid size={12} marginBottom={1} marginTop={2}>
                         <Grid container alignItems={"center"} spacing={1} marginBottom={1}>
                             <PeopleAltIcon />
-                            <Typography fontWeight={"bold"} >Khách hàng</Typography>
+                            <Typography fontWeight={"bold"} >Hành khách</Typography>
                             {
                                 ridePost?.status == "IN_PROGRESS" && updateBooking && user.role.name !== "ADMIN" &&
                                 <Button

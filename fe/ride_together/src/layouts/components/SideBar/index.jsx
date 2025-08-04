@@ -10,7 +10,7 @@ import Toolbar from '@mui/material/Toolbar';
 import logo from "./../../../assets/images/logo_grey.png";
 import { Badge, Typography } from '@mui/material';
 import { routes } from '../../../config/routes';
-import { useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import Avatar from '../../../component/Avatar';
 import AvatarMaterial from '@mui/material/Avatar';
 import LocalTaxiIcon from '@mui/icons-material/LocalTaxi';
@@ -43,7 +43,7 @@ export default function SideBar() {
     const [countNoti, setCountNoti] = React.useState(new Date())
     const [countMessage, setCountMessage] = React.useState(new Date())
     const { client, connected } = useStompClient(token);
-
+    const location = useLocation()
     const handleDrawerClose = () => {
         setIsClosing(true);
         setMobileOpen(false);
@@ -156,62 +156,82 @@ export default function SideBar() {
         {
             id: 1,
             name: "Tìm chuyến",
-            icon: <SearchIcon sx={{ width: "30px", height: "30px" }} />,
-            route: routes.searchTrip
+            route: routes.searchTrip,
+            getIcon: (isActive) => (
+                <SearchIcon sx={{ width: "30px", height: "30px" }} style={isActive ? { color: "white" } : {}} />
+            ),
         },
         {
             id: 2,
             name: "Tài xế",
-            icon: <LocalTaxiIcon sx={{ width: "30px", height: "30px" }} />,
-            route: routes.driver
+            route: routes.driver,
+            getIcon: (isActive) => (
+                <LocalTaxiIcon sx={{ width: "30px", height: "30px" }} style={isActive ? { color: "white" } : {}} />
+            ),
         },
         {
             id: 3,
             name: "Chuyến đi",
-            icon: <MapIcon sx={{ width: "30px", height: "30px" }} />,
-            route: routes.trip
+            route: routes.trip,
+            getIcon: (isActive) => (
+                <MapIcon sx={{ width: "30px", height: "30px" }} style={isActive ? { color: "white" } : {}} />
+            ),
         },
         {
             id: 4,
-            name: "Bài đăng tìm chuyến",
-            icon: <TravelExploreIcon sx={{ width: "30px", height: "30px" }} />,
-            route: routes.rideRequestList
+            name: "Bài đăng tìm tài xế",
+            route: routes.rideRequestList,
+            getIcon: (isActive) => (
+                <TravelExploreIcon sx={{ width: "30px", height: "30px" }} style={isActive ? { color: "white" } : {}} />
+            ),
         },
         {
             id: 5,
             name: "Tin nhắn",
-            icon:
+
+            route: routes.chat,
+            getIcon: (isActive) => (
                 <Badge badgeContent={numberOfMessage} max={10} color="error">
-                    <TelegramIcon sx={{ width: "30px", height: "30px" }} />
-                </Badge>,
-            route: routes.chat
+                    <TelegramIcon sx={{ width: "30px", height: "30px" }} style={isActive ? { color: "white" } : {}} />
+                </Badge>
+            ),
         },
         {
             id: 6,
             name: "Thông báo",
-            icon:
+
+            route: routes.notification,
+            getIcon: (isActive) => (
                 <Badge badgeContent={numberOfNoti} max={10} color="error">
-                    <NotificationsIcon sx={{ width: "30px", height: "30px" }} />
-                </Badge>,
-            route: routes.notification
+                    <NotificationsIcon sx={{ width: "30px", height: "30px" }} style={isActive ? { color: "white" } : {}} />
+                </Badge>
+            ),
         },
         {
             id: 7,
             name: "Tài khoản",
-            icon: <Avatar
+            getIcon: () => (<Avatar
                 avatarSrc={avatarSrc}
                 setAvatarSrc={setAvatarSrc}
-                isEdit={false} width={40} height={40} />,
-            route: user && routes.profile.replace(":id", user.id)
+                isEdit={false} width={40} height={40} />),
+            route: user && routes.profile.replace(":id", user.id),
+
         },
         {
             id: 8,
             name: "Đăng xuất",
-            icon: <LogoutIcon />,
+            getIcon: () => <LogoutIcon />,
             onClick: logoutAction
 
         }
-    ]
+    ].map((nav) => {
+        const isActive = location.pathname.includes(nav.route);
+        return {
+            ...nav,
+            active: isActive,
+            icon: nav.getIcon(isActive),
+        };
+    });
 
     const drawer = (
         <div>
@@ -219,17 +239,20 @@ export default function SideBar() {
                 <AvatarMaterial src={logo} sx={{ width: 70, height: 70 }} />
                 <Typography fontWeight={600} textTransform={'uppercase'}>Ride together</Typography>
             </Toolbar>
-            <List>
+            <List style={{ marginInline: 2 }}>
                 {drawers.map((item, index) => (
                     <ListItem onClick={() =>
                         item.onClick ? item.onClick() :
                             navigate(item.route)
-                    } key={item.id} disablePadding>
+                    } key={item.id} disablePadding style={item.active ? {
+                        backgroundColor: "var(--primary-color)",
+                        borderRadius: 8
+                    } : { borderRadius: 8 }} >
                         <ListItemButton>
                             <ListItemIcon style={{ "justifyContent": "center" }}>
                                 {item.icon}
                             </ListItemIcon>
-                            <ListItemText primary={item.name} />
+                            <ListItemText style={item.active ? { color: "white" } : {}} primary={item.name} />
                         </ListItemButton>
                     </ListItem>
                 ))}

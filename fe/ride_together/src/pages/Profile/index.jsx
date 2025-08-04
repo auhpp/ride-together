@@ -104,7 +104,10 @@ export default function Profile() {
                                                 }
                                                 <Tab label="Bài đăng" value={2} />
                                                 <Tab label="Đánh giá" value={3} />
-                                                <Tab label="Tuyến đăng ký" value={4} />
+                                                {
+                                                    currentUser.id == id &&
+                                                    <Tab label="Tuyến đăng ký" value={4} />
+                                                }
                                             </Tabs>
                                         </Box>
 
@@ -137,7 +140,10 @@ export default function Profile() {
                                             />
                                         </CustomTabPanel>
                                         <CustomTabPanel value={value} index={4}>
-                                            <ProfileTabRouteSubscription />
+                                            {
+                                                currentUser.id == id &&
+                                                <ProfileTabRouteSubscription />
+                                            }
                                         </CustomTabPanel>
                                     </Box>
                                 </Grid>

@@ -196,8 +196,8 @@ export default function SearchRideRequestAdmin() {
                                 onClick={() => navigate(routes.rideRequestDetailAdmin.replace(":id", item.id))}
                             >
                                 <TableCell>{item.id}</TableCell>
-                                <TableCell className={cn('name')}>{item.startLocation}</TableCell>
-                                <TableCell className={cn('name')}>{item.endLocation}</TableCell>
+                                <TableCell className={cn('name')}>{item.startLocation.name}</TableCell>
+                                <TableCell className={cn('name')}>{item.endLocation.name}</TableCell>
                                 <TableCell>{item.departureTime}</TableCell>
                                 <TableCell>{formatDate(item.departureDate)}</TableCell>
                                 <TableCell>{item.seat}</TableCell>

@@ -46,74 +46,76 @@ export default function Login() {
 
     return (
         <>
-            <Container maxWidth="sm">
-                <div className={cn("main-content")}>
-                    {
-                        loading ? (
-                            <Grid justifyContent={"center"} alignItems={"center"} >
-                                <CircularProgress color="success" size="3rem" />
-                            </Grid>
-                        ) : (
-                            <div className={cn("inner-content")}>
-                                <div className={cn("head")}>
-                                    <Avatar
-                                        sx={{ width: 100, height: 100 }}
-                                        alt="Remy Sharp" src={logo} />
-                                    <div className={cn("title")}>Đăng nhập tài khoản</div>
-                                    {
-                                        error && (
+            <div className={cn('contain')}>
+                <Container maxWidth="sm">
+                    <div className={cn("main-content")}>
+                        {
+                            loading ? (
+                                <Grid justifyContent={"center"} alignItems={"center"} >
+                                    <CircularProgress color="success" size="3rem" />
+                                </Grid>
+                            ) : (
+                                <div className={cn("inner-content")}>
+                                    <div className={cn("head")}>
+                                        <Avatar
+                                            sx={{ width: 100, height: 100 }}
+                                            alt="Remy Sharp" src={logo} />
+                                        <div className={cn("title")}>Đăng nhập tài khoản</div>
+                                        {
+                                            error && (
+                                                <Grid size={12}>
+                                                    <Alert severity="error"
+                                                        style={{ fontSize: "14px" }}
+                                                    >Email hoặc mật khẩu không đúng</Alert>
+                                                </Grid>
+                                            )
+                                        }
+                                    </div>
+                                    <div className={cn("content")}>
+                                        <Grid container spacing={2}>
                                             <Grid size={12}>
-                                                <Alert severity="error"
-                                                    style={{ fontSize: "14px" }}
-                                                >Email hoặc mật khẩu không đúng</Alert>
+                                                <EmailInput
+                                                    email={email}
+                                                    setEmail={setEmail}
+                                                    error={emailError}
+                                                    setError={setEmailError}
+                                                />
                                             </Grid>
-                                        )
-                                    }
+                                            <Grid size={12}>
+                                                <PasswordInput
+                                                    label={"Mật khẩu"}
+                                                    password={password}
+                                                    setPassword={setPassword}
+                                                    error={passwordError}
+                                                    setError={setPasswordError}
+                                                    isValidateStrength={false}
+                                                />
+                                            </Grid>
+                                            <Grid size={12}>
+                                                <Button
+                                                    onClick={handleSubmit}
+                                                    style={{ width: "100%", fontSize: 16 }} variant="contained">Đăng nhập</Button>
+                                            </Grid>
+                                        </Grid>
+                                        <Grid container marginTop={1} justifyContent={"space-between"}>
+                                            <Grid item>
+                                                <Link href={routes.resetPassword} variant="body1">
+                                                    Quên mật khẩu?
+                                                </Link>
+                                            </Grid>
+                                            <Grid item>
+                                                <Link href={routes.register} variant="body1">
+                                                    Chưa có tài khoản? Đăng ký
+                                                </Link>
+                                            </Grid>
+                                        </Grid>
+                                    </div>
                                 </div>
-                                <div className={cn("content")}>
-                                    <Grid container spacing={2}>
-                                        <Grid size={12}>
-                                            <EmailInput
-                                                email={email}
-                                                setEmail={setEmail}
-                                                error={emailError}
-                                                setError={setEmailError}
-                                            />
-                                        </Grid>
-                                        <Grid size={12}>
-                                            <PasswordInput
-                                                label={"Mật khẩu"}
-                                                password={password}
-                                                setPassword={setPassword}
-                                                error={passwordError}
-                                                setError={setPasswordError}
-                                                isValidateStrength={false}
-                                            />
-                                        </Grid>
-                                        <Grid size={12}>
-                                            <Button
-                                                onClick={handleSubmit}
-                                                style={{ width: "100%", fontSize: 16 }} variant="contained">Đăng nhập</Button>
-                                        </Grid>
-                                    </Grid>
-                                    <Grid container marginTop={1} justifyContent={"space-between"}>
-                                        <Grid item>
-                                            <Link href={routes.resetPassword} variant="body1">
-                                                Quên mật khẩu?
-                                            </Link>
-                                        </Grid>
-                                        <Grid item>
-                                            <Link href={routes.register} variant="body1">
-                                                Chưa có tài khoản? Đăng ký
-                                            </Link>
-                                        </Grid>
-                                    </Grid>
-                                </div>
-                            </div>
-                        )
-                    }
-                </div>
-            </Container>
+                            )
+                        }
+                    </div>
+                </Container>
+            </div>
         </>
     )
 }
