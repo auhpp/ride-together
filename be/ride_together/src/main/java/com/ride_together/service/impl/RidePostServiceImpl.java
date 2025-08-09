@@ -6,11 +6,13 @@ import com.ride_together.dto.request.RidePostRequest;
 import com.ride_together.dto.request.RidePostSearchRequest;
 import com.ride_together.dto.response.PageResponse;
 import com.ride_together.dto.response.RidePostResponse;
+import com.ride_together.entity.Booking;
 import com.ride_together.entity.RidePost;
 import com.ride_together.entity.Users;
 import com.ride_together.enums.*;
 import com.ride_together.exception.AppException;
 import com.ride_together.exception.ErrorCode;
+import com.ride_together.repository.BookingRepository;
 import com.ride_together.repository.RidePostRepository;
 import com.ride_together.repository.UserRepository;
 import com.ride_together.repository.VehicleRepository;
@@ -38,6 +40,7 @@ public class RidePostServiceImpl implements RidePostService {
     RidePostConverter ridePostConverter;
     NotificationService notificationService;
     UserRepository userRepository;
+    BookingRepository bookingRepository;
     Double DISTANCE_IN_METERS = 20000.0;
 
     @Override
@@ -95,8 +98,10 @@ public class RidePostServiceImpl implements RidePostService {
                         ridePost.setCanceler(Canceler.OWNER);
                     }
                     ridePost.setStatus(RidePostStatus.CANCELLED);
+                    deleteWaitBooking(ridePost);
                 } else if (ridePostRequest.getStatus().equals(RidePostStatus.IN_PROGRESS.name())) {
                     ridePost.setStatus(RidePostStatus.IN_PROGRESS);
+                    deleteWaitBooking(ridePost);
                 }
             }
 
@@ -214,6 +219,33 @@ public class RidePostServiceImpl implements RidePostService {
         }
     }
 
+    public void deleteWaitBooking(RidePost ridePost) {
+        List<Booking> bookings = ridePost.getBookings();
+        if (bookings != null && !bookings.isEmpty()) {
+            bookings.forEach(
+                    it -> {
+                        if (it.getStatus().equals(BookingStatus.WAIT)) {
+                            it.setStatus(BookingStatus.CANCEL);
+                            it.setCanceler(Canceler.OWNER);
+                            bookingRepository.save(it);
+                            try {
+                                notificationService.createNotification(NotificationRequest.builder()
+                                        .type(NotificationType.CANCEL_BOOKING)
+                                        .recipientIds(List.of(it.getUser().getId()))
+                                        .subjectId(ridePost.getVehicle().getUser().getId())
+                                        .subjectType(NotificationSubjectType.USER)
+                                        .targetId(it.getId())
+                                        .targetType(NotificationSubjectType.RIDE_POST)
+                                        .build());
+                            } catch (IllegalAccessException e) {
+                                throw new AppException(ErrorCode.BOOKING_NOT_EXISTED);
+                            }
+                        }
+                    }
+            );
+        }
+    }
+
     @Override
     public PageResponse<RidePostResponse> findRidePost(
             RidePostSearchRequest ridePostRequest,
@@ -245,7 +277,15 @@ public class RidePostServiceImpl implements RidePostService {
         if (ridePost.getBookings() == null || ridePost.getBookings().isEmpty()) {
             ridePostRepository.delete(ridePost);
         } else {
-            throw new AppException(ErrorCode.DELETE_FAIL);
+            boolean valid = ridePost.getBookings().stream().allMatch(
+                    it -> (it.getStatus().equals(BookingStatus.WAIT) ||
+                            it.getStatus().equals(BookingStatus.CANCEL))
+            );
+            if (valid) {
+                bookingRepository.deleteAll(ridePost.getBookings());
+                ridePostRepository.delete(ridePost);
+            } else
+                throw new AppException(ErrorCode.DELETE_FAIL);
         }
     }
 }

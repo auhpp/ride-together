@@ -32,4 +32,10 @@
         <dropColumn columnName="user_id" tableName="review"/>
     </changeSet>
 
+    <changeSet author="auhpp (generated)" id="1754648599982-1">
+        <addColumn tableName="booking">
+            <column name="canceler" type="VARCHAR(255)"/>
+        </addColumn>
+    </changeSet>
+
 </databaseChangeLog>

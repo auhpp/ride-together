@@ -14,4 +14,8 @@ public interface ReviewRepository extends JpaRepository<Review, Long> {
             " inner join vehicle v on v.id = rp.vehicle_id " +
             " where v.user_id = :userId ", nativeQuery = true)
     Page<Review> findByRidePostUserId(Long userId, Pageable pageable);
+
+    @Query(value = "select r.* from review r inner join booking b on r.booking_id = b.id " +
+            " where b.ride_post_id = :ridePostId ", nativeQuery = true)
+    Page<Review> findByRidePostId(Long ridePostId, Pageable pageable);
 }

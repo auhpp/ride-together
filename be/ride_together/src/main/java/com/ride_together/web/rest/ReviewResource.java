@@ -1,6 +1,7 @@
 package com.ride_together.web.rest;
 
 import com.ride_together.dto.request.ReviewRequest;
+import com.ride_together.dto.request.ReviewSearchRequest;
 import com.ride_together.dto.response.PageResponse;
 import com.ride_together.dto.response.ReviewResponse;
 import com.ride_together.service.ReviewService;
@@ -27,11 +28,11 @@ public class ReviewResource {
 
     @GetMapping
     public ResponseEntity<PageResponse<ReviewResponse>>
-    getReviews(Long userId,
+    getReviews(ReviewSearchRequest request,
                @RequestParam(value = "page", required = false, defaultValue = "1") int page,
                @RequestParam(value = "size", required = false, defaultValue = "10") int size
     ) {
-        PageResponse<ReviewResponse> response = reviewService.getReviews(userId, page, size);
+        PageResponse<ReviewResponse> response = reviewService.getReviews(request, page, size);
         return ResponseEntity.status(HttpStatus.OK).body(response);
     }
 }

@@ -19,4 +19,5 @@ public class NotificationResponse {
     private NotificationSubjectResponse notificationSubject;
     private List<DecoratorResponse> decorators;
     private ZonedDateTime createdAt;
+    private boolean seen;
 }

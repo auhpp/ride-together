@@ -18,4 +18,5 @@ public class BookingResponse {
     String status;
     UserResponse user;
     Integer seat;
+    String canceler;
 }

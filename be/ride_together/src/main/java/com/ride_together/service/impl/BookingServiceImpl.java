@@ -9,10 +9,7 @@ import com.ride_together.dto.response.PageResponse;
 import com.ride_together.entity.Booking;
 import com.ride_together.entity.RidePost;
 import com.ride_together.entity.Users;
-import com.ride_together.enums.BookingStatus;
-import com.ride_together.enums.NotificationSubjectType;
-import com.ride_together.enums.NotificationType;
-import com.ride_together.enums.RidePostStatus;
+import com.ride_together.enums.*;
 import com.ride_together.exception.AppException;
 import com.ride_together.exception.ErrorCode;
 import com.ride_together.repository.BookingRepository;
@@ -23,7 +20,6 @@ import com.ride_together.repository.specification.SearchCriteria;
 import com.ride_together.service.BookingService;
 import com.ride_together.service.NotificationService;
 import com.ride_together.util.SecurityUtil;
-import com.ride_together.util.StringUtil;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -81,13 +77,14 @@ public class BookingServiceImpl implements BookingService {
                         throw new AppException(ErrorCode.SEAT_NOT_AVAILABLE);
                     }
                 } else if (bookingRequest.getStatus().equals(BookingStatus.CANCEL.name())) {
-                    bookingRepository.delete(booking);
+                    booking.setStatus(BookingStatus.CANCEL);
+                    booking.setCanceler(Canceler.OWNER);
                     notificationService.createNotification(NotificationRequest.builder()
                             .type(NotificationType.CANCEL_BOOKING)
                             .recipientIds(List.of(booking.getUser().getId()))
                             .subjectId(ridePost.getVehicle().getUser().getId())
                             .subjectType(NotificationSubjectType.USER)
-                            .targetId(ridePost.getId())
+                            .targetId(booking.getId())
                             .targetType(NotificationSubjectType.RIDE_POST)
                             .build());
                     return bookingConverter.toResponse(booking);
@@ -98,8 +95,8 @@ public class BookingServiceImpl implements BookingService {
                     booking.setStatus(BookingStatus.COMPLETE);
                 } else if (bookingRequest.getStatus().equals(BookingStatus.CANCEL.name())
                         && booking.getStatus().equals(BookingStatus.WAIT)) {
-                    bookingRepository.delete(booking);
                     booking.setStatus(BookingStatus.CANCEL);
+                    booking.setCanceler(Canceler.PASSENGER);
                     simpMessageSendingOperations.convertAndSend(
                             "/topic/booking/" + ridePost.getVehicle().getUser().getEmail(),
                             bookingConverter.toResponse(booking)
@@ -122,8 +119,10 @@ public class BookingServiceImpl implements BookingService {
             Users member = userRepository.findById(bookingRequest.getMemberId()).orElseThrow(
                     () -> new AppException(ErrorCode.USER_NOT_EXISTED)
             );
+
             boolean memberExisted = ridePost.getBookings().stream().anyMatch(
-                    it -> it.getUser().getId().equals(member.getId())
+                    it -> it.getStatus().equals(BookingStatus.WAIT)
+                            && it.getUser().getId().equals(member.getId())
             );
             if (memberExisted) throw new AppException(ErrorCode.BOOKING_ALREADY);
 
@@ -166,12 +165,12 @@ public class BookingServiceImpl implements BookingService {
         Specification<Booking> spec = Specification.where(
                 (root, query, criteriaBuilder) ->
                         criteriaBuilder.conjunction());
-        if (StringUtil.validate(bookingSearchRequest.getStatus())) {
+        if (bookingSearchRequest.getStatuses() != null && !bookingSearchRequest.getStatuses().isEmpty()) {
             BaseSpecification<Booking> specStatus = new BaseSpecification<>(
                     SearchCriteria.builder()
                             .key("status")
-                            .value(bookingSearchRequest.getStatus())
-                            .operation("=")
+                            .value(bookingSearchRequest.getStatuses())
+                            .operation("in")
                             .build()
             );
             spec = spec.and(specStatus);
@@ -209,7 +208,7 @@ public class BookingServiceImpl implements BookingService {
             spec = spec.and(specRidePostId);
         }
         Pageable pageable = PageRequest.of(page - 1, size,
-                Sort.by("createdAt").descending());
+                Sort.by("id").ascending());
         Page<Booking> bookings = bookingRepository.findAll(spec, pageable);
         return PageResponse.<BookingResponse>builder()
                 .currentPage(page)

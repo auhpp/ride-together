@@ -3,6 +3,7 @@ package com.ride_together.service.impl;
 import com.ride_together.converter.ReviewConverter;
 import com.ride_together.dto.request.NotificationRequest;
 import com.ride_together.dto.request.ReviewRequest;
+import com.ride_together.dto.request.ReviewSearchRequest;
 import com.ride_together.dto.response.PageResponse;
 import com.ride_together.dto.response.ReviewResponse;
 import com.ride_together.entity.Booking;
@@ -88,10 +89,23 @@ public class ReviewServiceImpl implements ReviewService {
     }
 
     @Override
-    public PageResponse<ReviewResponse> getReviews(Long userId, int page, int size) {
-        if (userId != null) {
-            Pageable pageable = PageRequest.of(page - 1, size);
-            Page<Review> reviews = reviewRepository.findByRidePostUserId(userId, pageable);
+    public PageResponse<ReviewResponse> getReviews(ReviewSearchRequest request, int page, int size) {
+        Pageable pageable = PageRequest.of(page - 1, size);
+        if (request.getUserId() != null) {
+            Page<Review> reviews = reviewRepository.findByRidePostUserId(request.getUserId(), pageable);
+            return PageResponse.<ReviewResponse>builder()
+                    .totalPage(reviews.getTotalPages())
+                    .pageSize(size)
+                    .totalElements(reviews.getTotalElements())
+                    .currentPage(page)
+                    .data(
+                            reviews.stream().map(
+                                    reviewConverter::toResponse
+                            ).toList()
+                    )
+                    .build();
+        } else if (request.getRidePostId() != null) {
+            Page<Review> reviews = reviewRepository.findByRidePostId(request.getRidePostId(), pageable);
             return PageResponse.<ReviewResponse>builder()
                     .totalPage(reviews.getTotalPages())
                     .pageSize(size)

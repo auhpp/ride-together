@@ -33,7 +33,7 @@ public class RidePostRepositoryImpl implements RidePostRepositoryCustom {
                     " INNER JOIN users u on u.id = v.user_id ");
         }
         if (req.getSeat() != null) {
-            query.append(" LEFT JOIN booking b on b.ride_post_id = rp.id AND b.status IN ('WAIT', 'CONFIRM')");
+            query.append(" LEFT JOIN booking b on b.ride_post_id = rp.id AND b.status IN ('CONFIRM')");
         }
     }
 
@@ -71,8 +71,8 @@ public class RidePostRepositoryImpl implements RidePostRepositoryCustom {
         }
 
         if (req.getDepartureDate() != null) {
-            where.append(" AND rp.departure_date >= :departureDate " +
-                    " AND rp.departure_date >= CURRENT_DATE ");
+            where.append(" AND rp.departure_date >= :departureDate ");
+//                    + " AND rp.departure_date >= CURRENT_DATE ");
             params.put("departureDate", req.getDepartureDate());
         }
 

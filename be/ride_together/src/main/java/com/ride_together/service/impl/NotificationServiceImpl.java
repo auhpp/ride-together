@@ -135,7 +135,7 @@ public class NotificationServiceImpl implements NotificationService {
                     it ->
                             simpMessageSendingOperations.convertAndSend(
                                     "/topic/notification/" + it.getUser().getEmail(),
-                                    notificationConverter.toResponse(notification)
+                                    notificationConverter.toResponse(notification, it.getUser().getEmail())
                             )
             );
         } else {
@@ -157,7 +157,7 @@ public class NotificationServiceImpl implements NotificationService {
                 .currentPage(page)
                 .totalPage(notifications.getTotalPages())
                 .data(notifications.stream().map(
-                        notificationConverter::toResponse
+                        it -> notificationConverter.toResponse(it, email)
                 ).toList())
                 .build();
     }
@@ -193,7 +193,7 @@ public class NotificationServiceImpl implements NotificationService {
                 "/topic/notification/update/" + email,
                 id
         );
-        return notificationConverter.toResponse(notification);
+        return notificationConverter.toResponse(notification, email);
     }
 
     @Override

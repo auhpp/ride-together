@@ -51,6 +51,16 @@ public class BaseSpecification<T> implements Specification<T> {
             return builder.equal(root.get(criteria.getKey()), criteria.getValue());
         } else if (criteria.getOperation().equalsIgnoreCase("!=")) {
             return builder.notEqual(root.get(criteria.getKey()), criteria.getValue());
+        } else if (criteria.getOperation().equalsIgnoreCase("in")) {
+            CriteriaBuilder.In<Object> inClause = builder.in(root.get(criteria.getKey()));
+            if (criteria.getValue() instanceof Iterable) {
+                for (Object val : (Iterable<?>) criteria.getValue()) {
+                    inClause.value(val);
+                }
+            } else {
+                inClause.value(criteria.getValue());
+            }
+            return inClause;
         }
         return null;
     }

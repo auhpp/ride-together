@@ -1,6 +1,7 @@
 package com.ride_together.entity;
 
 import com.ride_together.enums.BookingStatus;
+import com.ride_together.enums.Canceler;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -29,6 +30,9 @@ public class Booking {
 
     @Column(nullable = false)
     private ZonedDateTime updatedAt;
+
+    @Enumerated(EnumType.STRING)
+    private Canceler canceler;
 
     @ManyToOne
     private Users user;

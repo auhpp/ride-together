@@ -4,6 +4,7 @@ import com.ride_together.dto.response.DecoratorResponse;
 import com.ride_together.dto.response.NotificationResponse;
 import com.ride_together.dto.response.NotificationSubjectResponse;
 import com.ride_together.entity.Notification;
+import com.ride_together.entity.NotificationRecipient;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -16,7 +17,7 @@ import org.springframework.stereotype.Component;
 public class NotificationConverter {
     ModelMapper modelMapper;
 
-    public NotificationResponse toResponse(Notification notification) {
+    public NotificationResponse toResponse(Notification notification, String email) {
         NotificationResponse response = modelMapper.map(notification, NotificationResponse.class);
         response.setDecorators(
                 notification.getNotificationDecorators().stream().map(
@@ -26,6 +27,10 @@ public class NotificationConverter {
                                 .build()
                 ).toList()
         );
+        NotificationRecipient notificationRecipient = notification.getNotificationRecipients().stream().filter(
+                it -> it.getUser().getEmail().equals(email)
+        ).findFirst().get();
+        response.setSeen(notificationRecipient.getSeen());
         response.setNotificationSubject(
                 NotificationSubjectResponse.builder()
                         .image(notification.getNotificationSubject().getImage())
