@@ -144,7 +144,7 @@ export default function RidePostDetailAdmin() {
                                         <Typography fontWeight={"bold"} >Đánh giá</Typography>
                                     </Grid>
                                     <ProfileTabReview
-                                        userId={ridePost.user.id}
+                                        ridePostId={ridePost.id}
                                     />
                                 </div>
                                 <ModalWarningDelete

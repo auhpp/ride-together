@@ -34,6 +34,7 @@ export default function BookingCustomer({ updateBooking, setUpdateBooking, rideP
             try {
                 const data = await findBooking({
                     ridePostId: ridePost.id,
+                    statuses: ["WAIT", "CONFIRM", "COMPLETE"],
                     page: currentPage,
                     size: pageSize
                 });
@@ -141,6 +142,7 @@ export default function BookingCustomer({ updateBooking, setUpdateBooking, rideP
                                             alignItems={"center"}
                                         >
                                             <CustomerItem
+                                                booking={booking}
                                                 ridePost={ridePost}
                                                 customer={booking.user}
                                             />
@@ -149,7 +151,7 @@ export default function BookingCustomer({ updateBooking, setUpdateBooking, rideP
                                                 <Grid container
                                                     spacing={1}>
                                                     {
-                                                        ridePost.status !== "IN_PROCESS" &&
+                                                        ridePost.status == "OPEN" &&
                                                         <Grid>
                                                             <Button
                                                                 variant="outlined"

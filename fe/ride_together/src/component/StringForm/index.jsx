@@ -2,7 +2,7 @@ import { Button, Dialog, DialogActions, DialogContent, DialogTitle, TextField } 
 import React from "react";
 
 export default function StringForm({
-    open, setOpen, value, label, setValue, handleSubmit
+    open, setOpen, value, label, setValue, handleSubmit, placeholder
 }) {
     const handleClose = () => {
         setOpen(false)
@@ -36,7 +36,7 @@ export default function StringForm({
                             margin="dense"
                             id="name"
                             name="email"
-                            label="Lời giới thiệu"
+                            label={placeholder}
                             type="Text"
                             fullWidth
                             multiline

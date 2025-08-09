@@ -78,6 +78,9 @@ export default function RidePostItem({
                                     <Grid size={6}>
                                         <Typography
                                             color='info'
+                                        >Mã đặt: {booking.id}</Typography>
+                                        <Typography
+                                            color='info'
                                         >Ngày đặt: {formatDateTime(booking.createdAt)}</Typography>
                                     </Grid>
                                     <Grid size={6} textAlign={"end"}>
@@ -172,6 +175,17 @@ export default function RidePostItem({
                                 <Typography>{ridePost?.createdAt && formatDateTime(ridePost?.createdAt)}</Typography>
                             </Grid>
                         </Grid>
+                        {
+                            booking && booking.status == "CANCEL" &&
+                            <Grid size={6} container>
+                                <Grid size={4}>
+                                    <Typography className={cn('info-label')}>Người hủy </Typography>
+                                </Grid>
+                                <Grid size={8}>
+                                    <Typography>{booking.canceler == "OWNER" ? "Tài xế" : "Bạn"}</Typography>
+                                </Grid>
+                            </Grid>
+                        }
                         {
                             ridePost.status == "CANCELLED" &&
                             <Grid size={6} container>

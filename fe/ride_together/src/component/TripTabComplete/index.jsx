@@ -28,7 +28,7 @@ export default function TripTabComplete({
             try {
                 if (user) {
                     const data = await findBooking({
-                        status: "COMPLETE",
+                        statuses: ["COMPLETE"],
                         customerId: user.id,
                         page: currentPage, size: pageSize
                     });

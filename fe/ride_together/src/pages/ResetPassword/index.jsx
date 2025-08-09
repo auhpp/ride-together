@@ -70,7 +70,7 @@ export default function ResetPassword() {
                 setIsShowSuccess(true);
                 setTimeout(() => {
                     navigate(routes.profile.replace(":id", data.result.id), { replace: true });
-                }, 2000);
+                }, 1000);
             } else {
                 setConfirmPassword("")
                 setIsShowSuccess(false)

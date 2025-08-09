@@ -7,6 +7,7 @@ import MessageRecipient from "../MessageRecipient";
 import InfiniteScroll from "react-infinite-scroll-component";
 import style from "./ChatUserRecipientList.module.css"
 import classNames from "classnames/bind";
+import { useLocation } from "react-router-dom";
 const cn = classNames.bind(style)
 
 export default function ChatUserRecipientList() {
@@ -15,6 +16,9 @@ export default function ChatUserRecipientList() {
     const { client, connected } = useStompClient(token);
     const [totalConversation, setTotalConversation] = useState()
     const [currentPage, setCurrentPage] = useState(0)
+    const location = useLocation()
+    const searchParams = new URLSearchParams(location.search);
+    const conversationId = Number(searchParams.get("conversation") || 0);
 
     //Handle subscribe new message channel
     useEffect(() => {
@@ -78,7 +82,7 @@ export default function ChatUserRecipientList() {
                     overflowY: "auto",
                     display: "flex",
                     flexDirection: "column",
-                    padding: "16px",
+                    // padding: "16px",
                     width: "100%"
                 }}
                 className={cn("bg-body-tertiary p-3", "scrollableDiv")} >
@@ -99,7 +103,9 @@ export default function ChatUserRecipientList() {
                                 <>
                                     {
                                         <ListItem
-                                            disablePadding>
+                                            disablePadding
+                                            style={it.id === conversationId ? { backgroundColor: "var(--white-bg)" } : {}}
+                                        >
                                             <ListItemButton>
                                                 <MessageRecipient
                                                     conversation={it}

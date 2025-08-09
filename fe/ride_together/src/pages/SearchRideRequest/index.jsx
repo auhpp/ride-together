@@ -137,7 +137,7 @@ export default function SearchRideRequest() {
                         <Grid size={12}>
                             <Button style={{ "width": "100%" }}
                                 onClick={handleSubmit}
-                                variant="contained" color="primary">Tìm chuyến</Button>
+                                variant="contained" color="primary">Tìm hành khách</Button>
                         </Grid>
                     </Grid>
                 </Grid>

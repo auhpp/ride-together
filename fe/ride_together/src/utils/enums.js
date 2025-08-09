@@ -11,7 +11,8 @@ export const VEHICLE_TYPE = {
 export const BOOKING_STATUS = {
     WAIT: "Chờ xác nhận",
     CONFIRM: "Đã xác nhận",
-    COMPLETE: "Đã hoàn thành"
+    COMPLETE: "Đã hoàn thành",
+    CANCEL: "Đã hủy"
 }
 
 export const RIDE_POST_STATUS = {

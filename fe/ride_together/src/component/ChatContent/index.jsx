@@ -72,6 +72,13 @@ export default function ChatContent({
         }
     };
 
+    useEffect(
+        () => {
+            if (conversation) {
+                setNameGroup(conversation.name)
+            }
+        }, [conversation]
+    )
 
     // Check if user is at bottom of chat
     const handleScroll = () => {
@@ -741,6 +748,7 @@ export default function ChatContent({
                                     value={nameGroup}
                                     setValue={setNameGroup}
                                     handleSubmit={() => handleChangeNameGroup()}
+                                    placeholder={"Tên nhóm"}
                                 />
                                 <ModalWarningDelete
                                     message={"Bạn có chắc muốn xóa nhóm này?"}

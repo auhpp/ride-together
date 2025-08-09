@@ -137,6 +137,7 @@ export default function SearchRideRequestAdmin() {
                             label={"Ngày khởi hành"}
                             date={departureDate}
                             setDate={setDepartureDate}
+                            isValidate={false}
                         />
                     </Grid>
                     <Grid size={3}
@@ -163,7 +164,7 @@ export default function SearchRideRequestAdmin() {
                     <Grid size={3} sx={{ paddingTop: "8px" }}>
                         <TextField
                             fullWidth
-                            label="Nhập từ khóa tìm kiếm..."
+                            label="Tên người đăng"
                             value={query}
                             onChange={(e) => {
                                 setQuery(e.target.value)

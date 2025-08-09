@@ -217,7 +217,7 @@ export default function CreateRidePostForm({
                             <Grid>
                                 <RadioGroup
                                     aria-labelledby="demo-radio-buttons-group-label"
-                                    defaultValue={priceTypeOption[0].code}
+                                    defaultValue={priceType.code}
                                     name="radio-buttons-group"
                                     row
                                 >

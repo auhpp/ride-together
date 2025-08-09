@@ -27,17 +27,17 @@ export async function createBooking({ bookingId, ridePostId, memberId, seat, sta
 }
 
 
-export async function findBooking({ id, customerId, ridePostId, status, page, size }) {
+export async function findBooking({ id, customerId, ridePostId, statuses, page, size }) {
     try {
+        const params = { id, customerId, ridePostId, statuses, page, size };
+
+        const cleanParams = Object.fromEntries(
+            Object.entries(params).filter(([_, value]) => value !== "" && value != null)
+        );
+
         const response = await API.get("/booking", {
-            params: {
-                id,
-                customerId,
-                ridePostId,
-                status,
-                page,
-                size,
-            },
+            params: cleanParams,
+            paramsSerializer: params => new URLSearchParams(params).toString(),
             headers: { 'Content-Type': 'application/json' },
             requiresAuth: true,
             validateStatus: () => true,
@@ -48,7 +48,6 @@ export async function findBooking({ id, customerId, ridePostId, status, page, si
         if (err.response && err.response.data) {
             return err.response.data;
         }
-
         return {
             code: 500,
             message: 'Network error',

@@ -1,4 +1,4 @@
-import { Button, Grid } from "@mui/material";
+import { Button, Grid, Typography } from "@mui/material";
 import Avatar from "../Avatar";
 import { getImage } from "../../services/imageService";
 import React, { useContext } from "react";
@@ -8,7 +8,7 @@ import { useNavigate } from "react-router-dom";
 import { routes } from "../../config/routes";
 
 export default function CustomerItem({
-    customer, ridePost
+    customer, ridePost, booking
 }) {
     const [avatarSrc, setAvatarSrc] = React.useState(undefined);
     const { user } = useContext(AuthContext);
@@ -62,6 +62,18 @@ export default function CustomerItem({
                                 </Grid>
                             </Button>
                         </Grid>
+                    }
+                    {
+                        booking && (
+                            <Grid size="auto" marginLeft={1}>
+                                <Typography fontWeight={"bold"} color="error">
+                                    Mã đặt: {booking.id}
+                                </Typography>
+                                <Typography fontWeight={"bold"} color="error">
+                                    Số chỗ đặt: {booking.seat}
+                                </Typography>
+                            </Grid>
+                        )
                     }
                 </Grid>
             </Grid>

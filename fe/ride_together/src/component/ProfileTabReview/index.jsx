@@ -10,7 +10,7 @@ import classNames from "classnames/bind";
 const cn = classNames.bind(style)
 
 export default function ProfileTabReview({
-    userId
+    userId, ridePostId
 }) {
     const location = useLocation();
     const navigate = useNavigate();
@@ -45,8 +45,24 @@ export default function ProfileTabReview({
                     console.error("Error fetching ride posts:", error);
                 }
             }
+            if (ridePostId) {
+                try {
+                    const data = await getReviews({
+                        page: currentPage,
+                        size: pageSize,
+                        ridePostId: ridePostId
+                    });
+                    if (data.result?.data) {
+                        setReviews(data.result.data);
+                        setTotalPage(data.result.totalPage)
+                        setPageSize(data.result.pageSize)
+                    }
+                } catch (error) {
+                    console.error("Error fetching ride posts:", error);
+                }
+            }
         })()
-    }, [currentPage, userId, value])
+    }, [currentPage, userId, value, ridePostId])
 
     return (
         <>

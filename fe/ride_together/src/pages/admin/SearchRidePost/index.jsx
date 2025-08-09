@@ -73,7 +73,7 @@ export default function SearchRidePost() {
                     userQuery: query
                 })}`
             )
-        }, [startLocation, endLocation, departureDate, status, currentPage, query]
+        }, [startLocation.name, endLocation.name, departureDate, status, currentPage, query]
     )
 
     //Handle get ride posts
@@ -142,6 +142,7 @@ export default function SearchRidePost() {
                             label={"Ngày khởi hành"}
                             date={departureDate}
                             setDate={setDepartureDate}
+                            isValidate={false}
                         />
                     </Grid>
                     <Grid size={3}
@@ -168,7 +169,7 @@ export default function SearchRidePost() {
                     <Grid size={3} sx={{ paddingTop: "8px" }}>
                         <TextField
                             fullWidth
-                            label="Nhập từ khóa tìm kiếm..."
+                            label="Tên người đăng"
                             value={query}
                             onChange={(e) => {
                                 setQuery(e.target.value)

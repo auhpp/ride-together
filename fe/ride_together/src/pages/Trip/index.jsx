@@ -9,6 +9,7 @@ import TripTabComplete from "../../component/TripTabComplete";
 import TripTabWait from "../../component/TripTabWait";
 import TripTabConfirm from "../../component/TripTabConfirm";
 import { AuthContext } from "../../context/AuthContext";
+import TripTabCancel from "../../component/TripTabCancel";
 
 const cn = classNames.bind(style);
 
@@ -33,6 +34,7 @@ export default function Trip() {
                             <Tab label="Chuyến đi chờ xác nhận" />
                             <Tab label="Chuyến đi đang thực hiện" />
                             <Tab label="Chuyến đi đã hoàn thành" />
+                            <Tab label="Chuyến đi đã hủy" />
                         </Tabs>
                     </Box>
                     <CustomTabPanel value={value} index={0}>
@@ -47,6 +49,11 @@ export default function Trip() {
                     </CustomTabPanel>
                     <CustomTabPanel value={value} index={2}>
                         <TripTabComplete
+                            user={user}
+                        />
+                    </CustomTabPanel>
+                    <CustomTabPanel value={value} index={3}>
+                        <TripTabCancel
                             user={user}
                         />
                     </CustomTabPanel>

@@ -28,7 +28,7 @@ export default function TripTabConfirm({
             try {
                 if (user) {
                     const data = await findBooking({
-                        status: "CONFIRM",
+                        statuses:["CONFIRM"],
                         customerId: user.id,
                         page: currentPage, size: pageSize
                     });

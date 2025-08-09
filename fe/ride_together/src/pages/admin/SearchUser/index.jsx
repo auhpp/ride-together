@@ -102,7 +102,7 @@ export default function SearchUser() {
                 <Grid item xs={12} md={6}>
                     <TextField
                         fullWidth
-                        label="Nhập từ khóa tìm kiếm..."
+                        label="Tên, SĐT, email"
                         value={query}
                         onChange={(e) => {
                             navigate(

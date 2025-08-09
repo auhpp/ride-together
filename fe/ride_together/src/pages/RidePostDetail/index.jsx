@@ -144,6 +144,15 @@ export default function RidePostDetail() {
             console.error("Error fetching data:", error);
         }
     }
+
+    useEffect(
+        () => {
+            if(seat > ridePost?.seatAvailable){
+                alert("Số lượng ghế đặt không hợp lệ!")
+                setSeat(1)
+            }
+        }, [seat]
+    )
     return (
         <>
             {

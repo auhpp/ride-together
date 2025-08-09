@@ -28,7 +28,7 @@ export default function TripTabWait({
             try {
                 if (user) {
                     const data = await findBooking({
-                        status: "WAIT",
+                        statuses: ["WAIT"],
                         customerId: user.id,
                         page: currentPage, size: pageSize
                     });

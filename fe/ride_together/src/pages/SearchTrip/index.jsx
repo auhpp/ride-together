@@ -65,7 +65,7 @@ export default function SearchTrip() {
     async function handleSubmit() {
         try {
             var valid = true;
-            if (startLocation == "" || endLocation == "" || departureDate == "" ||
+            if (startLocation == "" || endLocation == "" || departureDate == "" || departureDate == null ||
                 seat == "" || startLocation.longitude == "" || startLocation.latitude == "" ||
                 endLocation.latitude == "" || endLocation.longitude == ""
             ) {
@@ -127,6 +127,7 @@ export default function SearchTrip() {
                                 label={"Điểm đón"}
                                 location={startLocation}
                                 setLocation={setStartLocation}
+                                require={true}
                             />
                         </Grid>
                         <Grid size={12} marginBottom={1}>
@@ -134,6 +135,7 @@ export default function SearchTrip() {
                                 location={endLocation}
                                 setLocation={setEndLocation}
                                 label={"Điểm đến"}
+                                require={true}
                             />
                         </Grid>
                         <Grid container marginBottom={1} size={12}>
@@ -142,7 +144,7 @@ export default function SearchTrip() {
                                     label={"Ngày khởi hành"}
                                     date={departureDate}
                                     setDate={setDepartureDate}
-
+                                    isValidate={true}
                                 />
                             </Grid>
                             <Grid size={6}>

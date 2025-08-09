@@ -62,16 +62,6 @@
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
-/*Hide scroll bar for Chrome, Edge, Safari */
-.scrollableDiv::-webkit-scrollbar {
-  display: none;
-}
-
-/*Hide scroll bar for Firefox */
-.scrollableDiv {
-  scrollbar-width: none; /* Firefox */
-  -ms-overflow-style: none; /* IE 10+ */
-}
 
 .date {
   display: flex;

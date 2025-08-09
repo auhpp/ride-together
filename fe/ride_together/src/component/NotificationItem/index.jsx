@@ -86,10 +86,38 @@ export default function NotificationItem({
                         <Grid size={2}>
                             <Avatar avatarSrc={avatarSrc} width={56} height={56} />
                         </Grid>
-                        <Grid size={9}>
-                            <Typography className={cn("noti-content")}>{notification.content}
-                            </Typography>
-                            <div className={cn("time")}>{formatDateTime(notification.createdAt)}</div>
+                        <Grid size={9} style={{ display: "flex", alignItems: "center" }}>
+                            <div style={{ flex: 1 }}>
+                                <Typography className={cn("noti-content")}>
+                                    {notification.decorators?.length > 0 ? (() => {
+                                        const deco = notification.decorators[0];
+                                        const start = deco.offset;
+                                        const end = deco.offset + deco.length;
+                                        const before = notification.content.slice(0, start);
+                                        const highlight = notification.content.slice(start, end);
+                                        const after = notification.content.slice(end);
+                                        return (
+                                            <>
+                                                {before}
+                                                <strong>{highlight}</strong>
+                                                {after}
+                                            </>
+                                        );
+                                    })() : notification.content}
+                                </Typography>
+                                <div className={cn("time")}>{formatDateTime(notification.createdAt)}</div>
+                            </div>
+
+                            {!notification.seen && (
+                                <span style={{
+                                    width: 10,
+                                    height: 10,
+                                    borderRadius: "50%",
+                                    backgroundColor: "#1976d2", // xanh MUI
+                                    display: "inline-block",
+                                    marginLeft: 8
+                                }} />
+                            )}
                         </Grid>
                         <Grid size={1}>
                             <LongMenu

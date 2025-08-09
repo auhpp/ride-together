@@ -51,6 +51,7 @@ export async function resetPassword({ newPassword, oldPassword }) {
     const response = await API.post("/users/reset_password", {
       newPassword, oldPassword
     }, {
+      requiresAuth: true,
       headers: { 'Content-Type': 'application/json' },
       validateStatus: () => true,
     });
