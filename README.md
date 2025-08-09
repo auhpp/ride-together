@@ -8,7 +8,7 @@
 
 **Họ tên**: Hồ Phan Phi Âu
 
-**Tên đề tài**: Xây dựng website điều phối nhóm đi xe chung
+**Tên đề tài**: Xây dựng website điều phối nhóm đi chung xe
 
 ---
 
