@@ -41,7 +41,7 @@ public class RidePostServiceImpl implements RidePostService {
     NotificationService notificationService;
     UserRepository userRepository;
     BookingRepository bookingRepository;
-    Double DISTANCE_IN_METERS = 20000.0;
+    Double DISTANCE_IN_METERS = 40000.0;
 
     @Override
     @Transactional

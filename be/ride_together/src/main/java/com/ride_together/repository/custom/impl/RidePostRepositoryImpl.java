@@ -119,7 +119,7 @@ public class RidePostRepositoryImpl implements RidePostRepositoryCustom {
             query.append(" HAVING (rp.seat - COALESCE(SUM(b.seat), 0)) >= :seat ");
             params.put("seat", ridePostRequest.getSeat());
         }
-        query.append(" ORDER BY rp.created_at DESC");
+        query.append(" ORDER BY rp.id DESC");
         Query countQuery = entityManager.createNativeQuery(query.toString());
         Query dataQuery = entityManager.createNativeQuery(query.toString(), RidePost.class)
                 .setFirstResult((page - 1) * size)

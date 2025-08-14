@@ -27,6 +27,7 @@ import lombok.experimental.FieldDefaults;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -90,35 +91,28 @@ public class ReviewServiceImpl implements ReviewService {
 
     @Override
     public PageResponse<ReviewResponse> getReviews(ReviewSearchRequest request, int page, int size) {
-        Pageable pageable = PageRequest.of(page - 1, size);
+        Pageable pageable = PageRequest.of(page - 1, size,
+                Sort.by("id").descending());
+        Page<Review> reviews;
         if (request.getUserId() != null) {
-            Page<Review> reviews = reviewRepository.findByRidePostUserId(request.getUserId(), pageable);
-            return PageResponse.<ReviewResponse>builder()
-                    .totalPage(reviews.getTotalPages())
-                    .pageSize(size)
-                    .totalElements(reviews.getTotalElements())
-                    .currentPage(page)
-                    .data(
-                            reviews.stream().map(
-                                    reviewConverter::toResponse
-                            ).toList()
-                    )
-                    .build();
+            reviews = reviewRepository.findByRidePostUserId(request.getUserId(), pageable);
+        } else if (request.getCustomerId() != null && request.getRidePostId() != null) {
+            reviews = reviewRepository.findByCustomerId(request.getCustomerId(), request.getRidePostId(), pageable);
         } else if (request.getRidePostId() != null) {
-            Page<Review> reviews = reviewRepository.findByRidePostId(request.getRidePostId(), pageable);
-            return PageResponse.<ReviewResponse>builder()
-                    .totalPage(reviews.getTotalPages())
-                    .pageSize(size)
-                    .totalElements(reviews.getTotalElements())
-                    .currentPage(page)
-                    .data(
-                            reviews.stream().map(
-                                    reviewConverter::toResponse
-                            ).toList()
-                    )
-                    .build();
+            reviews = reviewRepository.findByRidePostId(request.getRidePostId(), pageable);
         } else {
             throw new AppException(ErrorCode.PARAMS_NOT_VALID);
         }
+        return PageResponse.<ReviewResponse>builder()
+                .totalPage(reviews.getTotalPages())
+                .pageSize(size)
+                .totalElements(reviews.getTotalElements())
+                .currentPage(page)
+                .data(
+                        reviews.stream().map(
+                                reviewConverter::toResponse
+                        ).toList()
+                )
+                .build();
     }
 }
