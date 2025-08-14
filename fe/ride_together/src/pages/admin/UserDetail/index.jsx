@@ -232,7 +232,7 @@ export default function UserDetail() {
                                         <Tab label="Danh sách đánh giá" sx={{ fontSize: 12 }} />
                                     </Tabs>
                                     <CustomTabPanel value={0} index={0}>
-                                        <ProfileTabReview userId={user?.id} />
+                                        <ProfileTabReview size={2} userId={user?.id} />
                                     </CustomTabPanel>
                                 </Paper>
                             </Grid>

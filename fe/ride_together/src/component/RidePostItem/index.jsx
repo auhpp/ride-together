@@ -18,6 +18,7 @@ import { getImage } from '../../services/imageService';
 import { BOOKING_STATUS, RIDE_POST_STATUS } from '../../utils/enums';
 import { AuthContext } from '../../context/AuthContext';
 import QuestionAnswerIcon from '@mui/icons-material/QuestionAnswer';
+import { createConversation } from '../../services/conversationService';
 const cn = classNames.bind(style);
 
 export default function RidePostItem({
@@ -58,6 +59,25 @@ export default function RidePostItem({
         e.stopPropagation()
         if (ridePost)
             navigate(routes.profile.replace(":id", ridePost.user.id))
+    }
+
+    const navigationToChat = async () => {
+        const data = await createConversation({
+            type: "PRIVATE",
+            userConversations: [
+                {
+                    role: "MEMBER",
+                    userId: user?.id
+                },
+                {
+                    role: "MEMBER",
+                    userId: ridePost.user.id
+                },
+            ]
+        });
+        if (data.result) {
+            navigate(routes.chat + "?conversation=" + data.result.id, { state: { user: ridePost.user } })
+        }
     }
     return (
         <>
@@ -231,7 +251,7 @@ export default function RidePostItem({
                                         <Button
                                             onClick={(e) => {
                                                 e.stopPropagation()
-                                                navigate(routes.chat, { state: { user: ridePost.user } })
+                                                navigationToChat()
                                             }
                                             }
                                             style={{ marginLeft: 2 }} variant="outlined" color="inherit" size="small">

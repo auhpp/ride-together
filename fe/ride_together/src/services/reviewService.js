@@ -25,12 +25,13 @@ export async function createReview({ id, comment, rating, bookingId }) {
 }
 
 
-export async function getReviews({ userId, ridePostId, page, size }) {
+export async function getReviews({ userId, ridePostId, customerId, page, size }) {
     try {
         const response = await API.get("/review", {
             params: {
                 userId,
                 ridePostId,
+                customerId,
                 page,
                 size,
             },

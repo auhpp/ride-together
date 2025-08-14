@@ -15,6 +15,7 @@ import SmsIcon from '@mui/icons-material/Sms';
 import { useNavigate } from "react-router-dom";
 import { routes } from "../../config/routes";
 import LongMenu from "../LongMenu";
+import { createConversation } from "../../services/conversationService";
 const cn = classNames.bind(style);
 
 export default function UserInfo({
@@ -90,7 +91,24 @@ export default function UserInfo({
             console.error("Error updating user info:", error);
         }
     };
-
+    const navigationToChat = async () => {
+        const data = await createConversation({
+            type: "PRIVATE",
+            userConversations: [
+                {
+                    role: "MEMBER",
+                    userId: user?.id
+                },
+                {
+                    role: "MEMBER",
+                    userId: currentUser.id
+                },
+            ]
+        });
+        if (data.result) {
+            navigate(routes.chat + "?conversation=" + data.result.id, { state: { user: user } })
+        }
+    }
 
     return (
         <>
@@ -122,7 +140,7 @@ export default function UserInfo({
                         {
                             currentUser.id != userId &&
                             <Button
-                                onClick={() => navigate(routes.chat, { state: { user: user } })}
+                                onClick={navigationToChat}
                                 style={{ marginLeft: 2 }} variant="outlined" color="inherit" size="small">
                                 <Grid container alignItems={"center"}>
                                     <SmsIcon />

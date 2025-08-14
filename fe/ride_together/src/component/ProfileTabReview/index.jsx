@@ -10,14 +10,14 @@ import classNames from "classnames/bind";
 const cn = classNames.bind(style)
 
 export default function ProfileTabReview({
-    userId, ridePostId
+    userId, ridePostId, size
 }) {
     const location = useLocation();
     const navigate = useNavigate();
     const searchParams = new URLSearchParams(location.search);
     const value = Number(searchParams.get("type") || 0);
     const currentPage = Number(searchParams.get("currentPageReview") || 1);
-    const [pageSize, setPageSize] = useState(10);
+    const [pageSize, setPageSize] = useState(size ?? 10);
     const [totalPage, setTotalPage] = useState(0);
     const [reviews, setReviews] = useState([]);
 

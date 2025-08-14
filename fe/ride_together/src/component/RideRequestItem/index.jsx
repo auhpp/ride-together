@@ -16,6 +16,7 @@ import { RIDE_REQUEST_STATUS } from '../../utils/enums';
 import { AuthContext } from '../../context/AuthContext';
 import { useContext, useEffect, useState } from 'react';
 import SmsIcon from '@mui/icons-material/Sms';
+import { createConversation } from '../../services/conversationService';
 
 const cn = classNames.bind(style);
 
@@ -59,6 +60,25 @@ export default function RideRequestItem({
         e.stopPropagation()
         if (rideRequest)
             navigate(routes.profile.replace(":id", rideRequest.user.id))
+    }
+
+    const navigationToChat = async () => {
+        const data = await createConversation({
+            type: "PRIVATE",
+            userConversations: [
+                {
+                    role: "MEMBER",
+                    userId: user?.id
+                },
+                {
+                    role: "MEMBER",
+                    userId: rideRequest.user.id
+                },
+            ]
+        });
+        if (data.result) {
+            navigate(routes.chat + "?conversation=" + data.result.id, { state: { user: rideRequest.user } })
+        }
     }
 
 
@@ -168,7 +188,7 @@ export default function RideRequestItem({
                                             <Button
                                                 onClick={(e) => {
                                                     e.stopPropagation()
-                                                    navigate(routes.chat, { state: { user: rideRequest.user } })
+                                                    navigationToChat()
                                                 }
                                                 }
                                                 style={{ marginLeft: 2 }} variant="outlined" color="primary" size="small">

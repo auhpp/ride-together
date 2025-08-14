@@ -18,7 +18,7 @@ import style from "./ReviewForm.module.css"
 const cn = classNames.bind(style)
 
 export default function ReviewForm({
-    open, setOpen, onConfirm, ridePost, booking
+    open, setOpen, onConfirm, ridePost, booking, setUpdate
 }) {
     const [rating, setRating] = React.useState(5);
     const [comment, setComment] = React.useState("");
@@ -27,7 +27,7 @@ export default function ReviewForm({
     //Handling when close create review form
     const handleClose = () => {
         setOpen(false);
-        navigate(routes.trip + "?type=2&totalPage=0&currentPage=1&pageSize=10&status=COMPLETE")
+        // navigate(routes.trip + "?type=2&totalPage=0&currentPage=1&pageSize=10&status=COMPLETE")
     };
 
     const navigate = useNavigate()
@@ -58,7 +58,10 @@ export default function ReviewForm({
                     bookingId: booking.id
                 })
                 if (data.code == 201) {
-                    navigate(routes.trip + "?type=2&totalPage=0&currentPage=1&pageSize=10&status=COMPLETE")
+                    setUpdate(new Date())
+                    setOpen(false)
+                    // if (isNavigate)
+                    // navigate(routes.trip + "?type=2&totalPage=0&currentPage=1&pageSize=10&status=COMPLETE")
                 }
             }
         } catch (error) {

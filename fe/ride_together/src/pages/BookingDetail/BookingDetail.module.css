@@ -14,3 +14,22 @@
 .inner-content {
   padding-top: 20px;
 }
+.noti-empty {
+  /* padding: 4px 0; */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.noti-empty .icon-noti,
+.noti-empty .content {
+  color: var(--grey-text);
+  font-size: 22px;
+}
+
+.hr-item{
+  width: 100%;
+  height: 0.5px;
+  background-color: var(--grey-border);
+  margin: 10px 0;
+}
